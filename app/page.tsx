@@ -149,13 +149,16 @@ export default function HomePage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.1 + 0.3 }}
                 >
-                  <Link
-                    href={`#${item.toLowerCase().replace(" ", "")}`}
+                  <button
+                    onClick={() => {
+                      const element = document.getElementById(item.toLowerCase().replace(" ", "").replace("-", ""));
+                      element?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }}
                     className="text-slate-600 hover:text-slate-900 transition-colors relative group"
                   >
                     {item}
                     <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-600 to-purple-600 group-hover:w-full transition-all duration-300" />
-                  </Link>
+                  </button>
                 </motion.div>
               ))}
               <motion.div
@@ -163,7 +166,10 @@ export default function HomePage() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.7 }}
               >
-                <MagneticButton className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-lg hover:shadow-xl transition-all duration-300">
+                <MagneticButton 
+                  className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-lg hover:shadow-xl transition-all duration-300"
+                  onClick={() => window.open('mailto:contact@njcsl.org?subject=Interest in Joining NJCSL&body=Hello NJCSL Team,%0D%0A%0D%0AI am interested in incorporating ACSL exams into our school. Please connect me with your team to learn more about the process.%0D%0A%0D%0AThank you!')}
+                >
                   Get Started
                 </MagneticButton>
               </motion.div>
@@ -231,6 +237,7 @@ export default function HomePage() {
               <MagneticButton
                 size="lg"
                 className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-lg px-8 py-3 shadow-xl hover:shadow-2xl transition-all duration-300"
+                onClick={() => window.open('mailto:contact@njcsl.org?subject=Interest in Joining NJCSL&body=Hello NJCSL Team,%0D%0A%0D%0AI am interested in incorporating ACSL exams into our school. Please connect me with your team to learn more about the process.%0D%0A%0D%0AThank you!')}
               >
                 <Zap className="w-5 h-5 mr-2" />
                 Join NJCSL Today
