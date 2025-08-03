@@ -3,10 +3,6 @@
 import { useState, useEffect } from "react"
 import { motion, useScroll, useTransform } from "framer-motion"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Progress } from "@/components/ui/progress"
 import {
   GraduationCap,
   School,
@@ -31,80 +27,15 @@ import { AnimatedCounter } from "@/components/animated-counter"
 import { MagneticButton } from "@/components/magnetic-button"
 import { ParallaxSection } from "@/components/parallax-section"
 
-const townships = [
-  {
-    name: "Princeton",
-    schools: ["Princeton Elementary", "Community Park Elementary", "Riverside Elementary"],
-    students: 127,
-    color: "from-blue-500 to-cyan-500",
-    progress: 85,
-  },
-  {
-    name: "West Windsor",
-    schools: ["Maurice Hawk Elementary", "Millstone River School", "Thomas Grover Middle"],
-    students: 89,
-    color: "from-purple-500 to-pink-500",
-    progress: 72,
-  },
-  {
-    name: "East Brunswick",
-    schools: ["Bowne Elementary", "Central Elementary", "Irwin Elementary"],
-    students: 156,
-    color: "from-green-500 to-emerald-500",
-    progress: 94,
-  },
-  {
-    name: "Edison",
-    schools: ["Lincoln Elementary", "Washington Elementary", "Roosevelt Middle"],
-    students: 203,
-    color: "from-orange-500 to-red-500",
-    progress: 88,
-  },
-  {
-    name: "Piscataway",
-    schools: ["Arbor Elementary", "Conackamack Middle", "Eisenhower Elementary"],
-    students: 94,
-    color: "from-indigo-500 to-purple-500",
-    progress: 76,
-  },
-]
 
-const testimonials = [
-  {
-    name: "Sarah Chen",
-    role: "5th Grade Teacher",
-    school: "Princeton Elementary",
-    content:
-      "NJCSL has transformed how we approach computer science education. The materials are excellent and the support is outstanding.",
-    avatar: "/placeholder.svg?height=40&width=40",
-    rating: 5,
-  },
-  {
-    name: "Michael Rodriguez",
-    role: "Parent",
-    school: "Edison Township",
-    content: "My daughter loves the ACSL competitions. NJCSL made it affordable and accessible for our family.",
-    avatar: "/placeholder.svg?height=40&width=40",
-    rating: 5,
-  },
-  {
-    name: "Emma Thompson",
-    role: "Student",
-    school: "West Windsor",
-    content: "The programming challenges are so much fun! I've learned so much and made great friends.",
-    avatar: "/placeholder.svg?height=40&width=40",
-    rating: 5,
-  },
-]
 
 export default function HomePage() {
-  const [activeTab, setActiveTab] = useState("princeton")
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
   const { scrollYProgress } = useScroll()
   const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "100%"])
 
-  const totalStudents = townships.reduce((sum, township) => sum + township.students, 0)
-  const totalSchools = townships.reduce((sum, township) => sum + township.schools.length, 0)
+  const totalStudents = 669
+  const totalSchools = 15
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -116,7 +47,7 @@ export default function HomePage() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 relative overflow-hidden">
+    <div className="min-h-screen relative overflow-hidden">
       <InteractiveBackground />
       <FloatingElements />
 
@@ -142,7 +73,7 @@ export default function HomePage() {
               </span>
             </motion.div>
             <div className="hidden md:flex items-center space-x-8">
-              {["About", "Townships", "Testimonials", "Non-Profit"].map((item, index) => (
+              {["About", "Pricing", "Non-Profit"].map((item, index) => (
                 <motion.div
                   key={item}
                   initial={{ opacity: 0, y: -20 }}
@@ -154,7 +85,7 @@ export default function HomePage() {
                       const element = document.getElementById(item.toLowerCase().replace(" ", "").replace("-", ""));
                       element?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }}
-                    className="text-slate-600 hover:text-slate-900 transition-colors relative group"
+                    className="text-slate-600 hover:text-slate-900 transition-colors relative group cursor-pointer"
                   >
                     {item}
                     <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-600 to-purple-600 group-hover:w-full transition-all duration-300" />
@@ -298,7 +229,7 @@ export default function HomePage() {
 
       {/* About Section */}
       <ParallaxSection>
-        <section id="about" className="py-24 bg-white/50 backdrop-blur-sm relative z-20">
+        <section id="about" className="py-24 relative z-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               className="text-center mb-16"
@@ -396,11 +327,11 @@ export default function HomePage() {
         </section>
       </ParallaxSection>
 
-      {/* Townships Section */}
+      {/* Pricing Section */}
       <ParallaxSection>
         <section
-          id="townships"
-          className="py-24 bg-gradient-to-br from-slate-50/50 to-white/50 backdrop-blur-sm relative z-20"
+          id="pricing"
+          className="py-24 relative z-20"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
@@ -410,159 +341,138 @@ export default function HomePage() {
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Our Partner Townships</h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Simple, Affordable Pricing</h2>
               <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-                NJCSL proudly serves students across five townships in New Jersey, partnering with local schools to
-                bring quality computer science education to every community.
+                Making ACSL participation accessible for all students with transparent pricing and school benefits.
               </p>
             </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              viewport={{ once: true }}
-            >
-              <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-                <TabsList className="grid w-full grid-cols-5 mb-8 bg-white/70 backdrop-blur-sm shadow-lg">
-                  {townships.map((township) => (
-                    <TabsTrigger
-                      key={township.name.toLowerCase().replace(" ", "")}
-                      value={township.name.toLowerCase().replace(" ", "")}
-                      className="data-[state=active]:bg-white data-[state=active]:shadow-lg transition-all duration-300"
+            <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                viewport={{ once: true }}
+              >
+                <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-white/80 backdrop-blur-sm h-full relative overflow-hidden">
+                  <div className="h-2 bg-gradient-to-r from-blue-500 to-cyan-500" />
+                  <CardHeader className="text-center">
+                    <motion.div
+                      className="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg"
+                      whileHover={{ scale: 1.1, rotate: 5 }}
                     >
-                      {township.name}
-                    </TabsTrigger>
-                  ))}
-                </TabsList>
+                      <DollarSign className="w-8 h-8 text-white" />
+                    </motion.div>
+                    <CardTitle className="text-2xl">Student Fee</CardTitle>
+                    <div className="text-4xl font-bold text-slate-900 mb-2">$25</div>
+                    <CardDescription className="text-base">
+                      Per student for full ACSL participation
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="text-center">
+                    <p className="text-slate-600 mb-4">
+                      Way below outside charges for ACSL programs
+                    </p>
+                    <div className="flex items-center justify-center text-green-600 font-medium">
+                      <CheckCircle className="w-4 h-4 mr-2" />
+                      Affordable for all families
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
 
-                {townships.map((township) => (
-                  <TabsContent
-                    key={township.name.toLowerCase().replace(" ", "")}
-                    value={township.name.toLowerCase().replace(" ", "")}
-                    className="mt-0"
-                  >
-                    <Card className="border-0 shadow-2xl overflow-hidden bg-white/80 backdrop-blur-sm">
-                      <motion.div
-                        className={`h-2 bg-gradient-to-r ${township.color}`}
-                        initial={{ scaleX: 0 }}
-                        animate={{ scaleX: 1 }}
-                        transition={{ duration: 0.8, delay: 0.2 }}
-                      />
-                      <CardHeader className="pb-4">
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center space-x-3">
-                            <motion.div
-                              className={`w-12 h-12 bg-gradient-to-br ${township.color} rounded-lg flex items-center justify-center shadow-lg`}
-                              whileHover={{ scale: 1.1, rotate: 5 }}
-                            >
-                              <MapPin className="w-6 h-6 text-white" />
-                            </motion.div>
-                            <div>
-                              <CardTitle className="text-2xl">{township.name} Township</CardTitle>
-                              <CardDescription className="text-base">
-                                {township.students} students across {township.schools.length} partner schools
-                              </CardDescription>
-                            </div>
-                          </div>
-                          <div className="text-right">
-                            <Badge variant="secondary" className="text-lg px-3 py-1 mb-2">
-                              {township.students} Students
-                            </Badge>
-                            <div className="w-32">
-                              <div className="flex justify-between text-sm text-slate-600 mb-1">
-                                <span>Engagement</span>
-                                <span>{township.progress}%</span>
-                              </div>
-                              <Progress value={township.progress} className="h-2" />
-                            </div>
-                          </div>
-                        </div>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="grid md:grid-cols-3 gap-4">
-                          {township.schools.map((school, index) => (
-                            <motion.div
-                              key={index}
-                              className="flex items-center space-x-2 p-3 bg-slate-50/70 backdrop-blur-sm rounded-lg hover:bg-slate-100/70 transition-all duration-300 group cursor-pointer"
-                              whileHover={{ scale: 1.02, x: 5 }}
-                              initial={{ opacity: 0, x: -20 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              transition={{ delay: index * 0.1 }}
-                            >
-                              <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 group-hover:scale-110 transition-transform" />
-                              <span className="text-slate-700 font-medium">{school}</span>
-                            </motion.div>
-                          ))}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </TabsContent>
-                ))}
-              </Tabs>
-            </motion.div>
-          </div>
-        </section>
-      </ParallaxSection>
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+                viewport={{ once: true }}
+              >
+                <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-white/80 backdrop-blur-sm h-full relative overflow-hidden">
+                  <div className="h-2 bg-gradient-to-r from-green-500 to-emerald-500" />
+                  <CardHeader className="text-center">
+                    <motion.div
+                      className="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg"
+                      whileHover={{ scale: 1.1, rotate: 5 }}
+                    >
+                      <School className="w-8 h-8 text-white" />
+                    </motion.div>
+                    <CardTitle className="text-2xl">School Benefit</CardTitle>
+                    <div className="text-4xl font-bold text-slate-900 mb-2">$5</div>
+                    <CardDescription className="text-base">
+                      Per student back to the school
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="text-center">
+                    <p className="text-slate-600 mb-4">
+                      Schools receive funding for each participating student
+                    </p>
+                    <div className="flex items-center justify-center text-green-600 font-medium">
+                      <CheckCircle className="w-4 h-4 mr-2" />
+                      Support for school programs
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
 
-      {/* Testimonials Section */}
-      <ParallaxSection>
-        <section id="testimonials" className="py-24 bg-white/50 backdrop-blur-sm relative z-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.5 }}
+                viewport={{ once: true }}
+              >
+                <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-white/80 backdrop-blur-sm h-full relative overflow-hidden">
+                  <div className="h-2 bg-gradient-to-r from-purple-500 to-pink-500" />
+                  <CardHeader className="text-center">
+                    <motion.div
+                      className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg"
+                      whileHover={{ scale: 1.1, rotate: 5 }}
+                    >
+                      <Zap className="w-8 h-8 text-white" />
+                    </motion.div>
+                    <CardTitle className="text-2xl">Integration</CardTitle>
+                    <div className="text-4xl font-bold text-slate-900 mb-2">$0</div>
+                    <CardDescription className="text-base">
+                      No cost for school integration
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="text-center">
+                    <p className="text-slate-600 mb-4">
+                      Seamless integration into existing school systems
+                    </p>
+                    <div className="flex items-center justify-center text-green-600 font-medium">
+                      <CheckCircle className="w-4 h-4 mr-2" />
+                      Easy payments and workflow
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            </div>
+
             <motion.div
-              className="text-center mb-16"
-              initial={{ opacity: 0, y: 30 }}
+              className="text-center mt-12"
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.8, delay: 0.7 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">What People Say</h2>
-              <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-                Hear from teachers, parents, and students who have experienced the NJCSL difference.
-              </p>
+              <Card className="border-0 shadow-xl bg-gradient-to-br from-slate-50/80 to-white/80 backdrop-blur-sm max-w-4xl mx-auto">
+                <CardContent className="p-8">
+                  <h3 className="text-2xl font-bold text-slate-900 mb-4">How It Works</h3>
+                  <p className="text-slate-600 leading-relaxed mb-6">
+                    We integrate ACSL into your school for a seamless transition, making it easy for students to participate. 
+                    Payments and administrative work are handled smoothly through our partnership program, ensuring minimal 
+                    disruption to your school's existing processes.
+                  </p>
+                  <MagneticButton
+                    className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-lg hover:shadow-xl transition-all duration-300"
+                    onClick={() => window.open('mailto:contact@njcsl.org?subject=Interest in Joining NJCSL&body=Hello NJCSL Team,%0D%0A%0D%0AI am interested in incorporating ACSL exams into our school. Please connect me with your team to learn more about the process.%0D%0A%0D%0AThank you!')}
+                  >
+                    <Heart className="w-5 h-5 mr-2" />
+                    Start Integration Process
+                  </MagneticButton>
+                </CardContent>
+              </Card>
             </motion.div>
-
-            <div className="grid md:grid-cols-3 gap-8">
-              {testimonials.map((testimonial, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.2 }}
-                  viewport={{ once: true }}
-                >
-                  <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-white/80 backdrop-blur-sm h-full">
-                    <CardHeader>
-                      <div className="flex items-center space-x-3 mb-4">
-                        <Avatar className="ring-2 ring-blue-100">
-                          <AvatarImage src={testimonial.avatar || "/placeholder.svg"} alt={testimonial.name} />
-                          <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-500 text-white">
-                            {testimonial.name
-                              .split(" ")
-                              .map((n) => n[0])
-                              .join("")}
-                          </AvatarFallback>
-                        </Avatar>
-                        <div>
-                          <CardTitle className="text-lg">{testimonial.name}</CardTitle>
-                          <CardDescription>
-                            {testimonial.role} • {testimonial.school}
-                          </CardDescription>
-                        </div>
-                      </div>
-                      <div className="flex space-x-1">
-                        {Array.from({ length: testimonial.rating }).map((_, i) => (
-                          <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                        ))}
-                      </div>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-slate-600 italic leading-relaxed">"{testimonial.content}"</p>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              ))}
-            </div>
           </div>
         </section>
       </ParallaxSection>
@@ -571,7 +481,7 @@ export default function HomePage() {
       <ParallaxSection>
         <section
           id="nonprofit"
-          className="py-24 bg-gradient-to-br from-slate-50/50 to-white/50 backdrop-blur-sm relative z-20"
+          className="py-24 relative z-20"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-4xl mx-auto text-center">
