@@ -210,12 +210,12 @@ export default function HomePage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
-              Making ACSL participation accessible and affordable for elementary and middle school students across New
-              Jersey
+              We offer ACSL Elementary Division for elementary schools and Classroom Division for middle schools - 
+              making ACSL participation accessible and affordable across New Jersey
             </motion.p>
 
             <motion.div
-              className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16"
+              className="flex flex-col sm:flex-row gap-4 justify-center items-center"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
@@ -238,47 +238,6 @@ export default function HomePage() {
                 <BookOpen className="w-5 h-5 mr-2" />
                 Learn More
               </MagneticButton>
-            </motion.div>
-
-            <motion.div
-              className="grid grid-cols-3 gap-8 max-w-2xl mx-auto"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.8 }}
-            >
-              <Card className="border-0 shadow-xl bg-white/70 backdrop-blur-sm hover:shadow-2xl transition-all duration-300 group">
-                <CardContent className="p-6 text-center">
-                  <motion.div className="text-3xl font-bold text-slate-900 mb-2" whileHover={{ scale: 1.1 }}>
-                    <AnimatedCounter end={totalStudents} suffix="+" />
-                  </motion.div>
-                  <div className="text-slate-600 flex items-center justify-center">
-                    <Users className="w-4 h-4 mr-1" />
-                    Students
-                  </div>
-                </CardContent>
-              </Card>
-              <Card className="border-0 shadow-xl bg-white/70 backdrop-blur-sm hover:shadow-2xl transition-all duration-300 group">
-                <CardContent className="p-6 text-center">
-                  <motion.div className="text-3xl font-bold text-slate-900 mb-2" whileHover={{ scale: 1.1 }}>
-                    <AnimatedCounter end={totalSchools} />
-                  </motion.div>
-                  <div className="text-slate-600 flex items-center justify-center">
-                    <School className="w-4 h-4 mr-1" />
-                    Partner Schools
-                  </div>
-                </CardContent>
-              </Card>
-              <Card className="border-0 shadow-xl bg-white/70 backdrop-blur-sm hover:shadow-2xl transition-all duration-300 group">
-                <CardContent className="p-6 text-center">
-                  <motion.div className="text-3xl font-bold text-slate-900 mb-2" whileHover={{ scale: 1.1 }}>
-                    <AnimatedCounter end={5} />
-                  </motion.div>
-                  <div className="text-slate-600 flex items-center justify-center">
-                    <MapPin className="w-4 h-4 mr-1" />
-                    Townships
-                  </div>
-                </CardContent>
-              </Card>
             </motion.div>
           </div>
         </div>

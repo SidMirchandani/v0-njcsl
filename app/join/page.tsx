@@ -3,7 +3,7 @@
 
 import { motion } from "framer-motion"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { GraduationCap, Mail, School, Users, CheckCircle } from "lucide-react"
+import { GraduationCap, Mail, School, Users, CheckCircle, DollarSign } from "lucide-react"
 import Link from "next/link"
 import { InteractiveBackground } from "@/components/interactive-background"
 import { FloatingElements } from "@/components/floating-elements"
@@ -78,7 +78,7 @@ export default function JoinPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
-              If you are a school interested in incorporating ACSL exams into your curriculum, we're here to help!
+              If you are a school interested in incorporating ACSL Elementary Division (for elementary schools) or Classroom Division (for middle schools) into your curriculum, we're here to help! Both divisions are offered at the same affordable price.
             </motion.p>
 
             <motion.div
@@ -148,14 +148,14 @@ export default function JoinPage() {
             >
               {[
                 {
-                  icon: Users,
-                  title: "669+ Students",
-                  description: "Already participating in NJCSL programs"
+                  icon: DollarSign,
+                  title: "$25 per Student",
+                  description: "Way below outside charges for ACSL programs"
                 },
                 {
                   icon: School,
-                  title: "15 Partner Schools",
-                  description: "Successfully integrated ACSL programs"
+                  title: "$5 to Schools",
+                  description: "Schools receive $5 for each participating student"
                 },
                 {
                   icon: CheckCircle,
