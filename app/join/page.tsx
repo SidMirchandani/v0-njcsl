@@ -9,6 +9,10 @@ import { InteractiveBackground } from "@/components/interactive-background"
 import { FloatingElements } from "@/components/floating-elements"
 import { MagneticButton } from "@/components/magnetic-button"
 
+export const metadata = {
+  title: 'NJCSL – Join',
+}
+
 export default function JoinPage() {
   return (
     <div className="min-h-screen relative overflow-hidden">
