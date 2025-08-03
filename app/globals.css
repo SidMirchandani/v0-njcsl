@@ -128,4 +128,13 @@
 
 html {
   scroll-behavior: smooth;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.font-sans {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), 'Courier New', monospace;
 }
