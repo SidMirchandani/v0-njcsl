@@ -19,6 +19,8 @@ import {
   Heart,
   Brain,
   Target,
+  Menu,
+  X,
 } from "lucide-react"
 import Link from "next/link"
 import { InteractiveBackground } from "@/components/interactive-background"
@@ -31,6 +33,7 @@ import { ParallaxSection } from "@/components/parallax-section"
 
 export default function HomePage() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const { scrollYProgress } = useScroll()
   const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "100%"])
 
@@ -45,6 +48,12 @@ export default function HomePage() {
     window.addEventListener("mousemove", handleMouseMove)
     return () => window.removeEventListener("mousemove", handleMouseMove)
   }, [])
+
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId)
+    element?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    setIsMobileMenuOpen(false)
+  }
 
   return (
     <div className="min-h-screen relative overflow-hidden">
@@ -61,7 +70,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <motion.div
-              className="flex items-center space-x-2"
+              className="flex items-center space-x-2 cursor-pointer"
               whileHover={{ scale: 1.05 }}
               transition={{ type: "spring", stiffness: 400, damping: 10 }}
             >
@@ -72,6 +81,8 @@ export default function HomePage() {
                 NJCSL
               </span>
             </motion.div>
+            
+            {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-8">
               {["About", "Pricing", "Non-Profit"].map((item, index) => (
                 <motion.div
@@ -81,10 +92,7 @@ export default function HomePage() {
                   transition={{ delay: index * 0.1 + 0.3 }}
                 >
                   <button
-                    onClick={() => {
-                      const element = document.getElementById(item.toLowerCase().replace(" ", "").replace("-", ""));
-                      element?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }}
+                    onClick={() => scrollToSection(item.toLowerCase().replace(" ", "").replace("-", ""))}
                     className="text-slate-600 hover:text-slate-900 transition-colors relative group cursor-pointer"
                   >
                     {item}
@@ -97,15 +105,62 @@ export default function HomePage() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.7 }}
               >
-                <MagneticButton 
-                  className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-lg hover:shadow-xl transition-all duration-300"
-                  onClick={() => window.open('mailto:contact@njcsl.org?subject=Interest in Joining NJCSL&body=Hello NJCSL Team,%0D%0A%0D%0AI am interested in incorporating ACSL exams into our school. Please connect me with your team to learn more about the process.%0D%0A%0D%0AThank you!')}
-                >
-                  Get Started
-                </MagneticButton>
+                <Link href="/join">
+                  <MagneticButton 
+                    className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer"
+                  >
+                    Get Started
+                  </MagneticButton>
+                </Link>
               </motion.div>
             </div>
+
+            {/* Mobile Menu Button */}
+            <motion.button
+              className="md:hidden p-2 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              {isMobileMenuOpen ? (
+                <X className="w-6 h-6 text-slate-700" />
+              ) : (
+                <Menu className="w-6 h-6 text-slate-700" />
+              )}
+            </motion.button>
           </div>
+
+          {/* Mobile Menu */}
+          <motion.div
+            className={`md:hidden overflow-hidden ${isMobileMenuOpen ? 'max-h-64' : 'max-h-0'}`}
+            initial={false}
+            animate={{ 
+              height: isMobileMenuOpen ? 'auto' : 0,
+              opacity: isMobileMenuOpen ? 1 : 0
+            }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+          >
+            <div className="py-4 space-y-4 border-t border-slate-200/50">
+              {["About", "Pricing", "Non-Profit"].map((item) => (
+                <button
+                  key={item}
+                  onClick={() => scrollToSection(item.toLowerCase().replace(" ", "").replace("-", ""))}
+                  className="block w-full text-left px-4 py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer"
+                >
+                  {item}
+                </button>
+              ))}
+              <div className="px-4">
+                <Link href="/join">
+                  <MagneticButton 
+                    className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer"
+                  >
+                    Get Started
+                  </MagneticButton>
+                </Link>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </motion.nav>
 
@@ -165,18 +220,20 @@ export default function HomePage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
             >
-              <MagneticButton
-                size="lg"
-                className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-lg px-8 py-3 shadow-xl hover:shadow-2xl transition-all duration-300"
-                onClick={() => window.open('mailto:contact@njcsl.org?subject=Interest in Joining NJCSL&body=Hello NJCSL Team,%0D%0A%0D%0AI am interested in incorporating ACSL exams into our school. Please connect me with your team to learn more about the process.%0D%0A%0D%0AThank you!')}
-              >
-                <Zap className="w-5 h-5 mr-2" />
-                Join NJCSL Today
-              </MagneticButton>
+              <Link href="/join">
+                <MagneticButton
+                  size="lg"
+                  className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-lg px-8 py-3 shadow-xl hover:shadow-2xl transition-all duration-300 cursor-pointer"
+                >
+                  <Zap className="w-5 h-5 mr-2" />
+                  Join NJCSL Today
+                </MagneticButton>
+              </Link>
               <MagneticButton
                 size="lg"
                 variant="outline"
-                className="text-lg px-8 py-3 border-slate-300 hover:bg-slate-50 bg-white/50 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300"
+                className="text-lg px-8 py-3 border-slate-300 hover:bg-slate-50 bg-white/50 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer"
+                onClick={() => scrollToSection('about')}
               >
                 <BookOpen className="w-5 h-5 mr-2" />
                 Learn More
@@ -463,13 +520,14 @@ export default function HomePage() {
                     Payments and administrative work are handled smoothly through our partnership program, ensuring minimal 
                     disruption to your school's existing processes.
                   </p>
-                  <MagneticButton
-                    className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-lg hover:shadow-xl transition-all duration-300"
-                    onClick={() => window.open('mailto:contact@njcsl.org?subject=Interest in Joining NJCSL&body=Hello NJCSL Team,%0D%0A%0D%0AI am interested in incorporating ACSL exams into our school. Please connect me with your team to learn more about the process.%0D%0A%0D%0AThank you!')}
-                  >
-                    <Heart className="w-5 h-5 mr-2" />
-                    Start Integration Process
-                  </MagneticButton>
+                  <Link href="/join">
+                    <MagneticButton
+                      className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer"
+                    >
+                      <Heart className="w-5 h-5 mr-2" />
+                      Start Integration Process
+                    </MagneticButton>
+                  </Link>
                 </CardContent>
               </Card>
             </motion.div>

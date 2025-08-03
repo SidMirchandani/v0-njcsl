@@ -131,15 +131,35 @@ html {
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
-body {
-  background: linear-gradient(to bottom right, rgb(248 250 252), rgb(255 255 255), rgb(248 250 252));
-  min-height: 100vh;
-}
-
 .font-sans {
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
 .font-mono {
   font-family: var(--font-mono), 'Courier New', monospace;
+}
+
+/* Interactive elements cursor styling */
+button,
+a,
+[role="button"],
+.cursor-pointer {
+  cursor: pointer;
+}
+
+button:hover,
+a:hover,
+[role="button"]:hover,
+.cursor-pointer:hover {
+  cursor: pointer;
+}
+
+/* Ensure all card hover states show pointer */
+.group:hover {
+  cursor: pointer;
+}
+
+body {
+  background: linear-gradient(to bottom right, rgb(248 250 252), rgb(255 255 255), rgb(248 250 252));
+  min-height: 100vh;
 }
