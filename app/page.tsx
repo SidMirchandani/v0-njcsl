@@ -84,7 +84,7 @@ export default function HomePage() {
             
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-8">
-              {["About", "Pricing", "Non-Profit"].map((item, index) => (
+              {["About", "Pricing", "Schedule", "Non-Profit"].map((item, index) => (
                 <motion.div
                   key={item}
                   initial={{ opacity: 0, y: -20 }}
@@ -141,7 +141,7 @@ export default function HomePage() {
             transition={{ duration: 0.3, ease: "easeInOut" }}
           >
             <div className="py-4 space-y-4 border-t border-slate-200/50">
-              {["About", "Pricing", "Non-Profit"].map((item) => (
+              {["About", "Pricing", "Schedule", "Non-Profit"].map((item) => (
                 <button
                   key={item}
                   onClick={() => scrollToSection(item.toLowerCase().replace(" ", "").replace("-", ""))}
@@ -490,6 +490,220 @@ export default function HomePage() {
                 </CardContent>
               </Card>
             </motion.div>
+          </div>
+        </section>
+      </ParallaxSection>
+
+      {/* Schedule Section */}
+      <ParallaxSection>
+        <section
+          id="schedule"
+          className="py-24 relative z-20"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div
+              className="text-center mb-16"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">2024-2025 ACSL Schedule</h2>
+              <p className="text-xl text-slate-600 max-w-3xl mx-auto">
+                Important dates for study sessions, contests, and finals throughout the academic year.
+              </p>
+            </motion.div>
+
+            <div className="max-w-4xl mx-auto">
+              <div className="space-y-6">
+                {[
+                  {
+                    date: "Dec 1",
+                    time: "",
+                    event: "All Contests Study Materials posted",
+                    type: "materials",
+                    icon: BookOpen,
+                    delay: 0,
+                  },
+                  {
+                    date: "Dec 13",
+                    time: "6:00-7:30 PM",
+                    event: "Teaching for Contest 1",
+                    type: "teaching",
+                    icon: School,
+                    delay: 0.1,
+                  },
+                  {
+                    date: "Dec 20, 21",
+                    time: "6:00-7:00 PM",
+                    event: "ACSL Contest 1 Exam on Zoom",
+                    type: "contest",
+                    icon: Trophy,
+                    delay: 0.2,
+                  },
+                  {
+                    date: "Feb 14",
+                    time: "6:00-7:30 PM",
+                    event: "Teaching for Contest 2",
+                    type: "teaching",
+                    icon: School,
+                    delay: 0.3,
+                  },
+                  {
+                    date: "Feb 21, 22",
+                    time: "6:00-7:00 PM",
+                    event: "ACSL Contest 2 Exam on Zoom",
+                    type: "contest",
+                    icon: Trophy,
+                    delay: 0.4,
+                  },
+                  {
+                    date: "Mar 28",
+                    time: "6:00-7:30 PM",
+                    event: "Teaching for Contest 3",
+                    type: "teaching",
+                    icon: School,
+                    delay: 0.5,
+                  },
+                  {
+                    date: "Apr 4, 5",
+                    time: "6:00-7:00 PM",
+                    event: "ACSL Contest 3 Exam on Zoom",
+                    type: "contest",
+                    icon: Trophy,
+                    delay: 0.6,
+                  },
+                  {
+                    date: "May 2",
+                    time: "6:00-7:30 PM",
+                    event: "Teaching for Contest 4",
+                    type: "teaching",
+                    icon: School,
+                    delay: 0.7,
+                  },
+                  {
+                    date: "May 9, 10",
+                    time: "6:00-7:00 PM",
+                    event: "ACSL Contest 4 Exam on Zoom",
+                    type: "contest",
+                    icon: Trophy,
+                    delay: 0.8,
+                  },
+                  {
+                    date: "May 16",
+                    time: "6:00-7:30 PM",
+                    event: "Teaching for Finals",
+                    type: "teaching",
+                    icon: School,
+                    delay: 0.9,
+                  },
+                  {
+                    date: "May 23",
+                    time: "2:00-3:30 PM",
+                    event: "ACSL Finals Exam on Zoom",
+                    type: "finals",
+                    icon: Star,
+                    delay: 1.0,
+                  },
+                ].map((item, index) => {
+                  const getEventStyles = (type: string) => {
+                    switch (type) {
+                      case "materials":
+                        return {
+                          cardBg: "bg-gradient-to-r from-blue-50/80 to-cyan-50/80",
+                          iconBg: "from-blue-500 to-cyan-500",
+                          borderColor: "border-blue-200/50",
+                        }
+                      case "teaching":
+                        return {
+                          cardBg: "bg-gradient-to-r from-green-50/80 to-emerald-50/80",
+                          iconBg: "from-green-500 to-emerald-500",
+                          borderColor: "border-green-200/50",
+                        }
+                      case "contest":
+                        return {
+                          cardBg: "bg-gradient-to-r from-orange-50/80 to-red-50/80",
+                          iconBg: "from-orange-500 to-red-500",
+                          borderColor: "border-orange-200/50",
+                        }
+                      case "finals":
+                        return {
+                          cardBg: "bg-gradient-to-r from-purple-50/80 to-pink-50/80",
+                          iconBg: "from-purple-500 to-pink-500",
+                          borderColor: "border-purple-200/50",
+                        }
+                      default:
+                        return {
+                          cardBg: "bg-white/80",
+                          iconBg: "from-slate-500 to-slate-600",
+                          borderColor: "border-slate-200/50",
+                        }
+                    }
+                  }
+
+                  const styles = getEventStyles(item.type)
+
+                  return (
+                    <motion.div
+                      key={index}
+                      initial={{ opacity: 0, x: -30 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.6, delay: item.delay }}
+                      viewport={{ once: true }}
+                    >
+                      <Card className={`border-0 shadow-lg hover:shadow-xl transition-all duration-300 ${styles.cardBg} backdrop-blur-sm border ${styles.borderColor}`}>
+                        <CardContent className="p-6">
+                          <div className="flex items-center space-x-4">
+                            <motion.div
+                              className={`w-12 h-12 bg-gradient-to-br ${styles.iconBg} rounded-lg flex items-center justify-center shadow-lg flex-shrink-0`}
+                              whileHover={{ scale: 1.1, rotate: 5 }}
+                              transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                            >
+                              <item.icon className="w-6 h-6 text-white" />
+                            </motion.div>
+                            
+                            <div className="flex-1">
+                              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                                <div className="mb-2 sm:mb-0">
+                                  <h3 className="text-lg font-semibold text-slate-900 mb-1">
+                                    {item.event}
+                                  </h3>
+                                  <div className="flex flex-col sm:flex-row sm:items-center sm:space-x-4 text-slate-600">
+                                    <span className="font-medium">{item.date}</span>
+                                    {item.time && (
+                                      <span className="text-sm">{item.time}</span>
+                                    )}
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </motion.div>
+                  )
+                })}
+              </div>
+
+              <motion.div
+                className="text-center mt-12"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 1.2 }}
+                viewport={{ once: true }}
+              >
+                <Card className="border-0 shadow-xl bg-gradient-to-br from-slate-50/80 to-white/80 backdrop-blur-sm">
+                  <CardContent className="p-8">
+                    <h3 className="text-xl font-bold text-slate-900 mb-4">Important Notes</h3>
+                    <div className="space-y-2 text-slate-600">
+                      <p>• All teaching sessions and exams will be conducted via Zoom</p>
+                      <p>• Contest exams are offered on two consecutive days for flexibility</p>
+                      <p>• Study materials will be available from December 1st onwards</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            </div>
           </div>
         </section>
       </ParallaxSection>
