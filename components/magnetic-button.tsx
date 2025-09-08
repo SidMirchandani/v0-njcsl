@@ -1,55 +1,30 @@
-import React, { useRef, useEffect, forwardRef, useState } from 'react'
-import { motion } from 'framer-motion'
-import { Button } from "@/components/ui/button"
+"use client"
 
-interface MagneticButtonProps {
+import type React from "react"
+
+import { motion } from "framer-motion"
+import { Button } from "@/components/ui/button"
+import type { ButtonProps } from "@/components/ui/button"
+import { forwardRef } from "react"
+
+interface MagneticButtonProps extends ButtonProps {
   children: React.ReactNode
-  className?: string
-  size?: 'default' | 'sm' | 'lg' | 'icon'
-  onClick?: () => void
-  variant?: "default" | "destructive" | "outline" | "secondary" | "ghost" | "link"
 }
 
 export const MagneticButton = forwardRef<HTMLButtonElement, MagneticButtonProps>(
-  ({ children, className, size = 'default', onClick, variant }, ref) => {
-    const magneticRef = useRef<HTMLDivElement>(null)
-    const [position, setPosition] = useState({ x: 0, y: 0 })
-
-    const handleMouseMove = (e: React.MouseEvent) => {
-      if (!magneticRef.current) return
-
-      const { clientX, clientY } = e
-      const { left, top, width, height } = magneticRef.current.getBoundingClientRect()
-      const x = (clientX - left - width / 2) * 0.15
-      const y = (clientY - top - height / 2) * 0.15
-
-      setPosition({ x, y })
-    }
-
-    const handleMouseLeave = () => {
-      setPosition({ x: 0, y: 0 })
-    }
-
-    const controls = {
-      x: position.x,
-      y: position.y,
-    }
-
+  ({ children, className, ...props }, ref) => {
     return (
       <motion.div
-        ref={magneticRef}
-        className="inline-block"
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        animate={controls}
-        initial={{ x: 0, y: 0 }}
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+        transition={{ type: "spring", stiffness: 400, damping: 10 }}
       >
-        <Button ref={ref} className={className} size={size} onClick={onClick} variant={variant}>
+        <Button ref={ref} className={`cursor-pointer ${className}`} {...props}>
           {children}
         </Button>
       </motion.div>
     )
-  }
+  },
 )
 
-MagneticButton.displayName = 'MagneticButton'
+MagneticButton.displayName = "MagneticButton"

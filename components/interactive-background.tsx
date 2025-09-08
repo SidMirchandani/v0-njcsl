@@ -2,17 +2,8 @@
 
 import { useEffect, useRef } from "react"
 
-interface Dot {
-  x: number
-  y: number
-  baseOpacity: number
-}
-
 export function InteractiveBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const dotsRef = useRef<Dot[]>([])
-  const mouseRef = useRef({ x: 0, y: 0 })
-  const animationRef = useRef<number>()
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -24,66 +15,72 @@ export function InteractiveBackground() {
     const resizeCanvas = () => {
       canvas.width = window.innerWidth
       canvas.height = window.innerHeight
-      initDots()
-    }
-
-    const initDots = () => {
-      const dots: Dot[] = []
-      const spacing = 40
-      const cols = Math.ceil(canvas.width / spacing)
-      const rows = Math.ceil(canvas.height / spacing)
-
-      for (let i = 0; i < cols; i++) {
-        for (let j = 0; j < rows; j++) {
-          dots.push({
-            x: i * spacing + spacing / 2,
-            y: j * spacing + spacing / 2,
-            baseOpacity: Math.random() * 0.3 + 0.1,
-          })
-        }
-      }
-      dotsRef.current = dots
-    }
-
-    const handleMouseMove = (e: MouseEvent) => {
-      mouseRef.current = { x: e.clientX, y: e.clientY }
-    }
-
-    const animate = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height)
-
-      dotsRef.current.forEach((dot) => {
-        const distance = Math.sqrt(Math.pow(mouseRef.current.x - dot.x, 2) + Math.pow(mouseRef.current.y - dot.y, 2))
-
-        const maxDistance = 150
-        const proximity = Math.max(0, 1 - distance / maxDistance)
-
-        // Create color based on proximity
-        const hue = 220 + proximity * 60 // Blue to purple
-        const saturation = 50 + proximity * 50
-        const lightness = 60 + proximity * 30
-        const alpha = dot.baseOpacity + proximity * 0.8
-
-        ctx.fillStyle = `hsla(${hue}, ${saturation}%, ${lightness}%, ${alpha})`
-        ctx.beginPath()
-        ctx.arc(dot.x, dot.y, 1 + proximity * 2, 0, Math.PI * 2)
-        ctx.fill()
-      })
-
-      animationRef.current = requestAnimationFrame(animate)
     }
 
     resizeCanvas()
     window.addEventListener("resize", resizeCanvas)
+
+    const dots: Array<{ x: number; y: number; baseOpacity: number }> = []
+    const gridSize = 40
+    const dotRadius = 1.5
+
+    // Create grid of dots
+    for (let x = 0; x < canvas.width; x += gridSize) {
+      for (let y = 0; y < canvas.height; y += gridSize) {
+        dots.push({
+          x: x + gridSize / 2,
+          y: y + gridSize / 2,
+          baseOpacity: 0.1,
+        })
+      }
+    }
+
+    let mouseX = 0
+    let mouseY = 0
+
+    const handleMouseMove = (e: MouseEvent) => {
+      mouseX = e.clientX
+      mouseY = e.clientY
+    }
+
     window.addEventListener("mousemove", handleMouseMove)
+
+    const animate = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+
+      dots.forEach((dot) => {
+        const distance = Math.sqrt(Math.pow(mouseX - dot.x, 2) + Math.pow(mouseY - dot.y, 2))
+
+        const maxDistance = 150
+        let opacity = dot.baseOpacity
+        let color = "148, 163, 184" // slate-400
+
+        if (distance < maxDistance) {
+          const influence = 1 - distance / maxDistance
+          opacity = dot.baseOpacity + influence * 0.8
+
+          // Interpolate to emerald color based on proximity
+          const emeraldInfluence = influence * 0.7
+          const r = Math.round(148 + (16 - 148) * emeraldInfluence)
+          const g = Math.round(163 + (185 - 163) * emeraldInfluence)
+          const b = Math.round(184 + (129 - 184) * emeraldInfluence)
+          color = `${r}, ${g}, ${b}`
+        }
+
+        ctx.beginPath()
+        ctx.arc(dot.x, dot.y, dotRadius, 0, Math.PI * 2)
+        ctx.fillStyle = `rgba(${color}, ${opacity})`
+        ctx.fill()
+      })
+
+      requestAnimationFrame(animate)
+    }
+
     animate()
 
     return () => {
       window.removeEventListener("resize", resizeCanvas)
       window.removeEventListener("mousemove", handleMouseMove)
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current)
-      }
     }
   }, [])
 

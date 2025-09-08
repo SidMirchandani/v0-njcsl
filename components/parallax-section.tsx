@@ -2,7 +2,7 @@
 
 import type React from "react"
 
-import { useScroll, useTransform, motion } from "framer-motion"
+import { motion, useScroll, useTransform } from "framer-motion"
 import { useRef } from "react"
 
 interface ParallaxSectionProps {

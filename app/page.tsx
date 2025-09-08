@@ -4,32 +4,27 @@ import { useState, useEffect } from "react"
 import { motion, useScroll, useTransform } from "framer-motion"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import {
-  GraduationCap,
   School,
   Trophy,
   BookOpen,
   DollarSign,
-  MapPin,
   ExternalLink,
   CheckCircle,
   Sparkles,
   Star,
-  Users,
   Zap,
   Heart,
   Brain,
   Target,
   Menu,
   X,
+  Code,
+  ArrowRight,
 } from "lucide-react"
 import Link from "next/link"
 import { InteractiveBackground } from "@/components/interactive-background"
 import { FloatingElements } from "@/components/floating-elements"
-import { AnimatedCounter } from "@/components/animated-counter"
-import { MagneticButton } from "@/components/magnetic-button"
 import { ParallaxSection } from "@/components/parallax-section"
-
-
 
 export default function HomePage() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
@@ -51,7 +46,7 @@ export default function HomePage() {
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId)
-    element?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    element?.scrollIntoView({ behavior: "smooth", block: "start" })
     setIsMobileMenuOpen(false)
   }
 
@@ -62,7 +57,7 @@ export default function HomePage() {
 
       {/* Navigation */}
       <motion.nav
-        className="sticky top-0 z-50 backdrop-blur-xl bg-white/80 border-b border-slate-200/50"
+        className="sticky top-0 z-50 glass border-b border-white/20"
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
@@ -74,14 +69,12 @@ export default function HomePage() {
               whileHover={{ scale: 1.05 }}
               transition={{ type: "spring", stiffness: 400, damping: 10 }}
             >
-              <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center shadow-lg">
-                <GraduationCap className="w-5 h-5 text-white" />
+              <div className="w-8 h-8 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-lg flex items-center justify-center shadow-lg">
+                <Code className="w-5 h-5 text-white" />
               </div>
-              <span className="text-xl font-bold bg-gradient-to-r from-slate-900 to-slate-600 bg-clip-text text-transparent">
-                NJCSL
-              </span>
+              <span className="text-xl font-bold gradient-text">NJCSL</span>
             </motion.div>
-            
+
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-8">
               {["About", "Pricing", "Schedule", "Non-Profit"].map((item, index) => (
@@ -93,10 +86,10 @@ export default function HomePage() {
                 >
                   <button
                     onClick={() => scrollToSection(item.toLowerCase().replace(" ", "").replace("-", ""))}
-                    className="text-slate-600 hover:text-slate-900 transition-colors relative group cursor-pointer"
+                    className="text-slate-600 hover:text-emerald-600 transition-colors relative group cursor-pointer font-medium"
                   >
                     {item}
-                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-600 to-purple-600 group-hover:w-full transition-all duration-300" />
+                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-emerald-500 to-emerald-600 group-hover:w-full transition-all duration-300" />
                   </button>
                 </motion.div>
               ))}
@@ -105,13 +98,12 @@ export default function HomePage() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.7 }}
               >
-                <Link href="/join">
-                  <MagneticButton 
-                    className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer"
-                  >
-                    Get Started
-                  </MagneticButton>
-                </Link>
+                <button
+                  onClick={() => scrollToSection("join")}
+                  className="btn-primary px-6 py-2 rounded-lg font-medium"
+                >
+                  Get Started
+                </button>
               </motion.div>
             </div>
 
@@ -132,11 +124,11 @@ export default function HomePage() {
 
           {/* Mobile Menu */}
           <motion.div
-            className={`md:hidden overflow-hidden ${isMobileMenuOpen ? 'max-h-64' : 'max-h-0'}`}
+            className={`md:hidden overflow-hidden ${isMobileMenuOpen ? "max-h-64" : "max-h-0"}`}
             initial={false}
-            animate={{ 
-              height: isMobileMenuOpen ? 'auto' : 0,
-              opacity: isMobileMenuOpen ? 1 : 0
+            animate={{
+              height: isMobileMenuOpen ? "auto" : 0,
+              opacity: isMobileMenuOpen ? 1 : 0,
             }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
           >
@@ -145,19 +137,18 @@ export default function HomePage() {
                 <button
                   key={item}
                   onClick={() => scrollToSection(item.toLowerCase().replace(" ", "").replace("-", ""))}
-                  className="block w-full text-left px-4 py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer"
+                  className="block w-full text-left px-4 py-2 text-slate-600 hover:text-emerald-600 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer font-medium"
                 >
                   {item}
                 </button>
               ))}
               <div className="px-4">
-                <Link href="/join">
-                  <MagneticButton 
-                    className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer"
-                  >
-                    Get Started
-                  </MagneticButton>
-                </Link>
+                <button
+                  onClick={() => scrollToSection("join")}
+                  className="w-full btn-primary px-6 py-2 rounded-lg font-medium"
+                >
+                  Get Started
+                </button>
               </div>
             </div>
           </motion.div>
@@ -167,19 +158,19 @@ export default function HomePage() {
       {/* Hero Section */}
       <section className="relative overflow-hidden min-h-screen flex items-center">
         <motion.div
-          className="absolute inset-0 bg-gradient-to-br from-blue-50/50 via-indigo-50/50 to-purple-50/50"
+          className="absolute inset-0 bg-gradient-to-br from-emerald-50/50 via-white/50 to-emerald-50/50"
           style={{ y: backgroundY }}
         />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 z-20">
           <div className="text-center">
             <motion.div
-              className="inline-flex items-center space-x-2 bg-white/60 backdrop-blur-sm rounded-full px-4 py-2 mb-8 border border-slate-200/50 shadow-lg"
+              className="inline-flex items-center space-x-2 glass rounded-full px-4 py-2 mb-8 border border-white/20 shadow-lg"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <Sparkles className="w-4 h-4 text-blue-600" />
+              <Sparkles className="w-4 h-4 text-emerald-600" />
               <span className="text-sm font-medium text-slate-700">Empowering Young Minds in Computer Science</span>
             </motion.div>
 
@@ -189,19 +180,9 @@ export default function HomePage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              <span className="bg-gradient-to-r from-slate-900 via-blue-900 to-purple-900 bg-clip-text text-transparent">
-                New Jersey
-              </span>
+              <span className="gradient-text">New Jersey</span>
               <br />
-              <motion.span
-                className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
-                animate={{
-                  backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
-                }}
-                transition={{ duration: 3, repeat: Number.POSITIVE_INFINITY }}
-              >
-                Computer Science League
-              </motion.span>
+              <span className="text-slate-800">Computer Science League</span>
             </motion.h1>
 
             <motion.p
@@ -210,7 +191,7 @@ export default function HomePage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
-              We offer ACSL Elementary Division for elementary schools and Classroom Division for middle schools - 
+              We offer ACSL Elementary Division for elementary schools and Classroom Division for middle schools -
               making ACSL participation accessible and affordable across New Jersey
             </motion.p>
 
@@ -220,24 +201,20 @@ export default function HomePage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
             >
-              <Link href="/join">
-                <MagneticButton
-                  size="lg"
-                  className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-lg px-8 py-3 shadow-xl hover:shadow-2xl transition-all duration-300 cursor-pointer"
-                >
-                  <Zap className="w-5 h-5 mr-2" />
-                  Join NJCSL Today
-                </MagneticButton>
-              </Link>
-              <MagneticButton
-                size="lg"
-                variant="outline"
-                className="text-lg px-8 py-3 border-slate-300 hover:bg-slate-50 bg-white/50 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer"
-                onClick={() => scrollToSection('about')}
+              <button
+                onClick={() => scrollToSection("join")}
+                className="btn-primary text-lg px-8 py-3 rounded-lg font-medium flex items-center gap-2"
               >
-                <BookOpen className="w-5 h-5 mr-2" />
+                <Zap className="w-5 h-5" />
+                Join NJCSL Today
+              </button>
+              <button
+                onClick={() => scrollToSection("about")}
+                className="text-lg px-8 py-3 border border-slate-300 hover:bg-slate-50 bg-white/50 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer rounded-lg font-medium flex items-center gap-2"
+              >
+                <BookOpen className="w-5 h-5" />
                 Learn More
-              </MagneticButton>
+              </button>
             </motion.div>
           </div>
         </div>
@@ -319,7 +296,7 @@ export default function HomePage() {
                   transition={{ duration: 0.6, delay: feature.delay }}
                   viewport={{ once: true }}
                 >
-                  <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 group bg-white/70 backdrop-blur-sm h-full">
+                  <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 group glass h-full card-hover">
                     <CardHeader>
                       <motion.div
                         className={`w-12 h-12 bg-gradient-to-br ${feature.color} rounded-lg flex items-center justify-center mb-4 shadow-lg`}
@@ -328,7 +305,7 @@ export default function HomePage() {
                       >
                         <feature.icon className="w-6 h-6 text-white" />
                       </motion.div>
-                      <CardTitle className="text-xl group-hover:text-blue-600 transition-colors">
+                      <CardTitle className="text-xl group-hover:text-emerald-600 transition-colors">
                         {feature.title}
                       </CardTitle>
                     </CardHeader>
@@ -345,10 +322,7 @@ export default function HomePage() {
 
       {/* Pricing Section */}
       <ParallaxSection>
-        <section
-          id="pricing"
-          className="py-24 relative z-20"
-        >
+        <section id="pricing" className="py-24 relative z-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               className="text-center mb-16"
@@ -370,7 +344,7 @@ export default function HomePage() {
                 transition={{ duration: 0.6, delay: 0.1 }}
                 viewport={{ once: true }}
               >
-                <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-white/80 backdrop-blur-sm h-full relative overflow-hidden">
+                <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 glass h-full relative overflow-hidden card-hover">
                   <div className="h-2 bg-gradient-to-r from-blue-500 to-cyan-500" />
                   <CardHeader className="text-center">
                     <motion.div
@@ -381,14 +355,10 @@ export default function HomePage() {
                     </motion.div>
                     <CardTitle className="text-2xl">Student Fee</CardTitle>
                     <div className="text-4xl font-bold text-slate-900 mb-2">$25</div>
-                    <CardDescription className="text-base">
-                      Per student for full ACSL participation
-                    </CardDescription>
+                    <CardDescription className="text-base">Per student for full ACSL participation</CardDescription>
                   </CardHeader>
                   <CardContent className="text-center">
-                    <p className="text-slate-600 mb-4">
-                      Way below outside charges for ACSL programs
-                    </p>
+                    <p className="text-slate-600 mb-4">Way below outside charges for ACSL programs</p>
                     <div className="flex items-center justify-center text-green-600 font-medium">
                       <CheckCircle className="w-4 h-4 mr-2" />
                       Affordable for all families
@@ -403,7 +373,7 @@ export default function HomePage() {
                 transition={{ duration: 0.6, delay: 0.3 }}
                 viewport={{ once: true }}
               >
-                <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-white/80 backdrop-blur-sm h-full relative overflow-hidden">
+                <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 glass h-full relative overflow-hidden card-hover">
                   <div className="h-2 bg-gradient-to-r from-green-500 to-emerald-500" />
                   <CardHeader className="text-center">
                     <motion.div
@@ -414,14 +384,10 @@ export default function HomePage() {
                     </motion.div>
                     <CardTitle className="text-2xl">School Benefit</CardTitle>
                     <div className="text-4xl font-bold text-slate-900 mb-2">$5</div>
-                    <CardDescription className="text-base">
-                      Per student back to the school
-                    </CardDescription>
+                    <CardDescription className="text-base">Per student back to the school</CardDescription>
                   </CardHeader>
                   <CardContent className="text-center">
-                    <p className="text-slate-600 mb-4">
-                      Schools receive funding for each participating student
-                    </p>
+                    <p className="text-slate-600 mb-4">Schools receive funding for each participating student</p>
                     <div className="flex items-center justify-center text-green-600 font-medium">
                       <CheckCircle className="w-4 h-4 mr-2" />
                       Support for school programs
@@ -436,7 +402,7 @@ export default function HomePage() {
                 transition={{ duration: 0.6, delay: 0.5 }}
                 viewport={{ once: true }}
               >
-                <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 bg-white/80 backdrop-blur-sm h-full relative overflow-hidden">
+                <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 glass h-full relative overflow-hidden card-hover">
                   <div className="h-2 bg-gradient-to-r from-purple-500 to-pink-500" />
                   <CardHeader className="text-center">
                     <motion.div
@@ -447,14 +413,10 @@ export default function HomePage() {
                     </motion.div>
                     <CardTitle className="text-2xl">Integration</CardTitle>
                     <div className="text-4xl font-bold text-slate-900 mb-2">$0</div>
-                    <CardDescription className="text-base">
-                      No cost for school integration
-                    </CardDescription>
+                    <CardDescription className="text-base">No cost for school integration</CardDescription>
                   </CardHeader>
                   <CardContent className="text-center">
-                    <p className="text-slate-600 mb-4">
-                      Seamless integration into existing school systems
-                    </p>
+                    <p className="text-slate-600 mb-4">Seamless integration into existing school systems</p>
                     <div className="flex items-center justify-center text-green-600 font-medium">
                       <CheckCircle className="w-4 h-4 mr-2" />
                       Easy payments and workflow
@@ -471,22 +433,21 @@ export default function HomePage() {
               transition={{ duration: 0.8, delay: 0.7 }}
               viewport={{ once: true }}
             >
-              <Card className="border-0 shadow-xl bg-gradient-to-br from-slate-50/80 to-white/80 backdrop-blur-sm max-w-4xl mx-auto">
+              <Card className="border-0 shadow-xl glass max-w-4xl mx-auto card-hover">
                 <CardContent className="p-8">
                   <h3 className="text-2xl font-bold text-slate-900 mb-4">How It Works</h3>
                   <p className="text-slate-600 leading-relaxed mb-6">
-                    We integrate ACSL into your school for a seamless transition, making it easy for students to participate. 
-                    Payments and administrative work are handled smoothly through our partnership program, ensuring minimal 
-                    disruption to your school's existing processes.
+                    We integrate ACSL into your school for a seamless transition, making it easy for students to
+                    participate. Payments and administrative work are handled smoothly through our partnership program,
+                    ensuring minimal disruption to your school's existing processes.
                   </p>
-                  <Link href="/join">
-                    <MagneticButton
-                      className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer"
-                    >
-                      <Heart className="w-5 h-5 mr-2" />
-                      Start Integration Process
-                    </MagneticButton>
-                  </Link>
+                  <button
+                    onClick={() => scrollToSection("join")}
+                    className="btn-primary px-6 py-3 rounded-lg font-medium flex items-center gap-2 mx-auto"
+                  >
+                    <Heart className="w-5 h-5" />
+                    Start Integration Process
+                  </button>
                 </CardContent>
               </Card>
             </motion.div>
@@ -496,10 +457,7 @@ export default function HomePage() {
 
       {/* Schedule Section */}
       <ParallaxSection>
-        <section
-          id="schedule"
-          className="py-24 relative z-20"
-        >
+        <section id="schedule" className="py-24 relative z-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               className="text-center mb-16"
@@ -515,174 +473,186 @@ export default function HomePage() {
             </motion.div>
 
             <div className="max-w-4xl mx-auto">
-              <div className="space-y-6">
-                {[
-                  {
-                    date: "Dec 1",
-                    time: "",
-                    event: "All Contests Study Materials posted",
-                    type: "materials",
-                    icon: BookOpen,
-                    delay: 0,
-                  },
-                  {
-                    date: "Dec 13",
-                    time: "6:00-7:30 PM",
-                    event: "Teaching for Contest 1",
-                    type: "teaching",
-                    icon: School,
-                    delay: 0.1,
-                  },
-                  {
-                    date: "Dec 20, 21",
-                    time: "6:00-7:00 PM",
-                    event: "ACSL Contest 1 Exam on Zoom",
-                    type: "contest",
-                    icon: Trophy,
-                    delay: 0.2,
-                  },
-                  {
-                    date: "Feb 14",
-                    time: "6:00-7:30 PM",
-                    event: "Teaching for Contest 2",
-                    type: "teaching",
-                    icon: School,
-                    delay: 0.3,
-                  },
-                  {
-                    date: "Feb 21, 22",
-                    time: "6:00-7:00 PM",
-                    event: "ACSL Contest 2 Exam on Zoom",
-                    type: "contest",
-                    icon: Trophy,
-                    delay: 0.4,
-                  },
-                  {
-                    date: "Mar 28",
-                    time: "6:00-7:30 PM",
-                    event: "Teaching for Contest 3",
-                    type: "teaching",
-                    icon: School,
-                    delay: 0.5,
-                  },
-                  {
-                    date: "Apr 4, 5",
-                    time: "6:00-7:00 PM",
-                    event: "ACSL Contest 3 Exam on Zoom",
-                    type: "contest",
-                    icon: Trophy,
-                    delay: 0.6,
-                  },
-                  {
-                    date: "May 2",
-                    time: "6:00-7:30 PM",
-                    event: "Teaching for Contest 4",
-                    type: "teaching",
-                    icon: School,
-                    delay: 0.7,
-                  },
-                  {
-                    date: "May 9, 10",
-                    time: "6:00-7:00 PM",
-                    event: "ACSL Contest 4 Exam on Zoom",
-                    type: "contest",
-                    icon: Trophy,
-                    delay: 0.8,
-                  },
-                  {
-                    date: "May 16",
-                    time: "6:00-7:30 PM",
-                    event: "Teaching for Finals",
-                    type: "teaching",
-                    icon: School,
-                    delay: 0.9,
-                  },
-                  {
-                    date: "May 23",
-                    time: "2:00-3:30 PM",
-                    event: "ACSL Finals Exam on Zoom",
-                    type: "finals",
-                    icon: Star,
-                    delay: 1.0,
-                  },
-                ].map((item, index) => {
-                  const getEventStyles = (type: string) => {
-                    switch (type) {
-                      case "materials":
-                        return {
-                          cardBg: "bg-gradient-to-r from-blue-50/80 to-cyan-50/80",
-                          iconBg: "from-blue-500 to-cyan-500",
-                          borderColor: "border-blue-200/50",
-                        }
-                      case "teaching":
-                        return {
-                          cardBg: "bg-gradient-to-r from-green-50/80 to-emerald-50/80",
-                          iconBg: "from-green-500 to-emerald-500",
-                          borderColor: "border-green-200/50",
-                        }
-                      case "contest":
-                        return {
-                          cardBg: "bg-gradient-to-r from-orange-50/80 to-red-50/80",
-                          iconBg: "from-orange-500 to-red-500",
-                          borderColor: "border-orange-200/50",
-                        }
-                      case "finals":
-                        return {
-                          cardBg: "bg-gradient-to-r from-purple-50/80 to-pink-50/80",
-                          iconBg: "from-purple-500 to-pink-500",
-                          borderColor: "border-purple-200/50",
-                        }
-                      default:
-                        return {
-                          cardBg: "bg-white/80",
-                          iconBg: "from-slate-500 to-slate-600",
-                          borderColor: "border-slate-200/50",
-                        }
+              <div className="relative">
+                {/* Timeline line */}
+                <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-emerald-400 to-emerald-600"></div>
+
+                <div className="space-y-8">
+                  {[
+                    {
+                      date: "Dec 1",
+                      time: "",
+                      event: "All Contests Study Materials posted",
+                      type: "materials",
+                      icon: BookOpen,
+                      delay: 0,
+                    },
+                    {
+                      date: "Dec 13",
+                      time: "6:00-7:30 PM",
+                      event: "Teaching for Contest 1",
+                      type: "teaching",
+                      icon: School,
+                      delay: 0.1,
+                    },
+                    {
+                      date: "Dec 20, 21",
+                      time: "6:00-7:00 PM",
+                      event: "ACSL Contest 1 Exam on Zoom",
+                      type: "contest",
+                      icon: Trophy,
+                      delay: 0.2,
+                    },
+                    {
+                      date: "Feb 14",
+                      time: "6:00-7:30 PM",
+                      event: "Teaching for Contest 2",
+                      type: "teaching",
+                      icon: School,
+                      delay: 0.3,
+                    },
+                    {
+                      date: "Feb 21, 22",
+                      time: "6:00-7:00 PM",
+                      event: "ACSL Contest 2 Exam on Zoom",
+                      type: "contest",
+                      icon: Trophy,
+                      delay: 0.4,
+                    },
+                    {
+                      date: "Mar 28",
+                      time: "6:00-7:30 PM",
+                      event: "Teaching for Contest 3",
+                      type: "teaching",
+                      icon: School,
+                      delay: 0.5,
+                    },
+                    {
+                      date: "Apr 4, 5",
+                      time: "6:00-7:00 PM",
+                      event: "ACSL Contest 3 Exam on Zoom",
+                      type: "contest",
+                      icon: Trophy,
+                      delay: 0.6,
+                    },
+                    {
+                      date: "May 2",
+                      time: "6:00-7:30 PM",
+                      event: "Teaching for Contest 4",
+                      type: "teaching",
+                      icon: School,
+                      delay: 0.7,
+                    },
+                    {
+                      date: "May 9, 10",
+                      time: "6:00-7:00 PM",
+                      event: "ACSL Contest 4 Exam on Zoom",
+                      type: "contest",
+                      icon: Trophy,
+                      delay: 0.8,
+                    },
+                    {
+                      date: "May 16",
+                      time: "6:00-7:30 PM",
+                      event: "Teaching for Finals",
+                      type: "teaching",
+                      icon: School,
+                      delay: 0.9,
+                    },
+                    {
+                      date: "May 23",
+                      time: "2:00-3:30 PM",
+                      event: "ACSL Finals Exam on Zoom",
+                      type: "finals",
+                      icon: Star,
+                      delay: 1.0,
+                    },
+                  ].map((item, index) => {
+                    const getEventStyles = (type: string) => {
+                      switch (type) {
+                        case "materials":
+                          return {
+                            cardBg: "glass border-blue-200/50",
+                            iconBg: "from-blue-500 to-cyan-500",
+                            dotBg: "bg-blue-500",
+                          }
+                        case "teaching":
+                          return {
+                            cardBg: "glass border-green-200/50",
+                            iconBg: "from-green-500 to-emerald-500",
+                            dotBg: "bg-green-500",
+                          }
+                        case "contest":
+                          return {
+                            cardBg: "glass border-orange-200/50",
+                            iconBg: "from-orange-500 to-red-500",
+                            dotBg: "bg-orange-500",
+                          }
+                        case "finals":
+                          return {
+                            cardBg: "glass border-purple-200/50",
+                            iconBg: "from-purple-500 to-pink-500",
+                            dotBg: "bg-purple-500",
+                          }
+                        default:
+                          return {
+                            cardBg: "glass border-slate-200/50",
+                            iconBg: "from-slate-500 to-slate-600",
+                            dotBg: "bg-slate-500",
+                          }
+                      }
                     }
-                  }
 
-                  const styles = getEventStyles(item.type)
+                    const styles = getEventStyles(item.type)
 
-                  return (
-                    <motion.div
-                      key={index}
-                      initial={{ opacity: 0, x: -30 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.6, delay: item.delay }}
-                      viewport={{ once: true }}
-                    >
-                      <Card className={`border-0 shadow-lg hover:shadow-xl transition-all duration-300 ${styles.cardBg} backdrop-blur-sm border ${styles.borderColor}`}>
-                        <CardContent className="p-6">
-                          <div className="flex items-center space-x-4">
-                            <motion.div
-                              className={`w-12 h-12 bg-gradient-to-br ${styles.iconBg} rounded-lg flex items-center justify-center shadow-lg flex-shrink-0`}
-                              whileHover={{ scale: 1.1, rotate: 5 }}
-                              transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                            >
-                              <item.icon className="w-6 h-6 text-white" />
-                            </motion.div>
-                            
-                            <div className="flex-1">
-                              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-                                <div className="mb-2 sm:mb-0">
-                                  <h3 className="text-lg font-semibold text-slate-900 mb-1">
-                                    {item.event}
-                                  </h3>
-                                  <div className="flex flex-col sm:flex-row sm:items-center sm:space-x-4 text-slate-600">
-                                    <span className="font-medium">{item.date}</span>
-                                    {item.time && (
-                                      <span className="text-sm">{item.time}</span>
-                                    )}
+                    return (
+                      <motion.div
+                        key={index}
+                        initial={{ opacity: 0, x: -30 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.6, delay: item.delay }}
+                        viewport={{ once: true }}
+                        className="relative flex items-start"
+                      >
+                        {/* Timeline dot */}
+                        <div
+                          className={`absolute left-6 w-4 h-4 ${styles.dotBg} rounded-full border-4 border-white shadow-lg z-10`}
+                        ></div>
+
+                        {/* Content */}
+                        <div className="ml-20 flex-1">
+                          <Card
+                            className={`border-0 shadow-lg hover:shadow-xl transition-all duration-300 ${styles.cardBg} card-hover`}
+                          >
+                            <CardContent className="p-6">
+                              <div className="flex items-center space-x-4">
+                                <motion.div
+                                  className={`w-12 h-12 bg-gradient-to-br ${styles.iconBg} rounded-lg flex items-center justify-center shadow-lg flex-shrink-0`}
+                                  whileHover={{ scale: 1.1, rotate: 5 }}
+                                  transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                                >
+                                  <item.icon className="w-6 h-6 text-white" />
+                                </motion.div>
+
+                                <div className="flex-1">
+                                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                                    <div className="mb-2 sm:mb-0">
+                                      <h3 className="text-lg font-semibold text-slate-900 mb-1">{item.event}</h3>
+                                      <div className="flex flex-col sm:flex-row sm:items-center sm:space-x-4 text-slate-600">
+                                        <span className="font-medium text-emerald-600">{item.date}</span>
+                                        {item.time && <span className="text-sm">{item.time}</span>}
+                                      </div>
+                                    </div>
                                   </div>
                                 </div>
                               </div>
-                            </div>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    </motion.div>
-                  )
-                })}
+                            </CardContent>
+                          </Card>
+                        </div>
+                      </motion.div>
+                    )
+                  })}
+                </div>
               </div>
 
               <motion.div
@@ -692,7 +662,7 @@ export default function HomePage() {
                 transition={{ duration: 0.8, delay: 1.2 }}
                 viewport={{ once: true }}
               >
-                <Card className="border-0 shadow-xl bg-gradient-to-br from-slate-50/80 to-white/80 backdrop-blur-sm">
+                <Card className="border-0 shadow-xl glass card-hover">
                   <CardContent className="p-8">
                     <h3 className="text-xl font-bold text-slate-900 mb-4">Important Notes</h3>
                     <div className="space-y-2 text-slate-600">
@@ -710,10 +680,7 @@ export default function HomePage() {
 
       {/* Non-Profit Section */}
       <ParallaxSection>
-        <section
-          id="nonprofit"
-          className="py-24 relative z-20"
-        >
+        <section id="nonprofit" className="py-24 relative z-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-4xl mx-auto text-center">
               <motion.div
@@ -755,7 +722,7 @@ export default function HomePage() {
                 transition={{ duration: 0.8, delay: 0.6 }}
                 viewport={{ once: true }}
               >
-                <Card className="border-0 shadow-2xl bg-gradient-to-br from-slate-50/80 to-white/80 backdrop-blur-sm overflow-hidden">
+                <Card className="border-0 shadow-2xl glass overflow-hidden card-hover">
                   <CardContent className="p-8">
                     <div className="flex items-center justify-center space-x-4 mb-6">
                       <motion.div
@@ -776,24 +743,44 @@ export default function HomePage() {
                       as we expand our reach across New Jersey.
                     </p>
 
-                    <MagneticButton
-                      variant="outline"
-                      className="border-slate-300 hover:bg-slate-50 bg-white/50 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300"
+                    <a
+                      href="https://hackclub.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-6 py-3 border border-slate-300 hover:bg-slate-50 glass shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer rounded-lg font-medium"
                     >
-                      <Link
-                        href="https://hackclub.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center"
-                      >
-                        Learn More About Hack Club
-                        <ExternalLink className="w-4 h-4 ml-2" />
-                      </Link>
-                    </MagneticButton>
+                      Learn More About Hack Club
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
                   </CardContent>
                 </Card>
               </motion.div>
             </div>
+          </div>
+        </section>
+      </ParallaxSection>
+
+      {/* Join Section */}
+      <ParallaxSection>
+        <section id="join" className="py-24 bg-gradient-to-br from-emerald-600 to-emerald-700 relative z-20">
+          <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <motion.div
+              initial={{ y: 50, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">Ready to Join the League?</h2>
+              <p className="text-xl text-emerald-100 mb-8 max-w-2xl mx-auto">
+                If you are a school interested in incorporating ACSL Elementary Division (for elementary schools) or
+                Classroom Division (for middle schools) into your curriculum, we're here to help!
+              </p>
+              <Link href="/join">
+                <button className="bg-white text-emerald-600 hover:bg-emerald-50 text-lg px-8 py-4 shadow-lg rounded-lg font-medium cursor-pointer flex items-center gap-2 mx-auto">
+                  Get Started Now <ArrowRight className="w-5 h-5" />
+                </button>
+              </Link>
+            </motion.div>
           </div>
         </section>
       </ParallaxSection>
@@ -809,8 +796,8 @@ export default function HomePage() {
             viewport={{ once: true }}
           >
             <div className="flex items-center space-x-2 mb-4 md:mb-0">
-              <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center shadow-lg">
-                <GraduationCap className="w-5 h-5 text-white" />
+              <div className="w-8 h-8 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-lg flex items-center justify-center shadow-lg">
+                <Code className="w-5 h-5 text-white" />
               </div>
               <span className="text-xl font-bold">NJCSL</span>
             </div>

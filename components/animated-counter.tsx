@@ -42,7 +42,7 @@ export function AnimatedCounter({ end, duration = 2000, suffix = "" }: AnimatedC
   }, [end, duration, isInView])
 
   return (
-    <span ref={ref} className="tabular-nums">
+    <span ref={ref}>
       {count}
       {suffix}
     </span>
