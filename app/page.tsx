@@ -338,7 +338,7 @@ export default function HomePage() {
               </p>
             </motion.div>
 
-            <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -372,35 +372,6 @@ export default function HomePage() {
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.3 }}
-                viewport={{ once: true }}
-              >
-                <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 glass h-full relative overflow-hidden card-hover">
-                  <div className="h-2 bg-gradient-to-r from-green-500 to-emerald-500" />
-                  <CardHeader className="text-center">
-                    <motion.div
-                      className="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg"
-                      whileHover={{ scale: 1.1, rotate: 5 }}
-                    >
-                      <School className="w-8 h-8 text-white" />
-                    </motion.div>
-                    <CardTitle className="text-2xl">School Benefit</CardTitle>
-                    <div className="text-4xl font-bold text-slate-900 mb-2">$5</div>
-                    <CardDescription className="text-base">Per student back to the school</CardDescription>
-                  </CardHeader>
-                  <CardContent className="text-center">
-                    <p className="text-slate-600 mb-4">Schools receive funding for each participating student</p>
-                    <div className="flex items-center justify-center text-green-600 font-medium">
-                      <CheckCircle className="w-4 h-4 mr-2" />
-                      Support for school programs
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.5 }}
                 viewport={{ once: true }}
               >
                 <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 glass h-full relative overflow-hidden card-hover">
@@ -701,14 +672,14 @@ export default function HomePage() {
                 {
                   name: "Siddharth Mirchandani",
                   role: "Co-Founder",
-                  school: "Sophomore @ Edison Academy Magnet School",
+                  school: "",
                   color: "from-blue-500 to-cyan-500",
                   delay: 0,
                 },
                 {
                   name: "Ansh Shah",
                   role: "Co-Founder", 
-                  school: "Sophomore @ John P. Stevens High School",
+                  school: "",
                   color: "from-emerald-500 to-green-500",
                   delay: 0.2,
                 },

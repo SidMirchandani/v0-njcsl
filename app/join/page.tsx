@@ -182,11 +182,6 @@ export default function JoinPage() {
                     description: "Only to cover the official ACSL registration",
                   },
                   {
-                    icon: School,
-                    title: "$5 to Schools",
-                    description: "Schools receive $5 for each participating student",
-                  },
-                  {
                     icon: CheckCircle,
                     title: "$0 Integration",
                     description: "No cost for school setup and integration",
