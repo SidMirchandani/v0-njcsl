@@ -20,6 +20,7 @@ import {
   X,
   Code,
   ArrowRight,
+  GraduationCap,
 } from "lucide-react"
 import Link from "next/link"
 import { InteractiveBackground } from "@/components/interactive-background"
@@ -77,7 +78,7 @@ export default function HomePage() {
 
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-8">
-              {["About", "Pricing", "Schedule", "Non-Profit"].map((item, index) => (
+              {["About", "Pricing", "Schedule", "Team", "Non-Profit"].map((item, index) => (
                 <motion.div
                   key={item}
                   initial={{ opacity: 0, y: -20 }}
@@ -133,7 +134,7 @@ export default function HomePage() {
             transition={{ duration: 0.3, ease: "easeInOut" }}
           >
             <div className="py-4 space-y-4 border-t border-slate-200/50">
-              {["About", "Pricing", "Schedule", "Non-Profit"].map((item) => (
+              {["About", "Pricing", "Schedule", "Team", "Non-Profit"].map((item) => (
                 <button
                   key={item}
                   onClick={() => scrollToSection(item.toLowerCase().replace(" ", "").replace("-", ""))}
@@ -354,14 +355,14 @@ export default function HomePage() {
                       <DollarSign className="w-8 h-8 text-white" />
                     </motion.div>
                     <CardTitle className="text-2xl">Student Fee</CardTitle>
-                    <div className="text-4xl font-bold text-slate-900 mb-2">$25</div>
+                    <div className="text-4xl font-bold text-slate-900 mb-2">$16</div>
                     <CardDescription className="text-base">Per student for full ACSL participation</CardDescription>
                   </CardHeader>
                   <CardContent className="text-center">
-                    <p className="text-slate-600 mb-4">Way below outside charges for ACSL programs</p>
+                    <p className="text-slate-600 mb-4">Only to cover the official ACSL registration</p>
                     <div className="flex items-center justify-center text-green-600 font-medium">
                       <CheckCircle className="w-4 h-4 mr-2" />
-                      Affordable for all families
+                      Transparent pricing
                     </div>
                   </CardContent>
                 </Card>
@@ -673,6 +674,79 @@ export default function HomePage() {
                   </CardContent>
                 </Card>
               </motion.div>
+            </div>
+          </div>
+        </section>
+      </ParallaxSection>
+
+      {/* Meet Our Team Section */}
+      <ParallaxSection>
+        <section id="team" className="py-24 relative z-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div
+              className="text-center mb-16"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Meet Our Team</h2>
+              <p className="text-xl text-slate-600 max-w-3xl mx-auto">
+                Dedicated students and advisors working to make computer science education accessible for all.
+              </p>
+            </motion.div>
+
+            <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+              {[
+                {
+                  name: "Siddharth Mirchandani",
+                  role: "Co-Founder",
+                  school: "Sophomore @ Edison Academy Magnet School",
+                  color: "from-blue-500 to-cyan-500",
+                  delay: 0,
+                },
+                {
+                  name: "Ansh Shah",
+                  role: "Co-Founder", 
+                  school: "Sophomore @ John P. Stevens High School",
+                  color: "from-emerald-500 to-green-500",
+                  delay: 0.2,
+                },
+                {
+                  name: "Meet Shah",
+                  role: "Parent Advisor",
+                  school: "",
+                  color: "from-purple-500 to-pink-500",
+                  delay: 0.4,
+                },
+              ].map((member, index) => (
+                <motion.div
+                  key={member.name}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: member.delay }}
+                  viewport={{ once: true }}
+                >
+                  <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 glass h-full card-hover text-center">
+                    <CardHeader>
+                      <motion.div
+                        className={`w-20 h-20 bg-gradient-to-br ${member.color} rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg`}
+                        whileHover={{ scale: 1.1, rotate: 5 }}
+                        transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                      >
+                        <GraduationCap className="w-10 h-10 text-white" />
+                      </motion.div>
+                      <CardTitle className="text-xl text-slate-900">{member.name}</CardTitle>
+                      <CardDescription className="text-emerald-600 font-medium">{member.role}</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      {member.school && (
+                        <p className="text-slate-600 text-sm">{member.school}</p>
+                      )}
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              ))}
             </div>
           </div>
         </section>
