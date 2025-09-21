@@ -1,8 +1,14 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import { motion, useScroll, useTransform } from "framer-motion"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { useState, useEffect } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import {
   School,
   Trophy,
@@ -21,35 +27,35 @@ import {
   Code,
   ArrowRight,
   GraduationCap,
-} from "lucide-react"
-import Link from "next/link"
-import { InteractiveBackground } from "@/components/interactive-background"
-import { FloatingElements } from "@/components/floating-elements"
-import { ParallaxSection } from "@/components/parallax-section"
+} from "lucide-react";
+import Link from "next/link";
+import { InteractiveBackground } from "@/components/interactive-background";
+import { FloatingElements } from "@/components/floating-elements";
+import { ParallaxSection } from "@/components/parallax-section";
 
 export default function HomePage() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const { scrollYProgress } = useScroll()
-  const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "100%"])
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
-  const totalStudents = 669
-  const totalSchools = 15
+  const totalStudents = 669;
+  const totalSchools = 15;
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY })
-    }
+      setMousePosition({ x: e.clientX, y: e.clientY });
+    };
 
-    window.addEventListener("mousemove", handleMouseMove)
-    return () => window.removeEventListener("mousemove", handleMouseMove)
-  }, [])
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
 
   const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId)
-    element?.scrollIntoView({ behavior: "smooth", block: "start" })
-    setIsMobileMenuOpen(false)
-  }
+    const element = document.getElementById(sectionId);
+    element?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setIsMobileMenuOpen(false);
+  };
 
   return (
     <div className="min-h-screen relative overflow-hidden">
@@ -78,22 +84,28 @@ export default function HomePage() {
 
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-8">
-              {["About", "Pricing", "Schedule", "Team", "Non-Profit"].map((item, index) => (
-                <motion.div
-                  key={item}
-                  initial={{ opacity: 0, y: -20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1 + 0.3 }}
-                >
-                  <button
-                    onClick={() => scrollToSection(item.toLowerCase().replace(" ", "").replace("-", ""))}
-                    className="text-slate-600 hover:text-emerald-600 transition-colors relative group cursor-pointer font-medium"
+              {["About", "Pricing", "Schedule", "Team", "Non-Profit"].map(
+                (item, index) => (
+                  <motion.div
+                    key={item}
+                    initial={{ opacity: 0, y: -20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.1 + 0.3 }}
                   >
-                    {item}
-                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-emerald-500 to-emerald-600 group-hover:w-full transition-all duration-300" />
-                  </button>
-                </motion.div>
-              ))}
+                    <button
+                      onClick={() =>
+                        scrollToSection(
+                          item.toLowerCase().replace(" ", "").replace("-", ""),
+                        )
+                      }
+                      className="text-slate-600 hover:text-emerald-600 transition-colors relative group cursor-pointer font-medium"
+                    >
+                      {item}
+                      <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-emerald-500 to-emerald-600 group-hover:w-full transition-all duration-300" />
+                    </button>
+                  </motion.div>
+                ),
+              )}
               <motion.div
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -134,15 +146,21 @@ export default function HomePage() {
             transition={{ duration: 0.3, ease: "easeInOut" }}
           >
             <div className="py-4 space-y-4 border-t border-slate-200/50">
-              {["About", "Pricing", "Schedule", "Team", "Non-Profit"].map((item) => (
-                <button
-                  key={item}
-                  onClick={() => scrollToSection(item.toLowerCase().replace(" ", "").replace("-", ""))}
-                  className="block w-full text-left px-4 py-2 text-slate-600 hover:text-emerald-600 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer font-medium"
-                >
-                  {item}
-                </button>
-              ))}
+              {["About", "Pricing", "Schedule", "Team", "Non-Profit"].map(
+                (item) => (
+                  <button
+                    key={item}
+                    onClick={() =>
+                      scrollToSection(
+                        item.toLowerCase().replace(" ", "").replace("-", ""),
+                      )
+                    }
+                    className="block w-full text-left px-4 py-2 text-slate-600 hover:text-emerald-600 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer font-medium"
+                  >
+                    {item}
+                  </button>
+                ),
+              )}
               <div className="px-4">
                 <button
                   onClick={() => scrollToSection("join")}
@@ -172,7 +190,9 @@ export default function HomePage() {
               transition={{ duration: 0.6 }}
             >
               <Sparkles className="w-4 h-4 text-emerald-600" />
-              <span className="text-sm font-medium text-slate-700">Empowering Young Minds in Computer Science</span>
+              <span className="text-sm font-medium text-slate-700">
+                Empowering Young Minds in Computer Science
+              </span>
             </motion.div>
 
             <motion.h1
@@ -192,8 +212,9 @@ export default function HomePage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
-              We offer ACSL Elementary Division for elementary schools and Classroom Division for middle schools -
-              making ACSL participation accessible and affordable across New Jersey
+              We offer ACSL Elementary Division for elementary schools and
+              Classroom Division for middle schools - making ACSL participation
+              accessible and affordable across New Jersey
             </motion.p>
 
             <motion.div
@@ -232,10 +253,12 @@ export default function HomePage() {
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Why Choose NJCSL?</h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+                Why Choose NJCSL?
+              </h2>
               <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-                We believe every student should have access to quality computer science education, regardless of their
-                financial situation.
+                We believe every student should have access to quality computer
+                science education, regardless of their financial situation.
               </p>
             </motion.div>
 
@@ -302,7 +325,11 @@ export default function HomePage() {
                       <motion.div
                         className={`w-12 h-12 bg-gradient-to-br ${feature.color} rounded-lg flex items-center justify-center mb-4 shadow-lg`}
                         whileHover={{ scale: 1.1, rotate: 5 }}
-                        transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 400,
+                          damping: 10,
+                        }}
                       >
                         <feature.icon className="w-6 h-6 text-white" />
                       </motion.div>
@@ -311,7 +338,9 @@ export default function HomePage() {
                       </CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <CardDescription className="text-base leading-relaxed">{feature.description}</CardDescription>
+                      <CardDescription className="text-base leading-relaxed">
+                        {feature.description}
+                      </CardDescription>
                     </CardContent>
                   </Card>
                 </motion.div>
@@ -332,9 +361,12 @@ export default function HomePage() {
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Simple, Affordable Pricing</h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+                Simple, Affordable Pricing
+              </h2>
               <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-                Making ACSL participation accessible for all students with transparent pricing and school benefits.
+                Making ACSL participation accessible for all students with
+                transparent pricing and school benefits.
               </p>
             </motion.div>
 
@@ -355,11 +387,17 @@ export default function HomePage() {
                       <DollarSign className="w-8 h-8 text-white" />
                     </motion.div>
                     <CardTitle className="text-2xl">Student Fee</CardTitle>
-                    <div className="text-4xl font-bold text-slate-900 mb-2">$16</div>
-                    <CardDescription className="text-base">Per student for full ACSL participation</CardDescription>
+                    <div className="text-4xl font-bold text-slate-900 mb-2">
+                      $16
+                    </div>
+                    <CardDescription className="text-base">
+                      Per student for full ACSL participation
+                    </CardDescription>
                   </CardHeader>
                   <CardContent className="text-center">
-                    <p className="text-slate-600 mb-4">Only to cover the official ACSL registration</p>
+                    <p className="text-slate-600 mb-4">
+                      Only to cover the official ACSL registration
+                    </p>
                     <div className="flex items-center justify-center text-green-600 font-medium">
                       <CheckCircle className="w-4 h-4 mr-2" />
                       Transparent pricing
@@ -384,11 +422,17 @@ export default function HomePage() {
                       <Zap className="w-8 h-8 text-white" />
                     </motion.div>
                     <CardTitle className="text-2xl">Integration</CardTitle>
-                    <div className="text-4xl font-bold text-slate-900 mb-2">$0</div>
-                    <CardDescription className="text-base">No cost for school integration</CardDescription>
+                    <div className="text-4xl font-bold text-slate-900 mb-2">
+                      $0
+                    </div>
+                    <CardDescription className="text-base">
+                      No cost for school integration
+                    </CardDescription>
                   </CardHeader>
                   <CardContent className="text-center">
-                    <p className="text-slate-600 mb-4">Seamless integration into existing school systems</p>
+                    <p className="text-slate-600 mb-4">
+                      Seamless integration into existing school systems
+                    </p>
                     <div className="flex items-center justify-center text-green-600 font-medium">
                       <CheckCircle className="w-4 h-4 mr-2" />
                       Easy payments and workflow
@@ -407,11 +451,15 @@ export default function HomePage() {
             >
               <Card className="border-0 shadow-xl glass max-w-4xl mx-auto card-hover">
                 <CardContent className="p-8">
-                  <h3 className="text-2xl font-bold text-slate-900 mb-4">How It Works</h3>
+                  <h3 className="text-2xl font-bold text-slate-900 mb-4">
+                    How It Works
+                  </h3>
                   <p className="text-slate-600 leading-relaxed mb-6">
-                    We integrate ACSL into your school for a seamless transition, making it easy for students to
-                    participate. Payments and administrative work are handled smoothly through our partnership program,
-                    ensuring minimal disruption to your school's existing processes.
+                    We integrate ACSL into your school for a seamless
+                    transition, making it easy for students to participate.
+                    Payments and administrative work are handled smoothly
+                    through our partnership program, ensuring minimal disruption
+                    to your school's existing processes.
                   </p>
                   <button
                     onClick={() => scrollToSection("join")}
@@ -438,9 +486,12 @@ export default function HomePage() {
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">2024-2025 ACSL Schedule</h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+                2024-2025 ACSL Schedule
+              </h2>
               <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-                Important dates for study sessions, contests, and finals throughout the academic year.
+                Important dates for study sessions, contests, and finals
+                throughout the academic year.
               </p>
             </motion.div>
 
@@ -547,35 +598,35 @@ export default function HomePage() {
                             cardBg: "glass border-blue-200/50",
                             iconBg: "from-blue-500 to-cyan-500",
                             dotBg: "bg-blue-500",
-                          }
+                          };
                         case "teaching":
                           return {
                             cardBg: "glass border-green-200/50",
                             iconBg: "from-green-500 to-emerald-500",
                             dotBg: "bg-green-500",
-                          }
+                          };
                         case "contest":
                           return {
                             cardBg: "glass border-orange-200/50",
                             iconBg: "from-orange-500 to-red-500",
                             dotBg: "bg-orange-500",
-                          }
+                          };
                         case "finals":
                           return {
                             cardBg: "glass border-purple-200/50",
                             iconBg: "from-purple-500 to-pink-500",
                             dotBg: "bg-purple-500",
-                          }
+                          };
                         default:
                           return {
                             cardBg: "glass border-slate-200/50",
                             iconBg: "from-slate-500 to-slate-600",
                             dotBg: "bg-slate-500",
-                          }
+                          };
                       }
-                    }
+                    };
 
-                    const styles = getEventStyles(item.type)
+                    const styles = getEventStyles(item.type);
 
                     return (
                       <motion.div
@@ -601,7 +652,11 @@ export default function HomePage() {
                                 <motion.div
                                   className={`w-12 h-12 bg-gradient-to-br ${styles.iconBg} rounded-lg flex items-center justify-center shadow-lg flex-shrink-0`}
                                   whileHover={{ scale: 1.1, rotate: 5 }}
-                                  transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                                  transition={{
+                                    type: "spring",
+                                    stiffness: 400,
+                                    damping: 10,
+                                  }}
                                 >
                                   <item.icon className="w-6 h-6 text-white" />
                                 </motion.div>
@@ -609,10 +664,18 @@ export default function HomePage() {
                                 <div className="flex-1">
                                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
                                     <div className="mb-2 sm:mb-0">
-                                      <h3 className="text-lg font-semibold text-slate-900 mb-1">{item.event}</h3>
+                                      <h3 className="text-lg font-semibold text-slate-900 mb-1">
+                                        {item.event}
+                                      </h3>
                                       <div className="flex flex-col sm:flex-row sm:items-center sm:space-x-4 text-slate-600">
-                                        <span className="font-medium text-emerald-600">{item.date}</span>
-                                        {item.time && <span className="text-sm">{item.time}</span>}
+                                        <span className="font-medium text-emerald-600">
+                                          {item.date}
+                                        </span>
+                                        {item.time && (
+                                          <span className="text-sm">
+                                            {item.time}
+                                          </span>
+                                        )}
                                       </div>
                                     </div>
                                   </div>
@@ -622,7 +685,7 @@ export default function HomePage() {
                           </Card>
                         </div>
                       </motion.div>
-                    )
+                    );
                   })}
                 </div>
               </div>
@@ -636,11 +699,22 @@ export default function HomePage() {
               >
                 <Card className="border-0 shadow-xl glass card-hover">
                   <CardContent className="p-8">
-                    <h3 className="text-xl font-bold text-slate-900 mb-4">Important Notes</h3>
+                    <h3 className="text-xl font-bold text-slate-900 mb-4">
+                      Important Notes
+                    </h3>
                     <div className="space-y-2 text-slate-600">
-                      <p>• All teaching sessions and exams will be conducted via Zoom</p>
-                      <p>• Contest exams are offered on two consecutive days for flexibility</p>
-                      <p>• Study materials will be available from December 1st onwards</p>
+                      <p>
+                        • All teaching sessions and exams will be conducted via
+                        Zoom
+                      </p>
+                      <p>
+                        • Contest exams are offered on two consecutive days for
+                        flexibility
+                      </p>
+                      <p>
+                        • Study materials will be available from December 1st
+                        onwards
+                      </p>
                     </div>
                   </CardContent>
                 </Card>
@@ -661,31 +735,34 @@ export default function HomePage() {
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Meet Our Team</h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+                Meet Our Team
+              </h2>
               <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-                Dedicated students and advisors working to make computer science education accessible for all.
+                Dedicated students and advisors working to make computer science
+                education accessible for all.
               </p>
             </motion.div>
 
             <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
               {[
                 {
-                  name: "Siddharth Mirchandani",
-                  role: "Co-Founder",
+                  name: "Meet Shah",
+                  role: "Parent Advisor",
                   school: "",
                   color: "from-blue-500 to-cyan-500",
                   delay: 0,
                 },
                 {
-                  name: "Ansh Shah",
-                  role: "Co-Founder", 
+                  name: "Siddharth Mirchandani",
+                  role: "Co-Founder",
                   school: "",
                   color: "from-emerald-500 to-green-500",
                   delay: 0.2,
                 },
                 {
-                  name: "Meet Shah",
-                  role: "Parent Advisor",
+                  name: "Ansh Shah",
+                  role: "Co-Founder",
                   school: "",
                   color: "from-purple-500 to-pink-500",
                   delay: 0.4,
@@ -703,16 +780,26 @@ export default function HomePage() {
                       <motion.div
                         className={`w-20 h-20 bg-gradient-to-br ${member.color} rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg`}
                         whileHover={{ scale: 1.1, rotate: 5 }}
-                        transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 400,
+                          damping: 10,
+                        }}
                       >
                         <GraduationCap className="w-10 h-10 text-white" />
                       </motion.div>
-                      <CardTitle className="text-xl text-slate-900">{member.name}</CardTitle>
-                      <CardDescription className="text-emerald-600 font-medium">{member.role}</CardDescription>
+                      <CardTitle className="text-xl text-slate-900">
+                        {member.name}
+                      </CardTitle>
+                      <CardDescription className="text-emerald-600 font-medium">
+                        {member.role}
+                      </CardDescription>
                     </CardHeader>
                     <CardContent>
                       {member.school && (
-                        <p className="text-slate-600 text-sm">{member.school}</p>
+                        <p className="text-slate-600 text-sm">
+                          {member.school}
+                        </p>
                       )}
                     </CardContent>
                   </Card>
@@ -736,7 +823,9 @@ export default function HomePage() {
                 viewport={{ once: true }}
               >
                 <Trophy className="w-5 h-5 text-green-600" />
-                <span className="text-sm font-medium text-green-800">501(c)(3) Non-Profit Organization</span>
+                <span className="text-sm font-medium text-green-800">
+                  501(c)(3) Non-Profit Organization
+                </span>
               </motion.div>
 
               <motion.h2
@@ -756,9 +845,10 @@ export default function HomePage() {
                 transition={{ duration: 0.8, delay: 0.4 }}
                 viewport={{ once: true }}
               >
-                NJCSL operates as a 501(c)(3) non-profit organization, ensuring that our mission remains focused on
-                providing accessible computer science education to all students, regardless of their economic
-                background.
+                NJCSL operates as a 501(c)(3) non-profit organization, ensuring
+                that our mission remains focused on providing accessible
+                computer science education to all students, regardless of their
+                economic background.
               </motion.p>
 
               <motion.div
@@ -777,15 +867,19 @@ export default function HomePage() {
                         <Heart className="w-8 h-8 text-white" />
                       </motion.div>
                       <div className="text-left">
-                        <h3 className="text-2xl font-bold text-slate-900">Fiscally Sponsored by</h3>
+                        <h3 className="text-2xl font-bold text-slate-900">
+                          Fiscally Sponsored by
+                        </h3>
                         <p className="text-xl text-slate-600">Hack Club</p>
                       </div>
                     </div>
 
                     <p className="text-slate-600 mb-6 leading-relaxed">
-                      We are proud to be fiscally sponsored by Hack Club, a global nonprofit network of high school
-                      hackers and makers. This partnership ensures transparency, accountability, and sustainable growth
-                      as we expand our reach across New Jersey.
+                      We are proud to be fiscally sponsored by Hack Club, a
+                      global nonprofit network of high school hackers and
+                      makers. This partnership ensures transparency,
+                      accountability, and sustainable growth as we expand our
+                      reach across New Jersey.
                     </p>
 
                     <a
@@ -807,7 +901,10 @@ export default function HomePage() {
 
       {/* Join Section */}
       <ParallaxSection>
-        <section id="join" className="py-24 bg-gradient-to-br from-emerald-600 to-emerald-700 relative z-20">
+        <section
+          id="join"
+          className="py-24 bg-gradient-to-br from-emerald-600 to-emerald-700 relative z-20"
+        >
           <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ y: 50, opacity: 0 }}
@@ -815,10 +912,13 @@ export default function HomePage() {
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">Ready to Join the League?</h2>
+              <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+                Ready to Join the League?
+              </h2>
               <p className="text-xl text-emerald-100 mb-8 max-w-2xl mx-auto">
-                If you are a school interested in incorporating ACSL Elementary Division (for elementary schools) or
-                Classroom Division (for middle schools) into your curriculum, we're here to help!
+                If you are a school interested in incorporating ACSL Elementary
+                Division (for elementary schools) or Classroom Division (for
+                middle schools) into your curriculum, we're here to help!
               </p>
               <Link href="/join">
                 <button className="bg-white text-emerald-600 hover:bg-emerald-50 text-lg px-8 py-4 shadow-lg rounded-lg font-medium cursor-pointer flex items-center gap-2 mx-auto">
@@ -848,14 +948,17 @@ export default function HomePage() {
             </div>
 
             <div className="text-center md:text-right">
-              <p className="text-slate-400 mb-2">© 2024 New Jersey Computer Science League</p>
+              <p className="text-slate-400 mb-2">
+                © 2024 New Jersey Computer Science League
+              </p>
               <p className="text-slate-500 text-sm">
-                A 501(c)(3) non-profit organization fiscally sponsored by Hack Club
+                A 501(c)(3) non-profit organization fiscally sponsored by Hack
+                Club
               </p>
             </div>
           </motion.div>
         </div>
       </footer>
     </div>
-  )
+  );
 }
