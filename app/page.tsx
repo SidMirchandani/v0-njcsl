@@ -110,7 +110,14 @@ export default function HomePage() {
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.7 }}
+                className="flex items-center gap-3"
               >
+                <button
+                  onClick={() => scrollToSection("join")}
+                  className="px-6 py-2 border border-emerald-600 text-emerald-600 hover:bg-emerald-50 rounded-lg font-medium transition-colors"
+                >
+                  Register as School
+                </button>
                 <a
                   href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
                   target="_blank"
@@ -163,7 +170,13 @@ export default function HomePage() {
                   </button>
                 ),
               )}
-              <div className="px-4">
+              <div className="px-4 space-y-3">
+                <button
+                  onClick={() => scrollToSection("join")}
+                  className="w-full px-6 py-2 border border-emerald-600 text-emerald-600 hover:bg-emerald-50 rounded-lg font-medium transition-colors"
+                >
+                  Register as School
+                </button>
                 <a
                   href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
                   target="_blank"
