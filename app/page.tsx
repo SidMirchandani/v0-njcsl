@@ -64,7 +64,7 @@ export default function HomePage() {
 
       {/* Navigation */}
       <motion.nav
-        className="sticky top-0 z-50 glass border-b border-white/20"
+        className="fixed top-0 left-0 right-0 z-[100] glass border-b border-white/20 backdrop-blur-md"
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
@@ -192,7 +192,7 @@ export default function HomePage() {
       </motion.nav>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden min-h-screen flex items-center">
+      <section className="relative overflow-hidden min-h-screen flex items-center pt-16">
         <motion.div
           className="absolute inset-0 bg-gradient-to-br from-emerald-50/50 via-white/50 to-emerald-50/50"
           style={{ y: backgroundY }}
