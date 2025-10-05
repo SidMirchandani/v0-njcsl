@@ -111,12 +111,14 @@ export default function HomePage() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.7 }}
               >
-                <button
-                  onClick={() => scrollToSection("join")}
-                  className="btn-primary px-6 py-2 rounded-lg font-medium"
+                <a
+                  href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary px-6 py-2 rounded-lg font-medium inline-block"
                 >
-                  Get Started
-                </button>
+                  Register Student
+                </a>
               </motion.div>
             </div>
 
@@ -162,12 +164,14 @@ export default function HomePage() {
                 ),
               )}
               <div className="px-4">
-                <button
-                  onClick={() => scrollToSection("join")}
-                  className="w-full btn-primary px-6 py-2 rounded-lg font-medium"
+                <a
+                  href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full btn-primary px-6 py-2 rounded-lg font-medium block text-center"
                 >
-                  Get Started
-                </button>
+                  Register Student
+                </a>
               </div>
             </div>
           </motion.div>
