@@ -69,7 +69,7 @@ export default function HomePage() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
-        <div className="glass rounded-full border border-white/20 backdrop-blur-md shadow-2xl px-6 sm:px-8 py-3"></div>
+        <div className="glass rounded-full border border-white/20 backdrop-blur-md shadow-2xl px-6 sm:px-8 py-3">
           <div className="flex justify-between items-center">
             <motion.div
               className="flex items-center space-x-2 cursor-pointer"
