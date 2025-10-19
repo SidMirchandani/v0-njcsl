@@ -113,7 +113,7 @@ export default function HomePage() {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.7 }}
-              className="flex items-center gap-2 sm:gap-3"
+              className="hidden lg:flex items-center gap-2 sm:gap-3"
             >
               <a
                 href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
@@ -123,52 +123,9 @@ export default function HomePage() {
               >
                 Register
               </a>
-              
-              {/* Mobile Menu Button */}
-              <motion.button
-                className="lg:hidden p-2 rounded-full hover:bg-slate-100 transition-colors cursor-pointer"
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                {isMobileMenuOpen ? (
-                  <X className="w-5 h-5 text-slate-700" />
-                ) : (
-                  <Menu className="w-5 h-5 text-slate-700" />
-                )}
-              </motion.button>
             </motion.div>
           </div>
         </div>
-
-        {/* Mobile Menu */}
-        <motion.div
-          className={`lg:hidden overflow-hidden mt-2 ${isMobileMenuOpen ? "max-h-96" : "max-h-0"}`}
-          initial={false}
-          animate={{
-            height: isMobileMenuOpen ? "auto" : 0,
-            opacity: isMobileMenuOpen ? 1 : 0,
-          }}
-          transition={{ duration: 0.3, ease: "easeInOut" }}
-        >
-          <div className="glass rounded-3xl border border-white/20 backdrop-blur-md shadow-xl p-4 space-y-2">
-            {["About", "Pricing", "Schedule", "Team", "Non-Profit"].map(
-              (item) => (
-                <button
-                  key={item}
-                  onClick={() =>
-                    scrollToSection(
-                      item.toLowerCase().replace(" ", "").replace("-", ""),
-                    )
-                  }
-                  className="block w-full text-left px-4 py-2 text-slate-600 hover:text-emerald-600 hover:bg-emerald-50/50 rounded-full transition-colors cursor-pointer font-medium text-sm"
-                >
-                  {item}
-                </button>
-              ),
-            )}
-          </div>
-        </motion.div>
       </motion.nav>
 
       {/* Hero Section */}
