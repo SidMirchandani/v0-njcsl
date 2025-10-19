@@ -385,7 +385,7 @@ export default function HomePage() {
                     </motion.div>
                     <CardTitle className="text-2xl">Student Fee</CardTitle>
                     <div className="text-4xl font-bold text-slate-900 mb-2">
-                      $16
+                      $20
                     </div>
                     <CardDescription className="text-base">
                       Per student for full ACSL participation
@@ -508,7 +508,7 @@ export default function HomePage() {
                       delay: 0,
                     },
                     {
-                      date: "Dec 13",
+                      date: "Dec 6",
                       time: "6:00-7:30 PM",
                       event: "Teaching for Contest 1",
                       type: "teaching",
@@ -516,15 +516,15 @@ export default function HomePage() {
                       delay: 0.1,
                     },
                     {
-                      date: "Dec 20, 21",
+                      date: "Dec 13",
                       time: "6:00-7:00 PM",
-                      event: "ACSL Contest 1 Exam on Zoom",
+                      event: "ACSL Contest 1 Exam on Google Meet",
                       type: "contest",
                       icon: Trophy,
                       delay: 0.2,
                     },
                     {
-                      date: "Feb 14",
+                      date: "Jan 31",
                       time: "6:00-7:30 PM",
                       event: "Teaching for Contest 2",
                       type: "teaching",
@@ -532,15 +532,15 @@ export default function HomePage() {
                       delay: 0.3,
                     },
                     {
-                      date: "Feb 21, 22",
+                      date: "Feb 7",
                       time: "6:00-7:00 PM",
-                      event: "ACSL Contest 2 Exam on Zoom",
+                      event: "ACSL Contest 2 Exam on Google Meet",
                       type: "contest",
                       icon: Trophy,
                       delay: 0.4,
                     },
                     {
-                      date: "Mar 28",
+                      date: "Mar 14",
                       time: "6:00-7:30 PM",
                       event: "Teaching for Contest 3",
                       type: "teaching",
@@ -548,15 +548,15 @@ export default function HomePage() {
                       delay: 0.5,
                     },
                     {
-                      date: "Apr 4, 5",
+                      date: "Mar 21",
                       time: "6:00-7:00 PM",
-                      event: "ACSL Contest 3 Exam on Zoom",
+                      event: "ACSL Contest 3 Exam on Google Meet",
                       type: "contest",
                       icon: Trophy,
                       delay: 0.6,
                     },
                     {
-                      date: "May 2",
+                      date: "Apr 18",
                       time: "6:00-7:30 PM",
                       event: "Teaching for Contest 4",
                       type: "teaching",
@@ -564,9 +564,9 @@ export default function HomePage() {
                       delay: 0.7,
                     },
                     {
-                      date: "May 9, 10",
+                      date: "Apr 25",
                       time: "6:00-7:00 PM",
-                      event: "ACSL Contest 4 Exam on Zoom",
+                      event: "ACSL Contest 4 Exam on Google Meet",
                       type: "contest",
                       icon: Trophy,
                       delay: 0.8,
@@ -582,7 +582,7 @@ export default function HomePage() {
                     {
                       date: "May 23",
                       time: "2:00-3:30 PM",
-                      event: "ACSL Finals Exam on Zoom",
+                      event: "ACSL Finals Exam on Google Meet",
                       type: "finals",
                       icon: Star,
                       delay: 1.0,
@@ -702,11 +702,7 @@ export default function HomePage() {
                     <div className="space-y-2 text-slate-600">
                       <p>
                         • All teaching sessions and exams will be conducted via
-                        Zoom
-                      </p>
-                      <p>
-                        • Contest exams are offered on two consecutive days for
-                        flexibility
+                        Google Meet
                       </p>
                       <p>
                         • Study materials will be available from December 1st

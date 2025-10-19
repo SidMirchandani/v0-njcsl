@@ -178,7 +178,7 @@ export default function JoinPage() {
                 {[
                   {
                     icon: DollarSign,
-                    title: "$16 per Student",
+                    title: "$20 per Student",
                     description: "Only to cover the official ACSL registration",
                   },
                   {
