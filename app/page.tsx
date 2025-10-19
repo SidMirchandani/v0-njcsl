@@ -62,15 +62,15 @@ export default function HomePage() {
       <InteractiveBackground />
       <FloatingElements />
 
-      {/* Navigation */}
+      {/* Navigation - Capsule Style */}
       <motion.nav
-        className="fixed top-0 left-0 right-0 z-[100] glass border-b border-white/20 backdrop-blur-md"
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
+        className="fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-[95%] max-w-6xl"
+        initial={{ y: -100, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
+        <div className="glass rounded-full border border-white/20 backdrop-blur-md shadow-2xl px-4 sm:px-6 py-3">
+          <div className="flex justify-between items-center">
             <motion.div
               className="flex items-center space-x-2 cursor-pointer"
               whileHover={{ scale: 1.05 }}
@@ -79,11 +79,11 @@ export default function HomePage() {
               <div className="w-8 h-8 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-lg flex items-center justify-center shadow-lg">
                 <Code className="w-5 h-5 text-white" />
               </div>
-              <span className="text-xl font-bold gradient-text">NJCSL</span>
+              <span className="text-lg sm:text-xl font-bold gradient-text">NJCSL</span>
             </motion.div>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-8">
+            <div className="hidden lg:flex items-center space-x-6">
               {["About", "Pricing", "Schedule", "Team", "Non-Profit"].map(
                 (item, index) => (
                   <motion.div
@@ -98,7 +98,7 @@ export default function HomePage() {
                           item.toLowerCase().replace(" ", "").replace("-", ""),
                         )
                       }
-                      className="text-slate-600 hover:text-emerald-600 transition-colors relative group cursor-pointer font-medium"
+                      className="text-slate-600 hover:text-emerald-600 transition-colors relative group cursor-pointer font-medium text-sm"
                     >
                       {item}
                       <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-emerald-500 to-emerald-600 group-hover:w-full transition-all duration-300" />
@@ -106,89 +106,85 @@ export default function HomePage() {
                   </motion.div>
                 ),
               )}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.7 }}
-                className="flex items-center gap-3"
-              >
-                <button
-                  onClick={() => scrollToSection("join")}
-                  className="px-6 py-2 border border-emerald-600 text-emerald-600 hover:bg-emerald-50 rounded-lg font-medium transition-colors"
-                >
-                  Register as School
-                </button>
-                <a
-                  href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary px-6 py-2 rounded-lg font-medium inline-block"
-                >
-                  Register Student
-                </a>
-              </motion.div>
             </div>
 
-            {/* Mobile Menu Button */}
-            <motion.button
-              className="md:hidden p-2 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+            {/* Action Buttons */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.7 }}
+              className="flex items-center gap-2 sm:gap-3"
             >
-              {isMobileMenuOpen ? (
-                <X className="w-6 h-6 text-slate-700" />
-              ) : (
-                <Menu className="w-6 h-6 text-slate-700" />
-              )}
-            </motion.button>
+              <button
+                onClick={() => scrollToSection("join")}
+                className="hidden sm:inline-flex px-4 py-2 border border-emerald-600 text-emerald-600 hover:bg-emerald-50 rounded-full font-medium transition-colors text-sm"
+              >
+                <span className="hidden md:inline">Register as School</span>
+                <span className="md:hidden">School</span>
+              </button>
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary px-4 sm:px-6 py-2 rounded-full font-medium inline-block text-sm"
+              >
+                <span className="hidden sm:inline">Register Student</span>
+                <span className="sm:hidden">Register</span>
+              </a>
+              
+              {/* Mobile Menu Button */}
+              <motion.button
+                className="lg:hidden p-2 rounded-full hover:bg-slate-100 transition-colors cursor-pointer"
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                {isMobileMenuOpen ? (
+                  <X className="w-5 h-5 text-slate-700" />
+                ) : (
+                  <Menu className="w-5 h-5 text-slate-700" />
+                )}
+              </motion.button>
+            </motion.div>
           </div>
-
-          {/* Mobile Menu */}
-          <motion.div
-            className={`md:hidden overflow-hidden ${isMobileMenuOpen ? "max-h-64" : "max-h-0"}`}
-            initial={false}
-            animate={{
-              height: isMobileMenuOpen ? "auto" : 0,
-              opacity: isMobileMenuOpen ? 1 : 0,
-            }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-          >
-            <div className="py-4 space-y-4 border-t border-slate-200/50">
-              {["About", "Pricing", "Schedule", "Team", "Non-Profit"].map(
-                (item) => (
-                  <button
-                    key={item}
-                    onClick={() =>
-                      scrollToSection(
-                        item.toLowerCase().replace(" ", "").replace("-", ""),
-                      )
-                    }
-                    className="block w-full text-left px-4 py-2 text-slate-600 hover:text-emerald-600 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer font-medium"
-                  >
-                    {item}
-                  </button>
-                ),
-              )}
-              <div className="px-4 space-y-3">
-                <button
-                  onClick={() => scrollToSection("join")}
-                  className="w-full px-6 py-2 border border-emerald-600 text-emerald-600 hover:bg-emerald-50 rounded-lg font-medium transition-colors"
-                >
-                  Register as School
-                </button>
-                <a
-                  href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full btn-primary px-6 py-2 rounded-lg font-medium block text-center"
-                >
-                  Register Student
-                </a>
-              </div>
-            </div>
-          </motion.div>
         </div>
+
+        {/* Mobile Menu */}
+        <motion.div
+          className={`lg:hidden overflow-hidden mt-2 ${isMobileMenuOpen ? "max-h-96" : "max-h-0"}`}
+          initial={false}
+          animate={{
+            height: isMobileMenuOpen ? "auto" : 0,
+            opacity: isMobileMenuOpen ? 1 : 0,
+          }}
+          transition={{ duration: 0.3, ease: "easeInOut" }}
+        >
+          <div className="glass rounded-3xl border border-white/20 backdrop-blur-md shadow-xl p-4 space-y-2">
+            {["About", "Pricing", "Schedule", "Team", "Non-Profit"].map(
+              (item) => (
+                <button
+                  key={item}
+                  onClick={() =>
+                    scrollToSection(
+                      item.toLowerCase().replace(" ", "").replace("-", ""),
+                    )
+                  }
+                  className="block w-full text-left px-4 py-2 text-slate-600 hover:text-emerald-600 hover:bg-emerald-50/50 rounded-full transition-colors cursor-pointer font-medium text-sm"
+                >
+                  {item}
+                </button>
+              ),
+            )}
+            <div className="sm:hidden pt-2 space-y-2 border-t border-slate-200/50">
+              <button
+                onClick={() => scrollToSection("join")}
+                className="w-full px-4 py-2 border border-emerald-600 text-emerald-600 hover:bg-emerald-50 rounded-full font-medium transition-colors text-sm"
+              >
+                Register as School
+              </button>
+            </div>
+          </div>
+        </motion.div>
       </motion.nav>
 
       {/* Hero Section */}
