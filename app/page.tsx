@@ -64,7 +64,7 @@ export default function HomePage() {
 
       {/* Navigation - Capsule Style */}
       <motion.nav
-        className="fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-auto max-w-[90%]"
+        className="fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-auto max-w-5xl"
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
@@ -115,13 +115,6 @@ export default function HomePage() {
               transition={{ delay: 0.7 }}
               className="flex items-center gap-2 sm:gap-3"
             >
-              <button
-                onClick={() => scrollToSection("join")}
-                className="hidden sm:inline-flex px-4 py-2 border border-emerald-600 text-emerald-600 hover:bg-emerald-50 rounded-full font-medium transition-colors text-sm"
-              >
-                <span className="hidden md:inline">Register as School</span>
-                <span className="md:hidden">School</span>
-              </button>
               <a
                 href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
                 target="_blank"
@@ -175,14 +168,6 @@ export default function HomePage() {
                 </button>
               ),
             )}
-            <div className="sm:hidden pt-2 space-y-2 border-t border-slate-200/50">
-              <button
-                onClick={() => scrollToSection("join")}
-                className="w-full px-4 py-2 border border-emerald-600 text-emerald-600 hover:bg-emerald-50 rounded-full font-medium transition-colors text-sm"
-              >
-                Register as School
-              </button>
-            </div>
           </div>
         </motion.div>
       </motion.nav>
