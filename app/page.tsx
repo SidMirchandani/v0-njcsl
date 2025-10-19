@@ -177,13 +177,15 @@ export default function HomePage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
             >
-              <button
-                onClick={() => scrollToSection("join")}
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="btn-primary text-lg px-8 py-3 rounded-lg font-medium flex items-center gap-2"
               >
                 <Zap className="w-5 h-5" />
                 Join NJCSL Today
-              </button>
+              </a>
               <button
                 onClick={() => scrollToSection("about")}
                 className="text-lg px-8 py-3 border border-slate-300 hover:bg-slate-50 bg-white/50 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer rounded-lg font-medium flex items-center gap-2"
