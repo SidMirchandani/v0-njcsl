@@ -64,12 +64,12 @@ export default function HomePage() {
 
       {/* Navigation - Capsule Style */}
       <motion.nav
-        className="fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-[95%] max-w-6xl"
+        className="fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-auto max-w-[90%]"
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
-        <div className="glass rounded-full border border-white/20 backdrop-blur-md shadow-2xl px-4 sm:px-6 py-3">
+        <div className="glass rounded-full border border-white/20 backdrop-blur-md shadow-2xl px-6 sm:px-8 py-3"></div>
           <div className="flex justify-between items-center">
             <motion.div
               className="flex items-center space-x-2 cursor-pointer"
