@@ -64,7 +64,7 @@ export default function HomePage() {
 
       {/* Navigation - Capsule Style */}
       <motion.nav
-        className="fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-auto max-w-5xl"
+        className="fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-[75%] min-w-[75%] max-w-7xl"
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
@@ -83,7 +83,7 @@ export default function HomePage() {
             </motion.div>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center space-x-6">
+            <div className="hidden lg:flex items-center space-x-6 flex-1 justify-center">
               {["About", "Pricing", "Schedule", "Team", "Non-Profit"].map(
                 (item, index) => (
                   <motion.div
@@ -121,8 +121,7 @@ export default function HomePage() {
                 rel="noopener noreferrer"
                 className="btn-primary px-4 sm:px-6 py-2 rounded-full font-medium inline-block text-sm"
               >
-                <span className="hidden sm:inline">Register Student</span>
-                <span className="sm:hidden">Register</span>
+                Register
               </a>
               
               {/* Mobile Menu Button */}
@@ -893,37 +892,6 @@ export default function HomePage() {
                 </Card>
               </motion.div>
             </div>
-          </div>
-        </section>
-      </ParallaxSection>
-
-      {/* Join Section */}
-      <ParallaxSection>
-        <section
-          id="join"
-          className="py-24 bg-gradient-to-br from-emerald-600 to-emerald-700 relative z-20"
-        >
-          <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ y: 50, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-                Ready to Join the League?
-              </h2>
-              <p className="text-xl text-emerald-100 mb-8 max-w-2xl mx-auto">
-                If you are a school interested in incorporating ACSL Elementary
-                Division (for elementary schools) or Classroom Division (for
-                middle schools) into your curriculum, we're here to help!
-              </p>
-              <Link href="/join">
-                <button className="bg-white text-emerald-600 hover:bg-emerald-50 text-lg px-8 py-4 shadow-lg rounded-lg font-medium cursor-pointer flex items-center gap-2 mx-auto">
-                  Get Started Now <ArrowRight className="w-5 h-5" />
-                </button>
-              </Link>
-            </motion.div>
           </div>
         </section>
       </ParallaxSection>
