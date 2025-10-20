@@ -321,8 +321,7 @@ export default function HomePage() {
                 Simple, Affordable Pricing
               </h2>
               <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-                Making ACSL participation accessible for all students with
-                transparent pricing and school benefits.
+                You can sign up as an individual - no school affiliation required! Making ACSL participation accessible for all students with transparent pricing.
               </p>
             </motion.div>
 
@@ -398,35 +397,7 @@ export default function HomePage() {
               </motion.div>
             </div>
 
-            <motion.div
-              className="text-center mt-12"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.7 }}
-              viewport={{ once: true }}
-            >
-              <Card className="border-0 shadow-xl glass max-w-4xl mx-auto card-hover">
-                <CardContent className="p-8">
-                  <h3 className="text-2xl font-bold text-slate-900 mb-4">
-                    How It Works
-                  </h3>
-                  <p className="text-slate-600 leading-relaxed mb-6">
-                    We integrate ACSL into your school for a seamless
-                    transition, making it easy for students to participate.
-                    Payments and administrative work are handled smoothly
-                    through our partnership program, ensuring minimal disruption
-                    to your school's existing processes.
-                  </p>
-                  <button
-                    onClick={() => scrollToSection("join")}
-                    className="btn-primary px-6 py-3 rounded-lg font-medium flex items-center gap-2 mx-auto"
-                  >
-                    <Heart className="w-5 h-5" />
-                    Start Integration Process
-                  </button>
-                </CardContent>
-              </Card>
-            </motion.div>
+            
           </div>
         </section>
       </ParallaxSection>
