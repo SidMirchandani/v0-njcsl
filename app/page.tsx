@@ -84,7 +84,7 @@ export default function HomePage() {
 
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center space-x-6 flex-1 justify-center">
-              {["About", "Pricing", "Schedule", "Team", "Non-Profit"].map(
+              {["What is ACSL?", "About", "Pricing", "Schedule", "Team", "Non-Profit"].map(
                 (item, index) => (
                   <motion.div
                     key={item}
@@ -197,6 +197,28 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* What is ACSL Section */}
+      <ParallaxSection>
+        <section id="whatisfacsl" className="py-24 relative z-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div
+              className="text-center mb-16"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+                What is <span className="text-red-600">ACSL</span>?
+              </h2>
+              <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+                The American Computer Science League (<span className="text-red-600 font-semibold">ACSL</span>) is a premier computer science competition that challenges students with problems in computer science topics including algorithms, data structures, and programming. We bring <span className="text-red-600 font-semibold">ACSL</span> competitions to New Jersey students through our Elementary Division and Classroom Division programs.
+              </p>
+            </motion.div>
+          </div>
+        </section>
+      </ParallaxSection>
 
       {/* About Section */}
       <ParallaxSection>
