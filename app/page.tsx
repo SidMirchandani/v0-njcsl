@@ -227,6 +227,7 @@ export default function HomePage() {
                     "Participate in ACSL competitions without the high costs typically associated with external programs.",
                   color: "from-green-500 to-emerald-500",
                   delay: 0,
+                  isNew: false,
                 },
                 {
                   icon: BookOpen,
@@ -235,6 +236,7 @@ export default function HomePage() {
                     "Comprehensive study materials and resources designed specifically for ACSL Elementary and Classroom Divisions.",
                   color: "from-blue-500 to-cyan-500",
                   delay: 0.2,
+                  isNew: false,
                 },
                 {
                   icon: School,
@@ -243,6 +245,7 @@ export default function HomePage() {
                     "Seamlessly integrate ACSL participation into your school's curriculum with our partnership program.",
                   color: "from-purple-500 to-pink-500",
                   delay: 0.4,
+                  isNew: false,
                 },
                 {
                   icon: Trophy,
@@ -251,6 +254,7 @@ export default function HomePage() {
                     "Prepare students for success in ACSL competitions with our proven curriculum and practice materials.",
                   color: "from-orange-500 to-red-500",
                   delay: 0.6,
+                  isNew: false,
                 },
                 {
                   icon: Brain,
@@ -259,14 +263,16 @@ export default function HomePage() {
                     "Develop problem-solving skills and computational thinking through engaging challenges and activities.",
                   color: "from-indigo-500 to-purple-500",
                   delay: 0.8,
+                  isNew: false,
                 },
                 {
                   icon: Target,
-                  title: "Personalized Learning",
+                  title: "Independent Registration",
                   description:
-                    "Tailored instruction and support to meet each student's individual learning needs and pace.",
+                    "Register as an individual student without needing school affiliation. Join NJCSL independently and participate in ACSL competitions on your own.",
                   color: "from-pink-500 to-rose-500",
                   delay: 1.0,
+                  isNew: true,
                 },
               ].map((feature, index) => (
                 <motion.div
@@ -289,8 +295,13 @@ export default function HomePage() {
                       >
                         <feature.icon className="w-6 h-6 text-white" />
                       </motion.div>
-                      <CardTitle className="text-xl group-hover:text-emerald-600 transition-colors">
+                      <CardTitle className="text-xl group-hover:text-emerald-600 transition-colors flex items-center gap-2">
                         {feature.title}
+                        {feature.isNew && (
+                          <span className="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded-full">
+                            NEW
+                          </span>
+                        )}
                       </CardTitle>
                     </CardHeader>
                     <CardContent>
