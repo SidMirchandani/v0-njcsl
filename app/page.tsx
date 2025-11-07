@@ -95,7 +95,7 @@ export default function HomePage() {
                     <button
                       onClick={() =>
                         scrollToSection(
-                          item.toLowerCase().replace(" ", "").replace("-", ""),
+                          item.toLowerCase().replace(/\s+/g, "").replace("?", ""),
                         )
                       }
                       className="text-slate-600 hover:text-emerald-600 transition-colors relative group cursor-pointer font-medium text-sm"
@@ -464,27 +464,19 @@ export default function HomePage() {
                   {[
                     {
                       date: "Dec 1",
-                      time: "",
-                      event: "All Contests Study Materials posted",
-                      type: "materials",
-                      icon: BookOpen,
-                      delay: 0,
-                    },
-                    {
-                      date: "Dec 6",
                       time: "6:00-7:30 PM",
                       event: "Teaching for Contest 1",
                       type: "teaching",
                       icon: School,
-                      delay: 0.1,
+                      delay: 0,
                     },
                     {
-                      date: "Dec 13",
-                      time: "6:00-7:00 PM",
-                      event: "ACSL Contest 1 Exam on Google Meet",
+                      date: "Oct 20, 2025 - Jan 11, 2026",
+                      time: "",
+                      event: "ACSL Contest 1 Exam",
                       type: "contest",
                       icon: Trophy,
-                      delay: 0.2,
+                      delay: 0.1,
                     },
                     {
                       date: "Jan 31",
@@ -492,15 +484,15 @@ export default function HomePage() {
                       event: "Teaching for Contest 2",
                       type: "teaching",
                       icon: School,
-                      delay: 0.3,
+                      delay: 0.2,
                     },
                     {
-                      date: "Feb 7",
-                      time: "6:00-7:00 PM",
-                      event: "ACSL Contest 2 Exam on Google Meet",
+                      date: "Jan 5, 2026 - Mar 1, 2026",
+                      time: "",
+                      event: "ACSL Contest 2 Exam",
                       type: "contest",
                       icon: Trophy,
-                      delay: 0.4,
+                      delay: 0.3,
                     },
                     {
                       date: "Mar 14",
@@ -508,15 +500,15 @@ export default function HomePage() {
                       event: "Teaching for Contest 3",
                       type: "teaching",
                       icon: School,
-                      delay: 0.5,
+                      delay: 0.4,
                     },
                     {
-                      date: "Mar 21",
-                      time: "6:00-7:00 PM",
-                      event: "ACSL Contest 3 Exam on Google Meet",
+                      date: "Feb 2, 2026 - Apr 12, 2026",
+                      time: "",
+                      event: "ACSL Contest 3 Exam",
                       type: "contest",
                       icon: Trophy,
-                      delay: 0.6,
+                      delay: 0.5,
                     },
                     {
                       date: "Apr 18",
@@ -524,15 +516,15 @@ export default function HomePage() {
                       event: "Teaching for Contest 4",
                       type: "teaching",
                       icon: School,
-                      delay: 0.7,
+                      delay: 0.6,
                     },
                     {
-                      date: "Apr 25",
-                      time: "6:00-7:00 PM",
-                      event: "ACSL Contest 4 Exam on Google Meet",
+                      date: "Mar 2, 2026 - May 17, 2026",
+                      time: "",
+                      event: "ACSL Contest 4 Exam",
                       type: "contest",
                       icon: Trophy,
-                      delay: 0.8,
+                      delay: 0.7,
                     },
                     {
                       date: "May 16",
@@ -540,15 +532,15 @@ export default function HomePage() {
                       event: "Teaching for Finals",
                       type: "teaching",
                       icon: School,
-                      delay: 0.9,
+                      delay: 0.8,
                     },
                     {
                       date: "May 23",
-                      time: "2:00-3:30 PM",
-                      event: "ACSL Finals Exam on Google Meet",
+                      time: "",
+                      event: "ACSL Finals",
                       type: "finals",
                       icon: Star,
-                      delay: 1.0,
+                      delay: 0.9,
                     },
                   ].map((item, index) => {
                     const getEventStyles = (type: string) => {
@@ -664,12 +656,10 @@ export default function HomePage() {
                     </h3>
                     <div className="space-y-2 text-slate-600">
                       <p>
-                        • All teaching sessions and exams will be conducted via
-                        Google Meet
+                        • All teaching sessions will be conducted via Google Meet
                       </p>
                       <p>
-                        • Study materials will be available from December 1st
-                        onwards
+                        • Contest exams are available during the specified date ranges
                       </p>
                     </div>
                   </CardContent>
