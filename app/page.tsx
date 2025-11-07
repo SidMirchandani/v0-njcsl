@@ -241,6 +241,7 @@ export default function HomePage() {
                     "Participate in ACSL competitions without the high costs typically associated with external programs.",
                   color: "from-green-500 to-emerald-500",
                   delay: 0,
+                  link: "pricing",
                 },
                 {
                   icon: BookOpen,
@@ -249,6 +250,7 @@ export default function HomePage() {
                     "Comprehensive study materials and resources designed specifically for ACSL Elementary and Classroom Divisions.",
                   color: "from-blue-500 to-cyan-500",
                   delay: 0.2,
+                  link: "practice",
                 },
                 {
                   icon: Target,
@@ -257,6 +259,7 @@ export default function HomePage() {
                     "Register as an individual student without needing school affiliation. Join NJCSL independently and participate in ACSL competitions on your own.",
                   color: "from-pink-500 to-rose-500",
                   delay: 0.4,
+                  link: "schedule",
                 },
               ].map((feature, index) => (
                 <motion.div
@@ -265,6 +268,8 @@ export default function HomePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: feature.delay }}
                   viewport={{ once: true }}
+                  onClick={() => scrollToSection(feature.link)}
+                  className="cursor-pointer"
                 >
                   <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 group glass h-full card-hover">
                     <CardHeader>
@@ -459,7 +464,6 @@ export default function HomePage() {
                       <Card
                         className={`border-0 shadow-xl hover:shadow-2xl transition-all duration-500 ${styles.cardBg} card-hover overflow-hidden relative group`}
                       >
-                        <div className={`absolute inset-0 bg-gradient-to-r ${styles.iconBg} opacity-0 group-hover:opacity-5 transition-opacity duration-500`} />
                         <CardContent className="p-6 relative z-10">
                           <div className="flex items-center space-x-4">
                             <motion.div
