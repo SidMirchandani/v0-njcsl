@@ -716,67 +716,191 @@ export default function HomePage() {
               </p>
             </motion.div>
 
-            <div className="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto">
-              {[
-                {
-                  name: "Deepika Macherla",
-                  role: "Adult Supervisor",
-                  school: "ENG Assurance Biz Analyst",
-                  color: "from-blue-500 to-cyan-500",
-                  delay: 0,
-                },
-                {
-                  name: "Siddharth Mirchandani",
-                  role: "Co-Founder",
-                  school: "Edison Academy Magnet School",
-                  color: "from-emerald-500 to-green-500",
-                  delay: 0.2,
-                },
-                {
-                  name: "Ansh Shah",
-                  role: "Co-Founder",
-                  school: "John P. Stevens High School",
-                  color: "from-purple-500 to-pink-500",
-                  delay: 0.4,
-                },
-              ].map((member, index) => (
-                <motion.div
-                  key={member.name}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: member.delay }}
-                  viewport={{ once: true }}
-                >
-                  <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 glass h-full card-hover text-center">
-                    <CardHeader>
-                      <motion.div
-                        className={`w-20 h-20 bg-gradient-to-br ${member.color} rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg`}
-                        whileHover={{ scale: 1.1, rotate: 5 }}
-                        transition={{
-                          type: "spring",
-                          stiffness: 400,
-                          damping: 10,
-                        }}
-                      >
-                        <GraduationCap className="w-10 h-10 text-white" />
-                      </motion.div>
-                      <CardTitle className="text-xl text-slate-900">
-                        {member.name}
-                      </CardTitle>
-                      <CardDescription className="text-emerald-600 font-medium">
-                        {member.role}
-                      </CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                      {member.school && (
-                        <p className="text-slate-600 text-sm">
-                          {member.school}
-                        </p>
-                      )}
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              ))}
+            {/* Directors */}
+            <div className="mb-8">
+              <h3 className="text-xl font-bold text-slate-900 mb-4 text-center">Directors</h3>
+              <div className="grid md:grid-cols-2 gap-5 max-w-3xl mx-auto">
+                {[
+                  {
+                    name: "Ali Khan",
+                    role: "Outreach Advisor",
+                    school: "President, WeCareBD",
+                    color: "from-indigo-500 to-blue-500",
+                    delay: 0,
+                  },
+                  {
+                    name: "Deepika Macherla",
+                    role: "Adult Supervisor",
+                    school: "ENG Assurance Biz Analyst",
+                    color: "from-blue-500 to-cyan-500",
+                    delay: 0.1,
+                  },
+                ].map((member) => (
+                  <motion.div
+                    key={member.name}
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: member.delay }}
+                    viewport={{ once: true }}
+                  >
+                    <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 glass h-full card-hover text-center">
+                      <CardHeader>
+                        <motion.div
+                          className={`w-20 h-20 bg-gradient-to-br ${member.color} rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg`}
+                          whileHover={{ scale: 1.1, rotate: 5 }}
+                          transition={{
+                            type: "spring",
+                            stiffness: 400,
+                            damping: 10,
+                          }}
+                        >
+                          <GraduationCap className="w-10 h-10 text-white" />
+                        </motion.div>
+                        <CardTitle className="text-xl text-slate-900">
+                          {member.name}
+                        </CardTitle>
+                        <CardDescription className="text-emerald-600 font-medium">
+                          {member.role}
+                        </CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        {member.school && (
+                          <p className="text-slate-600 text-sm">
+                            {member.school}
+                          </p>
+                        )}
+                      </CardContent>
+                    </Card>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            {/* Founders */}
+            <div className="mb-8">
+              <h3 className="text-xl font-bold text-slate-900 mb-4 text-center">Founders</h3>
+              <div className="grid md:grid-cols-2 gap-5 max-w-3xl mx-auto">
+                {[
+                  {
+                    name: "Siddharth Mirchandani",
+                    role: "Co-Founder & President",
+                    school: "Edison Academy Magnet School",
+                    color: "from-emerald-500 to-green-500",
+                    delay: 0.2,
+                  },
+                  {
+                    name: "Ansh Shah",
+                    role: "Co-Founder & Vice President",
+                    school: "John P. Stevens High School",
+                    color: "from-purple-500 to-pink-500",
+                    delay: 0.3,
+                  },
+                ].map((member) => (
+                  <motion.div
+                    key={member.name}
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: member.delay }}
+                    viewport={{ once: true }}
+                  >
+                    <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 glass h-full card-hover text-center">
+                      <CardHeader>
+                        <motion.div
+                          className={`w-20 h-20 bg-gradient-to-br ${member.color} rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg`}
+                          whileHover={{ scale: 1.1, rotate: 5 }}
+                          transition={{
+                            type: "spring",
+                            stiffness: 400,
+                            damping: 10,
+                          }}
+                        >
+                          <GraduationCap className="w-10 h-10 text-white" />
+                        </motion.div>
+                        <CardTitle className="text-xl text-slate-900">
+                          {member.name}
+                        </CardTitle>
+                        <CardDescription className="text-emerald-600 font-medium">
+                          {member.role}
+                        </CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        {member.school && (
+                          <p className="text-slate-600 text-sm">
+                            {member.school}
+                          </p>
+                        )}
+                      </CardContent>
+                    </Card>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            {/* Regional Advisors */}
+            <div>
+              <h3 className="text-xl font-bold text-slate-900 mb-4 text-center">Regional Advisors</h3>
+              <div className="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto">
+                {[
+                  {
+                    name: "Selena Shanker",
+                    role: "North Jersey",
+                    school: "Summit High School",
+                    color: "from-rose-500 to-pink-500",
+                    delay: 0.4,
+                  },
+                  {
+                    name: "TBD",
+                    role: "Central Jersey",
+                    school: "",
+                    color: "from-amber-500 to-orange-500",
+                    delay: 0.5,
+                  },
+                  {
+                    name: "TBD",
+                    role: "South Jersey",
+                    school: "",
+                    color: "from-teal-500 to-cyan-500",
+                    delay: 0.6,
+                  },
+                ].map((member) => (
+                  <motion.div
+                    key={member.role}
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: member.delay }}
+                    viewport={{ once: true }}
+                  >
+                    <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 glass h-full card-hover text-center">
+                      <CardHeader>
+                        <motion.div
+                          className={`w-20 h-20 bg-gradient-to-br ${member.color} rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg`}
+                          whileHover={{ scale: 1.1, rotate: 5 }}
+                          transition={{
+                            type: "spring",
+                            stiffness: 400,
+                            damping: 10,
+                          }}
+                        >
+                          <GraduationCap className="w-10 h-10 text-white" />
+                        </motion.div>
+                        <CardTitle className="text-xl text-slate-900">
+                          {member.name}
+                        </CardTitle>
+                        <CardDescription className="text-emerald-600 font-medium">
+                          {member.role}
+                        </CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        {member.school && (
+                          <p className="text-slate-600 text-sm">
+                            {member.school}
+                          </p>
+                        )}
+                      </CardContent>
+                    </Card>
+                  </motion.div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
