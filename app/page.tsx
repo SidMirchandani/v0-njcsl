@@ -128,28 +128,28 @@ export default function HomePage() {
       </motion.nav>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden min-h-screen flex items-center pt-16">
+      <section className="relative overflow-hidden min-h-[85vh] flex items-center pt-20">
         <motion.div
           className="absolute inset-0 bg-gradient-to-br from-emerald-50/50 via-white/50 to-emerald-50/50"
           style={{ y: backgroundY }}
         />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 z-20">
+        <div className="relative max-w-6xl mx-auto px-6 py-16 z-20">
           <div className="text-center">
             <motion.div
-              className="inline-flex items-center space-x-2 glass rounded-full px-4 py-2 mb-8 border border-white/20 shadow-lg"
+              className="inline-flex items-center space-x-2 glass rounded-full px-3.5 py-1.5 mb-6 border border-white/20 shadow-lg"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <Sparkles className="w-4 h-4 text-emerald-600" />
-              <span className="text-sm font-medium text-slate-700">
+              <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+              <span className="text-xs font-medium text-slate-700">
                 Empowering Young Minds in Computer Science
               </span>
             </motion.div>
 
             <motion.h1
-              className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6"
+              className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-5"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
@@ -160,7 +160,7 @@ export default function HomePage() {
             </motion.h1>
 
             <motion.p
-              className="text-xl md:text-2xl text-slate-600 mb-8 max-w-3xl mx-auto leading-relaxed"
+              className="text-lg md:text-xl text-slate-600 mb-7 max-w-2xl mx-auto leading-relaxed"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
@@ -180,9 +180,9 @@ export default function HomePage() {
                 href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary text-lg px-8 py-3 rounded-lg font-medium flex items-center gap-2"
+                className="btn-primary text-base px-7 py-2.5 rounded-lg font-medium flex items-center gap-2 hover:gap-3 transition-all"
               >
-                <Zap className="w-5 h-5" />
+                <Zap className="w-4 h-4" />
                 Join NJCSL Today
               </a>
             </motion.div>
@@ -192,19 +192,19 @@ export default function HomePage() {
 
       {/* What is ACSL Section */}
       <ParallaxSection>
-        <section id="whatisfacsl" className="py-24 relative z-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="whatisfacsl" className="py-16 relative z-20">
+          <div className="max-w-6xl mx-auto px-6">
             <motion.div
-              className="text-center mb-16"
+              className="text-center mb-12"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-3">
                 What is <span className="text-red-600">ACSL</span>?
               </h2>
-              <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+              <p className="text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
                 The American Computer Science League (<span className="text-red-600 font-semibold">ACSL</span>) is a premier computer science competition that challenges students with problems in computer science topics including algorithms, data structures, and programming. We bring <span className="text-red-600 font-semibold">ACSL</span> competitions to New Jersey students through our Elementary Division and Classroom Division programs.
               </p>
             </motion.div>
@@ -214,25 +214,25 @@ export default function HomePage() {
 
       {/* Why Choose Section */}
       <ParallaxSection>
-        <section id="why-choose" className="py-24 relative z-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="why-choose" className="py-16 relative z-20">
+          <div className="max-w-6xl mx-auto px-6">
             <motion.div
-              className="text-center mb-16"
+              className="text-center mb-10"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-3">
                 Why Choose NJCSL?
               </h2>
-              <p className="text-xl text-slate-600 max-w-3xl mx-auto">
+              <p className="text-base text-slate-600 max-w-2xl mx-auto">
                 We believe every student should have access to quality computer
                 science education, regardless of their financial situation.
               </p>
             </motion.div>
 
-            <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
               {[
                 {
                   icon: DollarSign,
@@ -269,12 +269,13 @@ export default function HomePage() {
                   transition={{ duration: 0.6, delay: feature.delay }}
                   viewport={{ once: true }}
                   onClick={() => scrollToSection(feature.link)}
+                  whileHover={{ y: -4 }}
                   className="cursor-pointer"
                 >
-                  <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 group glass h-full card-hover">
-                    <CardHeader>
+                  <Card className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 group glass h-full">
+                    <CardHeader className="pb-3">
                       <motion.div
-                        className={`w-12 h-12 bg-gradient-to-br ${feature.color} rounded-lg flex items-center justify-center mb-4 shadow-lg`}
+                        className={`w-10 h-10 bg-gradient-to-br ${feature.color} rounded-lg flex items-center justify-center mb-3 shadow-lg`}
                         whileHover={{ scale: 1.1, rotate: 5 }}
                         transition={{
                           type: "spring",
@@ -282,14 +283,14 @@ export default function HomePage() {
                           damping: 10,
                         }}
                       >
-                        <feature.icon className="w-6 h-6 text-white" />
+                        <feature.icon className="w-5 h-5 text-white" />
                       </motion.div>
-                      <CardTitle className="text-xl group-hover:text-emerald-600 transition-colors">
+                      <CardTitle className="text-lg group-hover:text-emerald-600 transition-colors">
                         {feature.title}
                       </CardTitle>
                     </CardHeader>
-                    <CardContent>
-                      <CardDescription className="text-base leading-relaxed">
+                    <CardContent className="pt-0">
+                      <CardDescription className="text-sm leading-relaxed">
                         {feature.description}
                       </CardDescription>
                     </CardContent>
@@ -303,19 +304,19 @@ export default function HomePage() {
 
       {/* Pricing Section */}
       <ParallaxSection>
-        <section id="pricing" className="py-24 relative z-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="pricing" className="py-16 relative z-20">
+          <div className="max-w-6xl mx-auto px-6">
             <motion.div
-              className="text-center mb-16"
+              className="text-center mb-10"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-3">
                 Simple, Affordable Pricing
               </h2>
-              <p className="text-xl text-slate-600 max-w-3xl mx-auto">
+              <p className="text-base text-slate-600 max-w-2xl mx-auto">
                 You can sign up as an individual - no school affiliation required! Making ACSL participation accessible for all students with transparent pricing.
               </p>
             </motion.div>
@@ -326,29 +327,30 @@ export default function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.1 }}
                 viewport={{ once: true }}
+                whileHover={{ y: -4 }}
               >
-                <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 glass h-full relative overflow-hidden card-hover">
-                  <div className="h-2 bg-gradient-to-r from-blue-500 to-cyan-500" />
-                  <CardHeader className="text-center">
+                <Card className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 glass h-full relative overflow-hidden">
+                  <div className="h-1.5 bg-gradient-to-r from-blue-500 to-cyan-500" />
+                  <CardHeader className="text-center pb-3">
                     <motion.div
-                      className="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg"
+                      className="w-14 h-14 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg"
                       whileHover={{ scale: 1.1, rotate: 5 }}
                     >
-                      <DollarSign className="w-8 h-8 text-white" />
+                      <DollarSign className="w-7 h-7 text-white" />
                     </motion.div>
-                    <CardTitle className="text-2xl">Student Fee</CardTitle>
-                    <div className="text-4xl font-bold text-slate-900 mb-2">
+                    <CardTitle className="text-xl">Student Fee</CardTitle>
+                    <div className="text-3xl font-bold text-slate-900 mb-1">
                       $20
                     </div>
-                    <CardDescription className="text-base">
+                    <CardDescription className="text-sm">
                       Per student for full ACSL participation
                     </CardDescription>
                   </CardHeader>
-                  <CardContent className="text-center">
-                    <p className="text-slate-600 mb-4">
+                  <CardContent className="text-center pt-0">
+                    <p className="text-slate-600 mb-3 text-sm">
                       Only to cover the official ACSL registration
                     </p>
-                    <div className="flex items-center justify-center text-green-600 font-medium">
+                    <div className="flex items-center justify-center text-green-600 font-medium text-sm">
                       <CheckCircle className="w-4 h-4 mr-2" />
                       Transparent pricing
                     </div>
@@ -364,26 +366,26 @@ export default function HomePage() {
 
       {/* Schedule Section */}
       <ParallaxSection>
-        <section id="schedule" className="py-24 relative z-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="schedule" className="py-16 relative z-20">
+          <div className="max-w-6xl mx-auto px-6">
             <motion.div
-              className="text-center mb-16"
+              className="text-center mb-10"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-3">
                 2025-2026 ACSL Schedule
               </h2>
-              <p className="text-xl text-slate-600 max-w-3xl mx-auto">
+              <p className="text-base text-slate-600 max-w-2xl mx-auto">
                 Important dates for study sessions, contests, and finals
                 throughout the academic year.
               </p>
             </motion.div>
 
             <div className="max-w-4xl mx-auto">
-              <div className="space-y-6">
+              <div className="space-y-4">
                 {[
                   {
                     date: "Dec 6, 2025",
@@ -460,14 +462,15 @@ export default function HomePage() {
                       whileInView={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.6, delay: item.delay }}
                       viewport={{ once: true }}
+                      whileHover={{ y: -2 }}
                     >
                       <Card
-                        className={`border-0 shadow-xl hover:shadow-2xl transition-all duration-500 ${styles.cardBg} card-hover overflow-hidden relative group`}
+                        className={`border-0 shadow-lg hover:shadow-xl transition-all duration-300 ${styles.cardBg} overflow-hidden relative group`}
                       >
-                        <CardContent className="p-6 relative z-10">
+                        <CardContent className="p-5 relative z-10">
                           <div className="flex items-center space-x-4">
                             <motion.div
-                              className={`w-14 h-14 bg-gradient-to-br ${styles.iconBg} rounded-xl flex items-center justify-center shadow-lg flex-shrink-0`}
+                              className={`w-12 h-12 bg-gradient-to-br ${styles.iconBg} rounded-xl flex items-center justify-center shadow-lg flex-shrink-0`}
                               whileHover={{ scale: 1.15, rotate: 10 }}
                               transition={{
                                 type: "spring",
@@ -475,11 +478,11 @@ export default function HomePage() {
                                 damping: 10,
                               }}
                             >
-                              <item.icon className="w-7 h-7 text-white" />
+                              <item.icon className="w-6 h-6 text-white" />
                             </motion.div>
 
                             <div className="flex-1">
-                              <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-emerald-600 transition-colors">
+                              <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-emerald-600 transition-colors">
                                 {item.event}
                               </h3>
                               <div className="flex flex-col gap-2">
@@ -556,24 +559,24 @@ export default function HomePage() {
 
       {/* Practice Materials Section */}
       <ParallaxSection>
-        <section id="practice" className="py-24 relative z-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="practice" className="py-16 relative z-20">
+          <div className="max-w-6xl mx-auto px-6">
             <motion.div
-              className="text-center mb-16"
+              className="text-center mb-10"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-3">
                 Practice Materials
               </h2>
-              <p className="text-xl text-slate-600 max-w-3xl mx-auto">
+              <p className="text-base text-slate-600 max-w-2xl mx-auto">
                 Access comprehensive study materials and practice contests to prepare for ACSL competitions.
               </p>
             </motion.div>
 
-            <div className="max-w-5xl mx-auto space-y-8">
+            <div className="max-w-5xl mx-auto space-y-6">
               {/* Study Materials Card */}
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
@@ -711,25 +714,25 @@ export default function HomePage() {
 
       {/* Meet Our Team Section */}
       <ParallaxSection>
-        <section id="team" className="py-24 relative z-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="team" className="py-16 relative z-20">
+          <div className="max-w-6xl mx-auto px-6">
             <motion.div
-              className="text-center mb-16"
+              className="text-center mb-10"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-3">
                 Meet Our Team
               </h2>
-              <p className="text-xl text-slate-600 max-w-3xl mx-auto">
+              <p className="text-base text-slate-600 max-w-2xl mx-auto">
                 Dedicated students and advisors working to make computer science
                 education accessible for all.
               </p>
             </motion.div>
 
-            <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
               {[
                 {
                   name: "Meet Shah",
@@ -797,37 +800,37 @@ export default function HomePage() {
 
       {/* Non-Profit Section */}
       <ParallaxSection>
-        <section id="nonprofit" className="py-24 relative z-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-4xl mx-auto text-center">
+        <section id="nonprofit" className="py-16 relative z-20">
+          <div className="max-w-6xl mx-auto px-6">
+            <div className="max-w-3xl mx-auto text-center">
               <motion.div
-                className="inline-flex items-center space-x-2 bg-green-50/80 backdrop-blur-sm rounded-full px-4 py-2 mb-8 shadow-lg"
+                className="inline-flex items-center space-x-2 bg-green-50/80 backdrop-blur-sm rounded-full px-3.5 py-1.5 mb-6 shadow-lg"
                 initial={{ opacity: 0, scale: 0.8 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.6 }}
                 viewport={{ once: true }}
               >
-                <Trophy className="w-5 h-5 text-green-600" />
-                <span className="text-sm font-medium text-green-800">
+                <Trophy className="w-4 h-4 text-green-600" />
+                <span className="text-xs font-medium text-green-800">
                   501(c)(3) Non-Profit Organization
                 </span>
               </motion.div>
 
               <motion.h2
-                className="text-3xl md:text-4xl font-bold text-slate-900 mb-6"
+                className="text-2xl md:text-3xl font-bold text-slate-900 mb-4"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
                 viewport={{ once: true }}
               >
                 Committed to Educational Excellence
               </motion.h2>
 
               <motion.p
-                className="text-xl text-slate-600 mb-8 leading-relaxed"
+                className="text-base text-slate-600 mb-6 leading-relaxed"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.4 }}
+                transition={{ duration: 0.6, delay: 0.4 }}
                 viewport={{ once: true }}
               >
                 NJCSL operates as a 501(c)(3) non-profit organization, ensuring
@@ -885,8 +888,8 @@ export default function HomePage() {
       </ParallaxSection>
 
       {/* Footer */}
-      <footer className="bg-slate-900/95 backdrop-blur-sm text-white py-12 relative z-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <footer className="bg-slate-900/95 backdrop-blur-sm text-white py-8 relative z-20">
+        <div className="max-w-6xl mx-auto px-6">
           <motion.div
             className="flex flex-col md:flex-row justify-between items-center"
             initial={{ opacity: 0, y: 30 }}
