@@ -84,7 +84,7 @@ export default function HomePage() {
 
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center space-x-6 flex-1 justify-center">
-              {["What is ACSL?", "About", "Practice", "Pricing", "Schedule", "Team", "Non-Profit"].map(
+              {["Pricing", "Schedule", "Practice", "Team"].map(
                 (item, index) => (
                   <motion.div
                     key={item}
@@ -220,9 +220,9 @@ export default function HomePage() {
         </section>
       </ParallaxSection>
 
-      {/* About Section */}
+      {/* Pricing Section */}
       <ParallaxSection>
-        <section id="about" className="py-24 relative z-20">
+        <section id="pricing" className="py-24 relative z-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               className="text-center mb-16"
@@ -339,164 +339,9 @@ export default function HomePage() {
         </section>
       </ParallaxSection>
 
-      {/* Practice Materials Section */}
+      {/* Schedule Section */}
       <ParallaxSection>
-        <section id="practice" className="py-24 relative z-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              className="text-center mb-16"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-                Practice Materials
-              </h2>
-              <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-                Access comprehensive study materials and practice contests to prepare for ACSL competitions.
-              </p>
-            </motion.div>
-
-            <div className="max-w-5xl mx-auto space-y-8">
-              {/* Study Materials Card */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                viewport={{ once: true }}
-              >
-                <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 glass card-hover">
-                  <CardHeader>
-                    <div className="flex items-center gap-4">
-                      <motion.div
-                        className="w-14 h-14 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-lg flex items-center justify-center shadow-lg"
-                        whileHover={{ scale: 1.1, rotate: 5 }}
-                      >
-                        <BookOpen className="w-7 h-7 text-white" />
-                      </motion.div>
-                      <div>
-                        <CardTitle className="text-2xl">Official Study Materials</CardTitle>
-                        <CardDescription className="text-base mt-1">
-                          Comprehensive resources to master ACSL topics
-                        </CardDescription>
-                      </div>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <a
-                      href="https://www.acsl.org/get-started/study-materials"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-lg font-medium hover:shadow-lg transition-all duration-300"
-                    >
-                      Access Study Materials
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
-                  </CardContent>
-                </Card>
-              </motion.div>
-
-              {/* Practice Contests */}
-              <div className="grid md:grid-cols-2 gap-8">
-                {/* Classroom Division */}
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.2 }}
-                  viewport={{ once: true }}
-                >
-                  <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 glass h-full card-hover">
-                    <div className="h-2 bg-gradient-to-r from-purple-500 to-pink-500" />
-                    <CardHeader>
-                      <motion.div
-                        className="w-14 h-14 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center mx-auto mb-4 shadow-lg"
-                        whileHover={{ scale: 1.1, rotate: 5 }}
-                      >
-                        <Trophy className="w-7 h-7 text-white" />
-                      </motion.div>
-                      <CardTitle className="text-xl text-center">Classroom Division</CardTitle>
-                      <CardDescription className="text-center">
-                        Practice contests for middle school students
-                      </CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="space-y-3">
-                        {[
-                          { name: "Contest 1", url: "https://www.datafiles.acsl.org/samples/contest1/1classroom.pdf" },
-                          { name: "Contest 2", url: "https://www.datafiles.acsl.org/samples/contest2/2classroom.pdf" },
-                          { name: "Contest 3", url: "https://www.datafiles.acsl.org/samples/contest3/3classroom.pdf" },
-                          { name: "Contest 4", url: "https://www.datafiles.acsl.org/samples/contest4/4classroom.pdf" },
-                        ].map((contest, index) => (
-                          <a
-                            key={contest.name}
-                            href={contest.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50/50 transition-colors group"
-                          >
-                            <span className="text-slate-700 font-medium">{contest.name}</span>
-                            <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-purple-600 transition-colors" />
-                          </a>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-
-                {/* Elementary Division */}
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.4 }}
-                  viewport={{ once: true }}
-                >
-                  <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 glass h-full card-hover">
-                    <div className="h-2 bg-gradient-to-r from-green-500 to-emerald-500" />
-                    <CardHeader>
-                      <motion.div
-                        className="w-14 h-14 bg-gradient-to-br from-green-500 to-emerald-500 rounded-lg flex items-center justify-center mx-auto mb-4 shadow-lg"
-                        whileHover={{ scale: 1.1, rotate: 5 }}
-                      >
-                        <GraduationCap className="w-7 h-7 text-white" />
-                      </motion.div>
-                      <CardTitle className="text-xl text-center">Elementary Division</CardTitle>
-                      <CardDescription className="text-center">
-                        Practice contests for elementary school students
-                      </CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="space-y-3">
-                        {[
-                          { name: "Contest 1", url: "https://www.datafiles.acsl.org/samples/contest1/1elementary.pdf" },
-                          { name: "Contest 2", url: "https://www.datafiles.acsl.org/samples/contest2/2elementary.pdf" },
-                          { name: "Contest 3", url: "https://www.datafiles.acsl.org/samples/contest3/3elementary.pdf" },
-                          { name: "Contest 4", url: "https://www.datafiles.acsl.org/samples/contest4/4elementary.pdf" },
-                        ].map((contest, index) => (
-                          <a
-                            key={contest.name}
-                            href={contest.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50/50 transition-colors group"
-                          >
-                            <span className="text-slate-700 font-medium">{contest.name}</span>
-                            <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-emerald-600 transition-colors" />
-                          </a>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </ParallaxSection>
-
-      {/* Pricing Section */}
-      <ParallaxSection>
-        <section id="pricing" className="py-24 relative z-20">
+        <section id="schedule" className="py-24 relative z-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               className="text-center mb-16"
@@ -780,6 +625,161 @@ export default function HomePage() {
                   </CardContent>
                 </Card>
               </motion.div>
+            </div>
+          </div>
+        </section>
+      </ParallaxSection>
+
+      {/* Practice Materials Section */}
+      <ParallaxSection>
+        <section id="practice" className="py-24 relative z-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div
+              className="text-center mb-16"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+                Practice Materials
+              </h2>
+              <p className="text-xl text-slate-600 max-w-3xl mx-auto">
+                Access comprehensive study materials and practice contests to prepare for ACSL competitions.
+              </p>
+            </motion.div>
+
+            <div className="max-w-5xl mx-auto space-y-8">
+              {/* Study Materials Card */}
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                viewport={{ once: true }}
+              >
+                <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 glass card-hover">
+                  <CardHeader>
+                    <div className="flex items-center gap-4">
+                      <motion.div
+                        className="w-14 h-14 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-lg flex items-center justify-center shadow-lg"
+                        whileHover={{ scale: 1.1, rotate: 5 }}
+                      >
+                        <BookOpen className="w-7 h-7 text-white" />
+                      </motion.div>
+                      <div>
+                        <CardTitle className="text-2xl">Official Study Materials</CardTitle>
+                        <CardDescription className="text-base mt-1">
+                          Comprehensive resources to master ACSL topics
+                        </CardDescription>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <a
+                      href="https://www.acsl.org/get-started/study-materials"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-lg font-medium hover:shadow-lg transition-all duration-300"
+                    >
+                      Access Study Materials
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
+                  </CardContent>
+                </Card>
+              </motion.div>
+
+              {/* Practice Contests */}
+              <div className="grid md:grid-cols-2 gap-8">
+                {/* Classroom Division */}
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.2 }}
+                  viewport={{ once: true }}
+                >
+                  <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 glass h-full card-hover">
+                    <div className="h-2 bg-gradient-to-r from-purple-500 to-pink-500" />
+                    <CardHeader>
+                      <motion.div
+                        className="w-14 h-14 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center mx-auto mb-4 shadow-lg"
+                        whileHover={{ scale: 1.1, rotate: 5 }}
+                      >
+                        <Trophy className="w-7 h-7 text-white" />
+                      </motion.div>
+                      <CardTitle className="text-xl text-center">Classroom Division</CardTitle>
+                      <CardDescription className="text-center">
+                        Practice contests for middle school students
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-3">
+                        {[
+                          { name: "Contest 1", url: "https://www.datafiles.acsl.org/samples/contest1/1classroom.pdf" },
+                          { name: "Contest 2", url: "https://www.datafiles.acsl.org/samples/contest2/2classroom.pdf" },
+                          { name: "Contest 3", url: "https://www.datafiles.acsl.org/samples/contest3/3classroom.pdf" },
+                          { name: "Contest 4", url: "https://www.datafiles.acsl.org/samples/contest4/4classroom.pdf" },
+                        ].map((contest, index) => (
+                          <a
+                            key={contest.name}
+                            href={contest.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50/50 transition-colors group"
+                          >
+                            <span className="text-slate-700 font-medium">{contest.name}</span>
+                            <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-purple-600 transition-colors" />
+                          </a>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+
+                {/* Elementary Division */}
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.4 }}
+                  viewport={{ once: true }}
+                >
+                  <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 glass h-full card-hover">
+                    <div className="h-2 bg-gradient-to-r from-green-500 to-emerald-500" />
+                    <CardHeader>
+                      <motion.div
+                        className="w-14 h-14 bg-gradient-to-br from-green-500 to-emerald-500 rounded-lg flex items-center justify-center mx-auto mb-4 shadow-lg"
+                        whileHover={{ scale: 1.1, rotate: 5 }}
+                      >
+                        <GraduationCap className="w-7 h-7 text-white" />
+                      </motion.div>
+                      <CardTitle className="text-xl text-center">Elementary Division</CardTitle>
+                      <CardDescription className="text-center">
+                        Practice contests for elementary school students
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-3">
+                        {[
+                          { name: "Contest 1", url: "https://www.datafiles.acsl.org/samples/contest1/1elementary.pdf" },
+                          { name: "Contest 2", url: "https://www.datafiles.acsl.org/samples/contest2/2elementary.pdf" },
+                          { name: "Contest 3", url: "https://www.datafiles.acsl.org/samples/contest3/3elementary.pdf" },
+                          { name: "Contest 4", url: "https://www.datafiles.acsl.org/samples/contest4/4elementary.pdf" },
+                        ].map((contest, index) => (
+                          <a
+                            key={contest.name}
+                            href={contest.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-50/50 transition-colors group"
+                          >
+                            <span className="text-slate-700 font-medium">{contest.name}</span>
+                            <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-emerald-600 transition-colors" />
+                          </a>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              </div>
             </div>
           </div>
         </section>
