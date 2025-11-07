@@ -88,6 +88,7 @@ export default function HomePage() {
                 { label: "Pricing", id: "pricing" },
                 { label: "Schedule", id: "schedule" },
                 { label: "Practice", id: "practice" },
+                { label: "Team", id: "team" },
               ].map((item, index) => (
                 <motion.div
                   key={item.label}
@@ -690,6 +691,92 @@ export default function HomePage() {
                   </Card>
                 </motion.div>
               </div>
+            </div>
+          </div>
+        </section>
+      </ParallaxSection>
+
+      {/* Meet Our Team Section */}
+      <ParallaxSection>
+        <section id="team" className="py-8 relative z-20">
+          <div className="max-w-6xl mx-auto px-6">
+            <motion.div
+              className="text-center mb-6"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-2">
+                Meet Our Team
+              </h2>
+              <p className="text-base text-slate-600 max-w-2xl mx-auto">
+                Dedicated students and advisors working to make computer science
+                education accessible for all.
+              </p>
+            </motion.div>
+
+            <div className="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto">
+              {[
+                {
+                  name: "Meet Shah",
+                  role: "Parent Advisor",
+                  school: "",
+                  color: "from-blue-500 to-cyan-500",
+                  delay: 0,
+                },
+                {
+                  name: "Siddharth Mirchandani",
+                  role: "Co-Founder",
+                  school: "",
+                  color: "from-emerald-500 to-green-500",
+                  delay: 0.2,
+                },
+                {
+                  name: "Ansh Shah",
+                  role: "Co-Founder",
+                  school: "",
+                  color: "from-purple-500 to-pink-500",
+                  delay: 0.4,
+                },
+              ].map((member, index) => (
+                <motion.div
+                  key={member.name}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: member.delay }}
+                  viewport={{ once: true }}
+                >
+                  <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 glass h-full card-hover text-center">
+                    <CardHeader>
+                      <motion.div
+                        className={`w-20 h-20 bg-gradient-to-br ${member.color} rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg`}
+                        whileHover={{ scale: 1.1, rotate: 5 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 400,
+                          damping: 10,
+                        }}
+                      >
+                        <GraduationCap className="w-10 h-10 text-white" />
+                      </motion.div>
+                      <CardTitle className="text-xl text-slate-900">
+                        {member.name}
+                      </CardTitle>
+                      <CardDescription className="text-emerald-600 font-medium">
+                        {member.role}
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      {member.school && (
+                        <p className="text-slate-600 text-sm">
+                          {member.school}
+                        </p>
+                      )}
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              ))}
             </div>
           </div>
         </section>
