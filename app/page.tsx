@@ -456,157 +456,127 @@ export default function HomePage() {
             </motion.div>
 
             <div className="max-w-4xl mx-auto">
-              <div className="relative">
-                {/* Timeline line */}
-                <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-emerald-400 to-emerald-600"></div>
+              <div className="space-y-6">
+                {[
+                  {
+                    date: "Dec 13",
+                    alternateDate: "Dec 20",
+                    event: "ACSL Contest 1 Exam (on Google Meet)",
+                    type: "contest",
+                    icon: Trophy,
+                    delay: 0,
+                  },
+                  {
+                    date: "Feb 7",
+                    alternateDate: "Feb 14",
+                    event: "ACSL Contest 2 Exam (on Google Meet)",
+                    type: "contest",
+                    icon: Trophy,
+                    delay: 0.1,
+                  },
+                  {
+                    date: "Mar 21",
+                    alternateDate: "Mar 28",
+                    event: "ACSL Contest 3 Exam (on Google Meet)",
+                    type: "contest",
+                    icon: Trophy,
+                    delay: 0.2,
+                  },
+                  {
+                    date: "Apr 25",
+                    alternateDate: "May 2",
+                    event: "ACSL Contest 4 Exam (on Google Meet)",
+                    type: "contest",
+                    icon: Trophy,
+                    delay: 0.3,
+                  },
+                  {
+                    date: "May 23",
+                    alternateDate: null,
+                    event: "ACSL Finals (on Google Meet)",
+                    type: "finals",
+                    icon: Star,
+                    delay: 0.4,
+                  },
+                ].map((item, index) => {
+                  const getEventStyles = (type: string) => {
+                    switch (type) {
+                      case "contest":
+                        return {
+                          cardBg: "glass border-green-200/50",
+                          iconBg: "from-green-500 to-emerald-500",
+                        };
+                      case "finals":
+                        return {
+                          cardBg: "glass border-purple-200/50",
+                          iconBg: "from-purple-500 to-pink-500",
+                        };
+                      default:
+                        return {
+                          cardBg: "glass border-slate-200/50",
+                          iconBg: "from-slate-500 to-slate-600",
+                        };
+                    }
+                  };
 
-                <div className="space-y-8">
-                  {[
-                    {
-                      date: "Dec 13",
-                      time: "",
-                      event: "ACSL Contest 1 Exam (on Google Meet)",
-                      type: "contest",
-                      icon: Trophy,
-                      delay: 0,
-                    },
-                    {
-                      date: "Feb 7",
-                      time: "",
-                      event: "ACSL Contest 2 Exam (on Google Meet)",
-                      type: "contest",
-                      icon: Trophy,
-                      delay: 0.1,
-                    },
-                    {
-                      date: "Mar 21",
-                      time: "",
-                      event: "ACSL Contest 3 Exam (on Google Meet)",
-                      type: "contest",
-                      icon: Trophy,
-                      delay: 0.2,
-                    },
-                    {
-                      date: "Apr 25",
-                      time: "",
-                      event: "ACSL Contest 4 Exam (on Google Meet)",
-                      type: "contest",
-                      icon: Trophy,
-                      delay: 0.3,
-                    },
-                    {
-                      date: "May 23",
-                      time: "",
-                      event: "ACSL Finals (on Google Meet)",
-                      type: "finals",
-                      icon: Star,
-                      delay: 0.4,
-                    },
-                  ].map((item, index) => {
-                    const getEventStyles = (type: string) => {
-                      switch (type) {
-                        case "materials":
-                          return {
-                            cardBg: "glass border-blue-200/50",
-                            iconBg: "from-blue-500 to-cyan-500",
-                            dotBg: "bg-blue-500",
-                          };
-                        case "teaching":
-                          return {
-                            cardBg: "glass border-green-200/50",
-                            iconBg: "from-green-500 to-emerald-500",
-                            dotBg: "bg-green-500",
-                          };
-                        case "contest":
-                          return {
-                            cardBg: "glass border-green-200/50",
-                            iconBg: "from-green-500 to-emerald-500",
-                            dotBg: "bg-green-500",
-                          };
-                        case "finals":
-                          return {
-                            cardBg: "glass border-purple-200/50",
-                            iconBg: "from-purple-500 to-pink-500",
-                            dotBg: "bg-purple-500",
-                          };
-                        default:
-                          return {
-                            cardBg: "glass border-slate-200/50",
-                            iconBg: "from-slate-500 to-slate-600",
-                            dotBg: "bg-slate-500",
-                          };
-                      }
-                    };
+                  const styles = getEventStyles(item.type);
 
-                    const styles = getEventStyles(item.type);
-
-                    return (
-                      <motion.div
-                        key={index}
-                        initial={{ opacity: 0, x: -30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.6, delay: item.delay }}
-                        viewport={{ once: true }}
-                        className="relative flex items-start"
+                  return (
+                    <motion.div
+                      key={index}
+                      initial={{ opacity: 0, y: 30 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.6, delay: item.delay }}
+                      viewport={{ once: true }}
+                    >
+                      <Card
+                        className={`border-0 shadow-lg hover:shadow-xl transition-all duration-300 ${styles.cardBg} card-hover`}
                       >
-                        {/* Timeline dot */}
-                        <div
-                          className={`absolute left-6 w-4 h-4 ${styles.dotBg} rounded-full border-4 border-white shadow-lg z-10`}
-                        ></div>
+                        <CardContent className="p-6">
+                          <div className="flex items-center space-x-4">
+                            <motion.div
+                              className={`w-12 h-12 bg-gradient-to-br ${styles.iconBg} rounded-lg flex items-center justify-center shadow-lg flex-shrink-0`}
+                              whileHover={{ scale: 1.1, rotate: 5 }}
+                              transition={{
+                                type: "spring",
+                                stiffness: 400,
+                                damping: 10,
+                              }}
+                            >
+                              <item.icon className="w-6 h-6 text-white" />
+                            </motion.div>
 
-                        {/* Content */}
-                        <div className="ml-20 flex-1">
-                          <Card
-                            className={`border-0 shadow-lg hover:shadow-xl transition-all duration-300 ${styles.cardBg} card-hover`}
-                          >
-                            <CardContent className="p-6">
-                              <div className="flex items-center space-x-4">
-                                <motion.div
-                                  className={`w-12 h-12 bg-gradient-to-br ${styles.iconBg} rounded-lg flex items-center justify-center shadow-lg flex-shrink-0`}
-                                  whileHover={{ scale: 1.1, rotate: 5 }}
-                                  transition={{
-                                    type: "spring",
-                                    stiffness: 400,
-                                    damping: 10,
-                                  }}
-                                >
-                                  <item.icon className="w-6 h-6 text-white" />
-                                </motion.div>
-
-                                <div className="flex-1">
-                                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-                                    <div className="mb-2 sm:mb-0">
-                                      <h3 className="text-lg font-semibold text-slate-900 mb-1">
-                                        {item.event}
-                                      </h3>
-                                      <div className="flex flex-col sm:flex-row sm:items-center sm:space-x-4 text-slate-600">
-                                        <span className="font-medium text-emerald-600">
-                                          {item.date}
-                                        </span>
-                                        {item.time && (
-                                          <span className="text-sm">
-                                            {item.time}
-                                          </span>
-                                        )}
-                                      </div>
-                                    </div>
-                                  </div>
-                                </div>
+                            <div className="flex-1">
+                              <h3 className="text-lg font-semibold text-slate-900 mb-2">
+                                {item.event}
+                              </h3>
+                              <div className="flex flex-col sm:flex-row sm:items-center gap-2 text-slate-600">
+                                <span className="font-medium text-emerald-600">
+                                  {item.date}
+                                </span>
+                                {item.alternateDate && (
+                                  <>
+                                    <span className="hidden sm:inline text-slate-400">or</span>
+                                    <span className="font-medium text-emerald-600">
+                                      {item.alternateDate}
+                                    </span>
+                                  </>
+                                )}
                               </div>
-                            </CardContent>
-                          </Card>
-                        </div>
-                      </motion.div>
-                    );
-                  })}
-                </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </motion.div>
+                  );
+                })}
               </div>
 
               <motion.div
                 className="text-center mt-12"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 1.2 }}
+                transition={{ duration: 0.8, delay: 0.6 }}
                 viewport={{ once: true }}
               >
                 <Card className="border-0 shadow-xl glass card-hover">
@@ -617,6 +587,9 @@ export default function HomePage() {
                     <div className="space-y-2 text-slate-600">
                       <p>
                         • All exams are conducted on Google Meet
+                      </p>
+                      <p>
+                        • For Contests 1-4, you can attend either exam session based on your scheduling preferences
                       </p>
                       <p>
                         • Contest dates are scheduled throughout the academic year
