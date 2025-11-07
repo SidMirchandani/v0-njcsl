@@ -1,23 +1,23 @@
-"use client"
+"use client";
 
-import { useEffect, useState } from "react"
-import { motion } from "framer-motion"
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 
 interface FloatingElement {
-  id: number
-  x: number
-  y: number
-  size: number
-  opacity: number
-  duration: number
+  id: number;
+  x: number;
+  y: number;
+  size: number;
+  opacity: number;
+  duration: number;
 }
 
 export function FloatingElements() {
-  const [elements, setElements] = useState<FloatingElement[]>([])
+  const [elements, setElements] = useState<FloatingElement[]>([]);
 
   useEffect(() => {
     const generateElements = () => {
-      const newElements: FloatingElement[] = []
+      const newElements: FloatingElement[] = [];
       for (let i = 0; i < 6; i++) {
         newElements.push({
           id: i,
@@ -26,16 +26,16 @@ export function FloatingElements() {
           size: Math.random() * 100 + 50,
           opacity: Math.random() * 0.1 + 0.05,
           duration: Math.random() * 20 + 15,
-        })
+        });
       }
-      setElements(newElements)
-    }
+      setElements(newElements);
+    };
 
-    generateElements()
-    window.addEventListener("resize", generateElements)
+    generateElements();
+    window.addEventListener("resize", generateElements);
 
-    return () => window.removeEventListener("resize", generateElements)
-  }, [])
+    return () => window.removeEventListener("resize", generateElements);
+  }, []);
 
   return (
     <div className="fixed inset-0 pointer-events-none z-0">
@@ -60,5 +60,5 @@ export function FloatingElements() {
         />
       ))}
     </div>
-  )
+  );
 }
