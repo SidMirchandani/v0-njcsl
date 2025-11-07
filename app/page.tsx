@@ -721,17 +721,17 @@ export default function HomePage() {
               <div className="grid md:grid-cols-2 gap-5">
                 {[
                   {
+                    name: "Deepika Macherla",
+                    role: "ACSL Advisor",
+                    school: "Regulatory Business Analyst",
+                    color: "from-blue-500 to-cyan-500",
+                    delay: 0,
+                  },
+                  {
                     name: "Ali Khan",
                     role: "Outreach Advisor",
                     school: "President, WeCareBD",
                     color: "from-indigo-500 to-blue-500",
-                    delay: 0,
-                  },
-                  {
-                    name: "Deepika Macherla",
-                    role: "Adult Supervisor",
-                    school: "ENG Assurance Biz Analyst",
-                    color: "from-blue-500 to-cyan-500",
                     delay: 0.1,
                   },
                 ].map((member) => (
@@ -836,21 +836,21 @@ export default function HomePage() {
                 {[
                   {
                     name: "Selena Shanker",
-                    role: "North Jersey",
+                    role: "North Jersey Region Director",
                     school: "Summit High School",
                     color: "from-rose-500 to-pink-500",
                     delay: 0.4,
                   },
                   {
                     name: "TBD",
-                    role: "Central Jersey",
+                    role: "Central Jersey Region Director",
                     school: "",
                     color: "from-amber-500 to-orange-500",
                     delay: 0.5,
                   },
                   {
                     name: "TBD",
-                    role: "South Jersey",
+                    role: "South Jersey Region Director",
                     school: "",
                     color: "from-teal-500 to-cyan-500",
                     delay: 0.6,
