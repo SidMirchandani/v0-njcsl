@@ -447,7 +447,7 @@ export default function HomePage() {
               viewport={{ once: true }}
             >
               <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-                2024-2025 ACSL Schedule
+                2025-2026 ACSL Schedule
               </h2>
               <p className="text-xl text-slate-600 max-w-3xl mx-auto">
                 Important dates for study sessions, contests, and finals
@@ -459,39 +459,39 @@ export default function HomePage() {
               <div className="space-y-6">
                 {[
                   {
-                    date: "Dec 13",
-                    alternateDate: "Dec 20",
-                    event: "ACSL Contest 1 Exam (on Google Meet)",
+                    date: "Dec 6, 2025",
+                    alternateDate: "Dec 13, 2025",
+                    event: "ACSL Contest 1 (on Google Meet)",
                     type: "contest",
                     icon: Trophy,
                     delay: 0,
                   },
                   {
-                    date: "Feb 7",
-                    alternateDate: "Feb 14",
-                    event: "ACSL Contest 2 Exam (on Google Meet)",
+                    date: "Jan 31, 2026",
+                    alternateDate: "Feb 7, 2026",
+                    event: "ACSL Contest 2 (on Google Meet)",
                     type: "contest",
                     icon: Trophy,
                     delay: 0.1,
                   },
                   {
-                    date: "Mar 21",
-                    alternateDate: "Mar 28",
-                    event: "ACSL Contest 3 Exam (on Google Meet)",
+                    date: "Mar 14, 2026",
+                    alternateDate: "Mar 21, 2026",
+                    event: "ACSL Contest 3 (on Google Meet)",
                     type: "contest",
                     icon: Trophy,
                     delay: 0.2,
                   },
                   {
-                    date: "Apr 25",
-                    alternateDate: "May 2",
-                    event: "ACSL Contest 4 Exam (on Google Meet)",
+                    date: "Apr 25, 2026",
+                    alternateDate: "May 2, 2026",
+                    event: "ACSL Contest 4 (on Google Meet)",
                     type: "contest",
                     icon: Trophy,
                     delay: 0.3,
                   },
                   {
-                    date: "May 23",
+                    date: "May 23, 2026",
                     alternateDate: null,
                     event: "ACSL Finals (on Google Meet)",
                     type: "finals",
