@@ -471,9 +471,9 @@ export default function HomePage() {
                       delay: 0,
                     },
                     {
-                      date: "Oct 20, 2025 - Jan 11, 2026",
+                      date: "Dec 1, 2025 - Jan 11, 2026",
                       time: "",
-                      event: "ACSL Contest 1 Exam",
+                      event: "ACSL Contest 1 Exam (on HackerRank)",
                       type: "contest",
                       icon: Trophy,
                       delay: 0.1,
@@ -489,7 +489,7 @@ export default function HomePage() {
                     {
                       date: "Jan 5, 2026 - Mar 1, 2026",
                       time: "",
-                      event: "ACSL Contest 2 Exam",
+                      event: "ACSL Contest 2 Exam (on HackerRank)",
                       type: "contest",
                       icon: Trophy,
                       delay: 0.3,
@@ -505,7 +505,7 @@ export default function HomePage() {
                     {
                       date: "Feb 2, 2026 - Apr 12, 2026",
                       time: "",
-                      event: "ACSL Contest 3 Exam",
+                      event: "ACSL Contest 3 Exam (on HackerRank)",
                       type: "contest",
                       icon: Trophy,
                       delay: 0.5,
@@ -521,7 +521,7 @@ export default function HomePage() {
                     {
                       date: "Mar 2, 2026 - May 17, 2026",
                       time: "",
-                      event: "ACSL Contest 4 Exam",
+                      event: "ACSL Contest 4 Exam (on HackerRank)",
                       type: "contest",
                       icon: Trophy,
                       delay: 0.7,
@@ -537,7 +537,7 @@ export default function HomePage() {
                     {
                       date: "May 23",
                       time: "",
-                      event: "ACSL Finals",
+                      event: "ACSL Finals (on HackerRank)",
                       type: "finals",
                       icon: Star,
                       delay: 0.9,
@@ -864,7 +864,7 @@ export default function HomePage() {
 
             <div className="text-center md:text-right">
               <p className="text-slate-400 mb-2">
-                © 2024 New Jersey Computer Science League
+                © 2025 New Jersey Computer Science League
               </p>
               <p className="text-slate-500 text-sm">
                 A 501(c)(3) non-profit organization fiscally sponsored by Hack
