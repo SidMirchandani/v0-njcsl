@@ -719,23 +719,23 @@ export default function HomePage() {
             <div className="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto">
               {[
                 {
-                  name: "Meet Shah",
-                  role: "Parent Advisor",
-                  school: "",
+                  name: "Deepika Macherla",
+                  role: "Adult Supervisor",
+                  school: "ENG Assurance Biz Analyst",
                   color: "from-blue-500 to-cyan-500",
                   delay: 0,
                 },
                 {
                   name: "Siddharth Mirchandani",
                   role: "Co-Founder",
-                  school: "",
+                  school: "Edison Academy Magnet School",
                   color: "from-emerald-500 to-green-500",
                   delay: 0.2,
                 },
                 {
                   name: "Ansh Shah",
                   role: "Co-Founder",
-                  school: "",
+                  school: "John P. Stevens High School",
                   color: "from-purple-500 to-pink-500",
                   delay: 0.4,
                 },
