@@ -383,7 +383,8 @@ export default function HomePage() {
                   {
                     date: "Dec 6, 2025",
                     alternateDate: "Dec 13, 2025",
-                    event: "ACSL Contest 1 (on HackerRank)",
+                    event: "ACSL Contest 1",
+                    platforms: ["HackerRank", "Google Meet"],
                     type: "contest",
                     icon: Trophy,
                     delay: 0,
@@ -391,7 +392,8 @@ export default function HomePage() {
                   {
                     date: "Jan 17, 2026",
                     alternateDate: "Jan 24, 2026",
-                    event: "ACSL Contest 2 (on HackerRank)",
+                    event: "ACSL Contest 2",
+                    platforms: ["HackerRank", "Google Meet"],
                     type: "contest",
                     icon: Trophy,
                     delay: 0.1,
@@ -399,7 +401,8 @@ export default function HomePage() {
                   {
                     date: "Feb 21, 2026",
                     alternateDate: "Feb 28, 2026",
-                    event: "ACSL Contest 3 (on HackerRank)",
+                    event: "ACSL Contest 3",
+                    platforms: ["HackerRank", "Google Meet"],
                     type: "contest",
                     icon: Trophy,
                     delay: 0.2,
@@ -407,7 +410,8 @@ export default function HomePage() {
                   {
                     date: "Mar 14, 2026",
                     alternateDate: "Mar 21, 2026",
-                    event: "ACSL Contest 4 (on HackerRank)",
+                    event: "ACSL Contest 4",
+                    platforms: ["HackerRank", "Google Meet"],
                     type: "contest",
                     icon: Trophy,
                     delay: 0.3,
@@ -415,7 +419,8 @@ export default function HomePage() {
                   {
                     date: "May 23, 2026",
                     alternateDate: null,
-                    event: "ACSL Finals (Independent)",
+                    event: "ACSL Finals",
+                    platforms: ["HackerRank", "Independent"],
                     type: "finals",
                     icon: Star,
                     delay: 0.4,
@@ -473,22 +478,34 @@ export default function HomePage() {
                               <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-emerald-600 transition-colors">
                                 {item.event}
                               </h3>
-                              <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-                                <div className="inline-flex items-center gap-2 bg-emerald-50 px-3 py-1.5 rounded-full">
-                                  <span className="font-semibold text-emerald-700">
-                                    {item.date}
-                                  </span>
+                              <div className="flex flex-col gap-2">
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <div className="inline-flex items-center gap-2 bg-emerald-50 px-3 py-1.5 rounded-full">
+                                    <span className="font-semibold text-emerald-700">
+                                      {item.date}
+                                    </span>
+                                  </div>
+                                  {item.alternateDate && (
+                                    <>
+                                      <span className="text-slate-400 font-medium">or</span>
+                                      <div className="inline-flex items-center gap-2 bg-emerald-50 px-3 py-1.5 rounded-full">
+                                        <span className="font-semibold text-emerald-700">
+                                          {item.alternateDate}
+                                        </span>
+                                      </div>
+                                    </>
+                                  )}
                                 </div>
-                                {item.alternateDate && (
-                                  <>
-                                    <span className="hidden sm:inline text-slate-400 font-medium">or</span>
-                                    <div className="inline-flex items-center gap-2 bg-emerald-50 px-3 py-1.5 rounded-full">
-                                      <span className="font-semibold text-emerald-700">
-                                        {item.alternateDate}
-                                      </span>
-                                    </div>
-                                  </>
-                                )}
+                                <div className="flex flex-wrap gap-2">
+                                  {item.platforms.map((platform: string) => (
+                                    <span
+                                      key={platform}
+                                      className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-blue-100 text-blue-800"
+                                    >
+                                      {platform}
+                                    </span>
+                                  ))}
+                                </div>
                               </div>
                             </div>
                           </div>
@@ -516,10 +533,10 @@ export default function HomePage() {
                         • All contests are conducted on HackerRank
                       </p>
                       <p>
-                        • For Contests 1-4, you can attend either exam session based on your scheduling preferences
+                        • For Contests 1-4, you can attend either exam session on Google Meet based on your scheduling preferences
                       </p>
                       <p>
-                        • Finals are completed independently
+                        • Finals are completed independently on HackerRank
                       </p>
                       <p>
                         • We support equitable participation through need-based fee waivers
