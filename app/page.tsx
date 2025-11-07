@@ -212,9 +212,9 @@ export default function HomePage() {
         </section>
       </ParallaxSection>
 
-      {/* Pricing Section */}
+      {/* Why Choose Section */}
       <ParallaxSection>
-        <section id="pricing" className="py-24 relative z-20">
+        <section id="why-choose" className="py-24 relative z-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               className="text-center mb-16"
@@ -301,9 +301,9 @@ export default function HomePage() {
         </section>
       </ParallaxSection>
 
-      {/* Schedule Section */}
+      {/* Pricing Section */}
       <ParallaxSection>
-        <section id="schedule" className="py-24 relative z-20">
+        <section id="pricing" className="py-24 relative z-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               className="text-center mb-16"
