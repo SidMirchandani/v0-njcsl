@@ -84,28 +84,27 @@ export default function HomePage() {
 
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center space-x-6 flex-1 justify-center">
-              {["Pricing", "Schedule", "Practice", "Team"].map(
-                (item, index) => (
-                  <motion.div
-                    key={item}
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.1 + 0.3 }}
+              {[
+                { label: "Pricing", id: "pricing" },
+                { label: "Schedule", id: "schedule" },
+                { label: "Practice", id: "practice" },
+                { label: "Team", id: "team" },
+              ].map((item, index) => (
+                <motion.div
+                  key={item.label}
+                  initial={{ opacity: 0, y: -20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.1 + 0.3 }}
+                >
+                  <button
+                    onClick={() => scrollToSection(item.id)}
+                    className="text-slate-600 hover:text-emerald-600 transition-colors relative group cursor-pointer font-medium text-sm"
                   >
-                    <button
-                      onClick={() =>
-                        scrollToSection(
-                          item.toLowerCase().replace(/\s+/g, "").replace("?", ""),
-                        )
-                      }
-                      className="text-slate-600 hover:text-emerald-600 transition-colors relative group cursor-pointer font-medium text-sm"
-                    >
-                      {item}
-                      <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-emerald-500 to-emerald-600 group-hover:w-full transition-all duration-300" />
-                    </button>
-                  </motion.div>
-                ),
-              )}
+                    {item.label}
+                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-emerald-500 to-emerald-600 group-hover:w-full transition-all duration-300" />
+                  </button>
+                </motion.div>
+              ))}
             </div>
 
             {/* Action Buttons */}
@@ -172,7 +171,7 @@ export default function HomePage() {
             </motion.p>
 
             <motion.div
-              className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+              className="flex justify-center items-center"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
@@ -186,13 +185,6 @@ export default function HomePage() {
                 <Zap className="w-5 h-5" />
                 Join NJCSL Today
               </a>
-              <button
-                onClick={() => scrollToSection("about")}
-                className="text-lg px-8 py-3 border border-slate-300 hover:bg-slate-50 bg-white/50 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer rounded-lg font-medium flex items-center gap-2"
-              >
-                <BookOpen className="w-5 h-5" />
-                Learn More
-              </button>
             </motion.div>
           </div>
         </div>
@@ -240,7 +232,7 @@ export default function HomePage() {
               </p>
             </motion.div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
               {[
                 {
                   icon: DollarSign,
@@ -249,7 +241,6 @@ export default function HomePage() {
                     "Participate in ACSL competitions without the high costs typically associated with external programs.",
                   color: "from-green-500 to-emerald-500",
                   delay: 0,
-                  isNew: false,
                 },
                 {
                   icon: BookOpen,
@@ -258,34 +249,6 @@ export default function HomePage() {
                     "Comprehensive study materials and resources designed specifically for ACSL Elementary and Classroom Divisions.",
                   color: "from-blue-500 to-cyan-500",
                   delay: 0.2,
-                  isNew: false,
-                },
-                {
-                  icon: School,
-                  title: "School Integration",
-                  description:
-                    "Seamlessly integrate ACSL participation into your school's curriculum with our partnership program.",
-                  color: "from-purple-500 to-pink-500",
-                  delay: 0.4,
-                  isNew: false,
-                },
-                {
-                  icon: Trophy,
-                  title: "Competition Ready",
-                  description:
-                    "Prepare students for success in ACSL competitions with our proven curriculum and practice materials.",
-                  color: "from-orange-500 to-red-500",
-                  delay: 0.6,
-                  isNew: false,
-                },
-                {
-                  icon: Brain,
-                  title: "Critical Thinking",
-                  description:
-                    "Develop problem-solving skills and computational thinking through engaging challenges and activities.",
-                  color: "from-indigo-500 to-purple-500",
-                  delay: 0.8,
-                  isNew: false,
                 },
                 {
                   icon: Target,
@@ -293,8 +256,7 @@ export default function HomePage() {
                   description:
                     "Register as an individual student without needing school affiliation. Join NJCSL independently and participate in ACSL competitions on your own.",
                   color: "from-pink-500 to-rose-500",
-                  delay: 1.0,
-                  isNew: true,
+                  delay: 0.4,
                 },
               ].map((feature, index) => (
                 <motion.div
@@ -317,13 +279,8 @@ export default function HomePage() {
                       >
                         <feature.icon className="w-6 h-6 text-white" />
                       </motion.div>
-                      <CardTitle className="text-xl group-hover:text-emerald-600 transition-colors flex items-center gap-2">
+                      <CardTitle className="text-xl group-hover:text-emerald-600 transition-colors">
                         {feature.title}
-                        {feature.isNew && (
-                          <span className="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded-full">
-                            NEW
-                          </span>
-                        )}
                       </CardTitle>
                     </CardHeader>
                     <CardContent>
@@ -358,7 +315,7 @@ export default function HomePage() {
               </p>
             </motion.div>
 
-            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <div className="max-w-md mx-auto">
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -389,41 +346,6 @@ export default function HomePage() {
                     <div className="flex items-center justify-center text-green-600 font-medium">
                       <CheckCircle className="w-4 h-4 mr-2" />
                       Transparent pricing
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-                viewport={{ once: true }}
-              >
-                <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 glass h-full relative overflow-hidden card-hover">
-                  <div className="h-2 bg-gradient-to-r from-purple-500 to-pink-500" />
-                  <CardHeader className="text-center">
-                    <motion.div
-                      className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg"
-                      whileHover={{ scale: 1.1, rotate: 5 }}
-                    >
-                      <Zap className="w-8 h-8 text-white" />
-                    </motion.div>
-                    <CardTitle className="text-2xl">Integration</CardTitle>
-                    <div className="text-4xl font-bold text-slate-900 mb-2">
-                      $0
-                    </div>
-                    <CardDescription className="text-base">
-                      No cost for school integration
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent className="text-center">
-                    <p className="text-slate-600 mb-4">
-                      Seamless integration into existing school systems
-                    </p>
-                    <div className="flex items-center justify-center text-green-600 font-medium">
-                      <CheckCircle className="w-4 h-4 mr-2" />
-                      Easy payments and workflow
                     </div>
                   </CardContent>
                 </Card>
@@ -461,7 +383,7 @@ export default function HomePage() {
                   {
                     date: "Dec 6, 2025",
                     alternateDate: "Dec 13, 2025",
-                    event: "ACSL Contest 1 (on Google Meet)",
+                    event: "ACSL Contest 1 (on HackerRank)",
                     type: "contest",
                     icon: Trophy,
                     delay: 0,
@@ -469,7 +391,7 @@ export default function HomePage() {
                   {
                     date: "Jan 17, 2026",
                     alternateDate: "Jan 24, 2026",
-                    event: "ACSL Contest 2 (on Google Meet)",
+                    event: "ACSL Contest 2 (on HackerRank)",
                     type: "contest",
                     icon: Trophy,
                     delay: 0.1,
@@ -477,7 +399,7 @@ export default function HomePage() {
                   {
                     date: "Feb 21, 2026",
                     alternateDate: "Feb 28, 2026",
-                    event: "ACSL Contest 3 (on Google Meet)",
+                    event: "ACSL Contest 3 (on HackerRank)",
                     type: "contest",
                     icon: Trophy,
                     delay: 0.2,
@@ -485,7 +407,7 @@ export default function HomePage() {
                   {
                     date: "Mar 14, 2026",
                     alternateDate: "Mar 21, 2026",
-                    event: "ACSL Contest 4 (on Google Meet)",
+                    event: "ACSL Contest 4 (on HackerRank)",
                     type: "contest",
                     icon: Trophy,
                     delay: 0.3,
@@ -493,7 +415,7 @@ export default function HomePage() {
                   {
                     date: "May 23, 2026",
                     alternateDate: null,
-                    event: "ACSL Finals (on Google Meet)",
+                    event: "ACSL Finals (Independent)",
                     type: "finals",
                     icon: Star,
                     delay: 0.4,
@@ -530,36 +452,41 @@ export default function HomePage() {
                       viewport={{ once: true }}
                     >
                       <Card
-                        className={`border-0 shadow-lg hover:shadow-xl transition-all duration-300 ${styles.cardBg} card-hover`}
+                        className={`border-0 shadow-xl hover:shadow-2xl transition-all duration-500 ${styles.cardBg} card-hover overflow-hidden relative group`}
                       >
-                        <CardContent className="p-6">
+                        <div className={`absolute inset-0 bg-gradient-to-r ${styles.iconBg} opacity-0 group-hover:opacity-5 transition-opacity duration-500`} />
+                        <CardContent className="p-6 relative z-10">
                           <div className="flex items-center space-x-4">
                             <motion.div
-                              className={`w-12 h-12 bg-gradient-to-br ${styles.iconBg} rounded-lg flex items-center justify-center shadow-lg flex-shrink-0`}
-                              whileHover={{ scale: 1.1, rotate: 5 }}
+                              className={`w-14 h-14 bg-gradient-to-br ${styles.iconBg} rounded-xl flex items-center justify-center shadow-lg flex-shrink-0`}
+                              whileHover={{ scale: 1.15, rotate: 10 }}
                               transition={{
                                 type: "spring",
                                 stiffness: 400,
                                 damping: 10,
                               }}
                             >
-                              <item.icon className="w-6 h-6 text-white" />
+                              <item.icon className="w-7 h-7 text-white" />
                             </motion.div>
 
                             <div className="flex-1">
-                              <h3 className="text-lg font-semibold text-slate-900 mb-2">
+                              <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-emerald-600 transition-colors">
                                 {item.event}
                               </h3>
-                              <div className="flex flex-col sm:flex-row sm:items-center gap-2 text-slate-600">
-                                <span className="font-medium text-emerald-600">
-                                  {item.date}
-                                </span>
+                              <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+                                <div className="inline-flex items-center gap-2 bg-emerald-50 px-3 py-1.5 rounded-full">
+                                  <span className="font-semibold text-emerald-700">
+                                    {item.date}
+                                  </span>
+                                </div>
                                 {item.alternateDate && (
                                   <>
-                                    <span className="hidden sm:inline text-slate-400">or</span>
-                                    <span className="font-medium text-emerald-600">
-                                      {item.alternateDate}
-                                    </span>
+                                    <span className="hidden sm:inline text-slate-400 font-medium">or</span>
+                                    <div className="inline-flex items-center gap-2 bg-emerald-50 px-3 py-1.5 rounded-full">
+                                      <span className="font-semibold text-emerald-700">
+                                        {item.alternateDate}
+                                      </span>
+                                    </div>
                                   </>
                                 )}
                               </div>
@@ -586,13 +513,16 @@ export default function HomePage() {
                     </h3>
                     <div className="space-y-2 text-slate-600">
                       <p>
-                        • All exams are conducted on Google Meet
+                        • All contests are conducted on HackerRank
                       </p>
                       <p>
                         • For Contests 1-4, you can attend either exam session based on your scheduling preferences
                       </p>
                       <p>
-                        • Contest dates are scheduled throughout the academic year
+                        • Finals are completed independently
+                      </p>
+                      <p>
+                        • We support equitable participation through need-based fee waivers
                       </p>
                     </div>
                   </CardContent>
