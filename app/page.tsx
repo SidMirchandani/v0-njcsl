@@ -463,28 +463,12 @@ export default function HomePage() {
                 <div className="space-y-8">
                   {[
                     {
-                      date: "Dec 1",
-                      time: "6:00-7:30 PM",
-                      event: "Teaching for Contest 1",
-                      type: "teaching",
-                      icon: School,
-                      delay: 0,
-                    },
-                    {
                       date: "Dec 1, 2025 - Jan 11, 2026",
                       time: "",
                       event: "ACSL Contest 1 Exam (on HackerRank)",
                       type: "contest",
                       icon: Trophy,
-                      delay: 0.1,
-                    },
-                    {
-                      date: "Jan 31",
-                      time: "6:00-7:30 PM",
-                      event: "Teaching for Contest 2",
-                      type: "teaching",
-                      icon: School,
-                      delay: 0.2,
+                      delay: 0,
                     },
                     {
                       date: "Jan 5, 2026 - Mar 1, 2026",
@@ -492,15 +476,7 @@ export default function HomePage() {
                       event: "ACSL Contest 2 Exam (on HackerRank)",
                       type: "contest",
                       icon: Trophy,
-                      delay: 0.3,
-                    },
-                    {
-                      date: "Mar 14",
-                      time: "6:00-7:30 PM",
-                      event: "Teaching for Contest 3",
-                      type: "teaching",
-                      icon: School,
-                      delay: 0.4,
+                      delay: 0.1,
                     },
                     {
                       date: "Feb 2, 2026 - Apr 12, 2026",
@@ -508,15 +484,7 @@ export default function HomePage() {
                       event: "ACSL Contest 3 Exam (on HackerRank)",
                       type: "contest",
                       icon: Trophy,
-                      delay: 0.5,
-                    },
-                    {
-                      date: "Apr 18",
-                      time: "6:00-7:30 PM",
-                      event: "Teaching for Contest 4",
-                      type: "teaching",
-                      icon: School,
-                      delay: 0.6,
+                      delay: 0.2,
                     },
                     {
                       date: "Mar 2, 2026 - May 17, 2026",
@@ -524,15 +492,7 @@ export default function HomePage() {
                       event: "ACSL Contest 4 Exam (on HackerRank)",
                       type: "contest",
                       icon: Trophy,
-                      delay: 0.7,
-                    },
-                    {
-                      date: "May 16",
-                      time: "6:00-7:30 PM",
-                      event: "Teaching for Finals",
-                      type: "teaching",
-                      icon: School,
-                      delay: 0.8,
+                      delay: 0.3,
                     },
                     {
                       date: "May 23",
@@ -540,7 +500,7 @@ export default function HomePage() {
                       event: "ACSL Finals (on HackerRank)",
                       type: "finals",
                       icon: Star,
-                      delay: 0.9,
+                      delay: 0.4,
                     },
                   ].map((item, index) => {
                     const getEventStyles = (type: string) => {
@@ -656,10 +616,10 @@ export default function HomePage() {
                     </h3>
                     <div className="space-y-2 text-slate-600">
                       <p>
-                        • All teaching sessions will be conducted via Google Meet
+                        • Contest exams are available during the specified date ranges
                       </p>
                       <p>
-                        • Contest exams are available during the specified date ranges
+                        • All exams are conducted on HackerRank
                       </p>
                     </div>
                   </CardContent>
