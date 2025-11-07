@@ -304,7 +304,8 @@ export default function HomePage() {
                   transition={{ duration: 0.6, delay: feature.delay }}
                   viewport={{ once: true }}
                 >
-                  <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 group glass h-full card-hover">
+                  <Card className="border-0 shadow-xl fluid-glass-card h-full rounded-3xl overflow-hidden">
+                    <div className={`h-2 bg-gradient-to-r ${feature.color} opacity-80`} />
                     <CardHeader>
                       <motion.div
                         className={`w-12 h-12 bg-gradient-to-br ${feature.color} rounded-lg flex items-center justify-center mb-4 shadow-lg`}
@@ -365,8 +366,8 @@ export default function HomePage() {
                 transition={{ duration: 0.6, delay: 0.1 }}
                 viewport={{ once: true }}
               >
-                <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 glass h-full relative overflow-hidden card-hover">
-                  <div className="h-2 bg-gradient-to-r from-blue-500 to-cyan-500" />
+                <Card className="border-0 shadow-xl fluid-glass-card h-full rounded-3xl overflow-hidden">
+                  <div className="h-2 bg-gradient-to-r from-blue-500 to-cyan-500 opacity-80" />
                   <CardHeader className="text-center">
                     <motion.div
                       className="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg"
@@ -400,8 +401,8 @@ export default function HomePage() {
                 transition={{ duration: 0.6, delay: 0.3 }}
                 viewport={{ once: true }}
               >
-                <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-500 glass h-full relative overflow-hidden card-hover">
-                  <div className="h-2 bg-gradient-to-r from-purple-500 to-pink-500" />
+                <Card className="border-0 shadow-xl fluid-glass-card h-full rounded-3xl overflow-hidden">
+                  <div className="h-2 bg-gradient-to-r from-purple-500 to-pink-500 opacity-80" />
                   <CardHeader className="text-center">
                     <motion.div
                       className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg"
@@ -430,7 +431,7 @@ export default function HomePage() {
               </motion.div>
             </div>
 
-            
+
           </div>
         </section>
       </ParallaxSection>
