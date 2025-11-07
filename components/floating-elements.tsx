@@ -42,7 +42,7 @@ export function FloatingElements() {
       {elements.map((element) => (
         <motion.div
           key={element.id}
-          className="absolute animate-fluid-morph bg-gradient-to-br from-emerald-400/15 via-cyan-400/15 to-emerald-600/15 blur-3xl"
+          className="absolute rounded-full bg-gradient-to-br from-emerald-400/20 to-emerald-600/20 blur-xl"
           style={{
             width: element.size,
             height: element.size,
@@ -51,12 +51,11 @@ export function FloatingElements() {
           animate={{
             x: [element.x, element.x + 100, element.x - 100, element.x],
             y: [element.y, element.y - 100, element.y + 100, element.y],
-            scale: [1, 1.2, 0.8, 1],
           }}
           transition={{
             duration: element.duration,
             repeat: Number.POSITIVE_INFINITY,
-            ease: "easeInOut",
+            ease: "linear",
           }}
         />
       ))}
