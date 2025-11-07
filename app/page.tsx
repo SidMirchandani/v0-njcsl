@@ -128,16 +128,16 @@ export default function HomePage() {
       </motion.nav>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden min-h-[85vh] flex items-center pt-20">
+      <section className="relative overflow-hidden min-h-[70vh] flex items-center pt-24">
         <motion.div
           className="absolute inset-0 bg-gradient-to-br from-emerald-50/50 via-white/50 to-emerald-50/50"
           style={{ y: backgroundY }}
         />
 
-        <div className="relative max-w-6xl mx-auto px-6 py-16 z-20">
+        <div className="relative max-w-6xl mx-auto px-6 py-8 z-20">
           <div className="text-center">
             <motion.div
-              className="inline-flex items-center space-x-2 glass rounded-full px-3.5 py-1.5 mb-6 border border-white/20 shadow-lg"
+              className="inline-flex items-center space-x-2 glass rounded-full px-3.5 py-1.5 mb-4 border border-white/20 shadow-lg"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
@@ -149,7 +149,7 @@ export default function HomePage() {
             </motion.div>
 
             <motion.h1
-              className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-5"
+              className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-3"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
@@ -160,7 +160,7 @@ export default function HomePage() {
             </motion.h1>
 
             <motion.p
-              className="text-lg md:text-xl text-slate-600 mb-7 max-w-2xl mx-auto leading-relaxed"
+              className="text-lg md:text-xl text-slate-600 mb-5 max-w-2xl mx-auto leading-relaxed"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
@@ -192,16 +192,16 @@ export default function HomePage() {
 
       {/* What is ACSL Section */}
       <ParallaxSection>
-        <section id="whatisfacsl" className="py-16 relative z-20">
+        <section id="whatisfacsl" className="py-8 relative z-20">
           <div className="max-w-6xl mx-auto px-6">
             <motion.div
-              className="text-center mb-12"
+              className="text-center mb-6"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-3">
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-2">
                 What is <span className="text-red-600">ACSL</span>?
               </h2>
               <p className="text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
@@ -214,16 +214,16 @@ export default function HomePage() {
 
       {/* Why Choose Section */}
       <ParallaxSection>
-        <section id="why-choose" className="py-16 relative z-20">
+        <section id="why-choose" className="py-8 relative z-20">
           <div className="max-w-6xl mx-auto px-6">
             <motion.div
-              className="text-center mb-10"
+              className="text-center mb-6"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-3">
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-2">
                 Why Choose NJCSL?
               </h2>
               <p className="text-base text-slate-600 max-w-2xl mx-auto">
@@ -232,7 +232,7 @@ export default function HomePage() {
               </p>
             </motion.div>
 
-            <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            <div className="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto">
               {[
                 {
                   icon: DollarSign,
@@ -304,16 +304,16 @@ export default function HomePage() {
 
       {/* Pricing Section */}
       <ParallaxSection>
-        <section id="pricing" className="py-16 relative z-20">
+        <section id="pricing" className="py-8 relative z-20">
           <div className="max-w-6xl mx-auto px-6">
             <motion.div
-              className="text-center mb-10"
+              className="text-center mb-6"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-3">
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-2">
                 Simple, Affordable Pricing
               </h2>
               <p className="text-base text-slate-600 max-w-2xl mx-auto">
@@ -366,68 +366,62 @@ export default function HomePage() {
 
       {/* Schedule Section */}
       <ParallaxSection>
-        <section id="schedule" className="py-16 relative z-20">
+        <section id="schedule" className="py-8 relative z-20">
           <div className="max-w-6xl mx-auto px-6">
             <motion.div
-              className="text-center mb-10"
+              className="text-center mb-6"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-3">
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-2">
                 2025-2026 ACSL Schedule
               </h2>
               <p className="text-base text-slate-600 max-w-2xl mx-auto">
-                Important dates for study sessions, contests, and finals
-                throughout the academic year.
+                Important dates for contests and finals throughout the academic year.
               </p>
             </motion.div>
 
             <div className="max-w-4xl mx-auto">
-              <div className="space-y-4">
+              <div className="space-y-3">
                 {[
                   {
-                    date: "Dec 6, 2025",
-                    alternateDate: "Dec 13, 2025",
-                    event: "ACSL Contest 1",
-                    platforms: ["HackerRank", "Google Meet"],
+                    dateRange: "Oct 20, 2025 - Jan 11, 2026",
+                    event: "ACSL Contest #1",
+                    platforms: ["HackerRank"],
                     type: "contest",
                     icon: Trophy,
                     delay: 0,
                   },
                   {
-                    date: "Jan 17, 2026",
-                    alternateDate: "Jan 24, 2026",
-                    event: "ACSL Contest 2",
-                    platforms: ["HackerRank", "Google Meet"],
+                    dateRange: "Jan 5, 2026 - Mar 1, 2026",
+                    event: "ACSL Contest #2",
+                    platforms: ["HackerRank"],
                     type: "contest",
                     icon: Trophy,
                     delay: 0.1,
                   },
                   {
-                    date: "Feb 21, 2026",
-                    alternateDate: "Feb 28, 2026",
-                    event: "ACSL Contest 3",
-                    platforms: ["HackerRank", "Google Meet"],
+                    dateRange: "Feb 2, 2026 - Apr 12, 2026",
+                    event: "ACSL Contest #3",
+                    platforms: ["HackerRank"],
                     type: "contest",
                     icon: Trophy,
                     delay: 0.2,
                   },
                   {
-                    date: "Mar 14, 2026",
-                    alternateDate: "Mar 21, 2026",
-                    event: "ACSL Contest 4",
-                    platforms: ["HackerRank", "Google Meet"],
+                    dateRange: "Mar 2, 2026 - May 17, 2026",
+                    event: "ACSL Contest #4",
+                    platforms: ["HackerRank"],
                     type: "contest",
                     icon: Trophy,
                     delay: 0.3,
                   },
                   {
-                    date: "May 23, 2026",
-                    alternateDate: null,
+                    dateRange: "May 23, 2026",
                     event: "ACSL Finals",
-                    platforms: ["HackerRank", "Independent"],
+                    platforms: ["HackerRank"],
                     type: "finals",
                     icon: Star,
                     delay: 0.4,
@@ -467,10 +461,10 @@ export default function HomePage() {
                       <Card
                         className={`border-0 shadow-lg hover:shadow-xl transition-all duration-300 ${styles.cardBg} overflow-hidden relative group`}
                       >
-                        <CardContent className="p-5 relative z-10">
-                          <div className="flex items-center space-x-4">
+                        <CardContent className="p-4 relative z-10">
+                          <div className="flex items-center space-x-3">
                             <motion.div
-                              className={`w-12 h-12 bg-gradient-to-br ${styles.iconBg} rounded-xl flex items-center justify-center shadow-lg flex-shrink-0`}
+                              className={`w-11 h-11 bg-gradient-to-br ${styles.iconBg} rounded-xl flex items-center justify-center shadow-lg flex-shrink-0`}
                               whileHover={{ scale: 1.15, rotate: 10 }}
                               transition={{
                                 type: "spring",
@@ -478,36 +472,26 @@ export default function HomePage() {
                                 damping: 10,
                               }}
                             >
-                              <item.icon className="w-6 h-6 text-white" />
+                              <item.icon className="w-5 h-5 text-white" />
                             </motion.div>
 
                             <div className="flex-1">
-                              <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-emerald-600 transition-colors">
+                              <h3 className="text-base font-bold text-slate-900 mb-1.5 group-hover:text-emerald-600 transition-colors">
                                 {item.event}
                               </h3>
-                              <div className="flex flex-col gap-2">
+                              <div className="flex flex-col gap-1.5">
                                 <div className="flex flex-wrap items-center gap-2">
-                                  <div className="inline-flex items-center gap-2 bg-emerald-50 px-3 py-1.5 rounded-full">
-                                    <span className="font-semibold text-emerald-700">
-                                      {item.date}
+                                  <div className="inline-flex items-center gap-2 bg-emerald-50 px-2.5 py-1 rounded-full">
+                                    <span className="text-sm font-semibold text-emerald-700">
+                                      {item.dateRange}
                                     </span>
                                   </div>
-                                  {item.alternateDate && (
-                                    <>
-                                      <span className="text-slate-400 font-medium">or</span>
-                                      <div className="inline-flex items-center gap-2 bg-emerald-50 px-3 py-1.5 rounded-full">
-                                        <span className="font-semibold text-emerald-700">
-                                          {item.alternateDate}
-                                        </span>
-                                      </div>
-                                    </>
-                                  )}
                                 </div>
-                                <div className="flex flex-wrap gap-2">
+                                <div className="flex flex-wrap gap-1.5">
                                   {item.platforms.map((platform: string) => (
                                     <span
                                       key={platform}
-                                      className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-blue-100 text-blue-800"
+                                      className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-blue-100 text-blue-800"
                                     >
                                       {platform}
                                     </span>
@@ -524,23 +508,23 @@ export default function HomePage() {
               </div>
 
               <motion.div
-                className="text-center mt-12"
+                className="text-center mt-6"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.6 }}
                 viewport={{ once: true }}
               >
                 <Card className="border-0 shadow-xl glass card-hover">
-                  <CardContent className="p-8">
-                    <h3 className="text-xl font-bold text-slate-900 mb-4">
+                  <CardContent className="p-5">
+                    <h3 className="text-lg font-bold text-slate-900 mb-3">
                       Important Notes
                     </h3>
-                    <div className="space-y-2 text-slate-600">
+                    <div className="space-y-1.5 text-sm text-slate-600">
                       <p>
                         • All contests are conducted on HackerRank
                       </p>
                       <p>
-                        • For Contests 1-4, you can attend either exam session on Google Meet based on your scheduling preferences
+                        • Contest windows allow flexible scheduling within the date range
                       </p>
                       <p>
                         • Finals are completed independently on HackerRank
@@ -559,16 +543,16 @@ export default function HomePage() {
 
       {/* Practice Materials Section */}
       <ParallaxSection>
-        <section id="practice" className="py-16 relative z-20">
+        <section id="practice" className="py-8 relative z-20">
           <div className="max-w-6xl mx-auto px-6">
             <motion.div
-              className="text-center mb-10"
+              className="text-center mb-6"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-3">
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-2">
                 Practice Materials
               </h2>
               <p className="text-base text-slate-600 max-w-2xl mx-auto">
@@ -576,7 +560,7 @@ export default function HomePage() {
               </p>
             </motion.div>
 
-            <div className="max-w-5xl mx-auto space-y-6">
+            <div className="max-w-5xl mx-auto space-y-5">
               {/* Study Materials Card */}
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
@@ -714,16 +698,16 @@ export default function HomePage() {
 
       {/* Meet Our Team Section */}
       <ParallaxSection>
-        <section id="team" className="py-16 relative z-20">
+        <section id="team" className="py-8 relative z-20">
           <div className="max-w-6xl mx-auto px-6">
             <motion.div
-              className="text-center mb-10"
+              className="text-center mb-6"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-3">
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-2">
                 Meet Our Team
               </h2>
               <p className="text-base text-slate-600 max-w-2xl mx-auto">
@@ -732,7 +716,7 @@ export default function HomePage() {
               </p>
             </motion.div>
 
-            <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            <div className="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto">
               {[
                 {
                   name: "Meet Shah",
@@ -800,11 +784,11 @@ export default function HomePage() {
 
       {/* Non-Profit Section */}
       <ParallaxSection>
-        <section id="nonprofit" className="py-16 relative z-20">
+        <section id="nonprofit" className="py-8 relative z-20">
           <div className="max-w-6xl mx-auto px-6">
             <div className="max-w-3xl mx-auto text-center">
               <motion.div
-                className="inline-flex items-center space-x-2 bg-green-50/80 backdrop-blur-sm rounded-full px-3.5 py-1.5 mb-6 shadow-lg"
+                className="inline-flex items-center space-x-2 bg-green-50/80 backdrop-blur-sm rounded-full px-3.5 py-1.5 mb-4 shadow-lg"
                 initial={{ opacity: 0, scale: 0.8 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.6 }}
@@ -817,7 +801,7 @@ export default function HomePage() {
               </motion.div>
 
               <motion.h2
-                className="text-2xl md:text-3xl font-bold text-slate-900 mb-4"
+                className="text-2xl md:text-3xl font-bold text-slate-900 mb-3"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
@@ -827,7 +811,7 @@ export default function HomePage() {
               </motion.h2>
 
               <motion.p
-                className="text-base text-slate-600 mb-6 leading-relaxed"
+                className="text-base text-slate-600 mb-4 leading-relaxed"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.4 }}
@@ -888,7 +872,7 @@ export default function HomePage() {
       </ParallaxSection>
 
       {/* Footer */}
-      <footer className="bg-slate-900/95 backdrop-blur-sm text-white py-8 relative z-20">
+      <footer className="bg-slate-900/95 backdrop-blur-sm text-white py-6 relative z-20">
         <div className="max-w-6xl mx-auto px-6">
           <motion.div
             className="flex flex-col md:flex-row justify-between items-center"
