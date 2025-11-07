@@ -463,33 +463,33 @@ export default function HomePage() {
                 <div className="space-y-8">
                   {[
                     {
-                      date: "Dec 1, 2025 - Jan 11, 2026",
+                      date: "Dec 13",
                       time: "",
-                      event: "ACSL Contest 1 Exam (on HackerRank)",
+                      event: "ACSL Contest 1 Exam (on Google Meet)",
                       type: "contest",
                       icon: Trophy,
                       delay: 0,
                     },
                     {
-                      date: "Jan 5, 2026 - Mar 1, 2026",
+                      date: "Feb 7",
                       time: "",
-                      event: "ACSL Contest 2 Exam (on HackerRank)",
+                      event: "ACSL Contest 2 Exam (on Google Meet)",
                       type: "contest",
                       icon: Trophy,
                       delay: 0.1,
                     },
                     {
-                      date: "Feb 2, 2026 - Apr 12, 2026",
+                      date: "Mar 21",
                       time: "",
-                      event: "ACSL Contest 3 Exam (on HackerRank)",
+                      event: "ACSL Contest 3 Exam (on Google Meet)",
                       type: "contest",
                       icon: Trophy,
                       delay: 0.2,
                     },
                     {
-                      date: "Mar 2, 2026 - May 17, 2026",
+                      date: "Apr 25",
                       time: "",
-                      event: "ACSL Contest 4 Exam (on HackerRank)",
+                      event: "ACSL Contest 4 Exam (on Google Meet)",
                       type: "contest",
                       icon: Trophy,
                       delay: 0.3,
@@ -497,7 +497,7 @@ export default function HomePage() {
                     {
                       date: "May 23",
                       time: "",
-                      event: "ACSL Finals (on HackerRank)",
+                      event: "ACSL Finals (on Google Meet)",
                       type: "finals",
                       icon: Star,
                       delay: 0.4,
@@ -616,10 +616,10 @@ export default function HomePage() {
                     </h3>
                     <div className="space-y-2 text-slate-600">
                       <p>
-                        • Contest exams are available during the specified date ranges
+                        • All exams are conducted on Google Meet
                       </p>
                       <p>
-                        • All exams are conducted on HackerRank
+                        • Contest dates are scheduled throughout the academic year
                       </p>
                     </div>
                   </CardContent>
