@@ -730,7 +730,7 @@ export default function HomePage() {
                   {
                     name: "Ali Khan",
                     role: "Outreach Advisor",
-                    school: "President, WeCareBD",
+                    school: "Lead QA Analyst",
                     color: "from-indigo-500 to-blue-500",
                     delay: 0.1,
                   },
