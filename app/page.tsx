@@ -115,7 +115,7 @@ export default function HomePage() {
               className="flex items-center gap-2 sm:gap-3"
             >
               <a
-                href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
+                href="https://buy.stripe.com/8x200k0DzfPe01bcMn0sU00"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary px-4 sm:px-6 py-2 rounded-full font-medium inline-block text-sm"
