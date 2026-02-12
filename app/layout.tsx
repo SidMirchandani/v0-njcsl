@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#064e3b",
+  themeColor: "#047857",
 }
 
 export default function RootLayout({
@@ -30,9 +30,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable}`}>
-      <body className="font-sans antialiased bg-background text-foreground">
+      <body className="font-sans antialiased">
         <SiteHeader />
-        <main>{children}</main>
+        <main className="min-h-screen">{children}</main>
         <SiteFooter />
       </body>
     </html>
