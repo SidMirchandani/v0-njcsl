@@ -16,18 +16,18 @@ import {
 import { Card, CardContent } from "@/components/ui/card"
 
 const stats = [
-  { label: "Students Served", value: "669+", icon: Users },
-  { label: "Partner Schools", value: "15+", icon: School },
   { label: "ACSL Divisions", value: "2", icon: Trophy },
-  { label: "Cost per Student", value: "$20", icon: DollarSign },
+  { label: "Cost per Student", value: "Free", icon: DollarSign },
+  { label: "NJ-Based", value: "100%", icon: School },
+  { label: "Non-Profit", value: "501(c)(3)", icon: Users },
 ]
 
 const features = [
   {
     icon: DollarSign,
-    title: "Affordable Access",
+    title: "Free Access",
     description:
-      "Participate in ACSL competitions without the high costs typically associated with external programs. Only $20 per student.",
+      "Participate in ACSL competitions at no cost. We believe financial barriers should never prevent students from competing.",
     href: "/schedule",
   },
   {
@@ -62,7 +62,7 @@ export default function HomePage() {
               New Jersey Computer Science League
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              Making ACSL participation accessible and affordable for elementary
+              Making ACSL participation accessible and free for elementary
               and middle school students across New Jersey.
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -163,11 +163,11 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">
-              Simple, Transparent Pricing
+              Free for All Students
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
               No school affiliation required. Individual students can sign up
-              directly at an affordable price.
+              directly at no cost.
             </p>
           </div>
           <div className="mx-auto mt-12 max-w-md">
@@ -180,10 +180,10 @@ export default function HomePage() {
                   Student Registration
                 </h3>
                 <div className="mt-2 text-4xl font-bold text-foreground">
-                  $20
+                  Free
                 </div>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  per student, per season
+                  no cost to participate
                 </p>
                 <ul className="mt-6 flex flex-col gap-3 text-left text-sm text-muted-foreground">
                   <li className="flex items-start gap-2">
@@ -200,16 +200,16 @@ export default function HomePage() {
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                    Need-based fee waivers available
+                    Completely free to join
                   </li>
                 </ul>
                 <a
-                  href="https://buy.stripe.com/8x200k0DzfPe01bcMn0sU00"
+                  href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-8 inline-flex w-full items-center justify-center rounded-md bg-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90 transition-colors"
                 >
-                  Register & Pay
+                  Register Now
                 </a>
               </CardContent>
             </Card>
@@ -262,7 +262,7 @@ export default function HomePage() {
             Ready to get started?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-primary-foreground/80">
-            Join hundreds of students across New Jersey in building their
+            Join students across New Jersey in building their
             computer science skills through ACSL competitions.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">

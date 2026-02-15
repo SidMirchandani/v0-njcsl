@@ -89,7 +89,7 @@ export default function AboutPage() {
                 bridge the gap in access to competitive computer science
                 education. We offer ACSL Elementary Division for elementary
                 schools and Classroom Division for middle schools, making
-                participation accessible and affordable.
+                participation accessible and free for all students.
               </p>
               <p className="mt-4 text-base leading-relaxed text-muted-foreground">
                 We believe every student, regardless of their financial
@@ -101,24 +101,24 @@ export default function AboutPage() {
             <div className="grid grid-cols-2 gap-4">
               {[
                 {
-                  icon: Users,
-                  value: "669+",
-                  label: "Students served",
-                },
-                {
-                  icon: GraduationCap,
-                  value: "15+",
-                  label: "Partner schools",
-                },
-                {
                   icon: Target,
                   value: "2",
                   label: "ACSL divisions",
                 },
                 {
                   icon: Heart,
+                  value: "Free",
+                  label: "Student cost",
+                },
+                {
+                  icon: GraduationCap,
                   value: "$0",
-                  label: "Integration cost",
+                  label: "School integration",
+                },
+                {
+                  icon: Users,
+                  value: "Open",
+                  label: "To all NJ students",
                 },
               ].map((item) => (
                 <Card key={item.label} className="border border-border bg-card">

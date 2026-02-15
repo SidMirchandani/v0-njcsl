@@ -73,7 +73,7 @@ export default function ContactPage() {
                 <ul className="mt-4 flex flex-col gap-2 text-sm text-muted-foreground">
                   <li className="flex items-start gap-2">
                     <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                    $20 per student registration fee
+                    Free registration for all students
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
@@ -81,7 +81,7 @@ export default function ContactPage() {
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                    Need-based fee waivers available
+                    No cost to participate
                   </li>
                 </ul>
                 <div className="mt-6 flex flex-col gap-3">
@@ -93,15 +93,6 @@ export default function ContactPage() {
                   >
                     <Zap className="h-4 w-4" />
                     Register Now
-                  </a>
-                  <a
-                    href="https://buy.stripe.com/8x200k0DzfPe01bcMn0sU00"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-card px-5 py-2.5 text-sm font-medium text-foreground shadow-sm hover:bg-muted transition-colors"
-                  >
-                    <DollarSign className="h-4 w-4" />
-                    Pay Registration Fee
                   </a>
                 </div>
               </CardContent>

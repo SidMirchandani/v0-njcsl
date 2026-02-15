@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: "%s | NJCSL",
   },
   description:
-    "Making ACSL participation accessible and affordable for elementary and middle school students across New Jersey. A 501(c)(3) non-profit organization.",
+    "Making ACSL participation accessible and free for elementary and middle school students across New Jersey. A 501(c)(3) non-profit organization.",
 }
 
 export const viewport: Viewport = {
