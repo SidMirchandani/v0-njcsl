@@ -127,7 +127,7 @@ export default function HomePage() {
       </section>
 
       {/* Why Choose NJCSL */}
-      <section className="bg-white py-24 sm:py-32 border-y border-slate-100">
+      <section className="bg-slate-50 py-24 sm:py-32 border-y border-slate-100">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-5xl text-balance">
@@ -218,7 +218,7 @@ export default function HomePage() {
       </section>
 
       {/* Non-Profit Banner */}
-      <section className="bg-white py-24 sm:py-32 border-t border-slate-100">
+      <section className="bg-slate-50 py-24 sm:py-32 border-t border-slate-100">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-3xl">
             <Card className="overflow-hidden border border-slate-200 bg-white shadow-xl">

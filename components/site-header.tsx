@@ -20,26 +20,26 @@ export function SiteHeader() {
 
   return (
     <div className="fixed top-6 left-0 right-0 z-50 flex justify-center px-6 pointer-events-none">
-      <header className="pointer-events-auto w-full max-w-fit rounded-full border border-slate-200 bg-white/70 backdrop-blur-xl shadow-lg shadow-black/5 px-2">
-        <div className="flex h-14 items-center gap-4 px-2">
+      <header className="pointer-events-auto w-full max-w-fit rounded-full border border-slate-200 bg-white/80 backdrop-blur-2xl shadow-xl shadow-black/5 px-4">
+        <div className="flex h-16 items-center gap-6 px-2">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group ml-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary shadow-sm transition-transform group-hover:scale-110 group-active:scale-95">
-              <Code className="h-5 w-5 text-primary-foreground" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary shadow-md transition-transform group-hover:scale-110 group-active:scale-95">
+              <Code className="h-6 w-6 text-primary-foreground" />
             </div>
-            <span className="text-lg font-black tracking-tighter text-foreground group-hover:text-primary transition-colors pr-2">
+            <span className="text-xl font-black tracking-tighter text-foreground group-hover:text-primary transition-colors pr-2">
               NJCSL
             </span>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
+          <nav className="hidden lg:flex items-center gap-2" aria-label="Main navigation">
             {navigation.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
                 className={cn(
-                  "px-4 py-1.5 text-xs font-bold rounded-full transition-all hover:scale-105",
+                  "px-5 py-2 text-sm font-bold rounded-full transition-all hover:scale-105",
                   pathname === item.href
                     ? "text-primary bg-primary/10"
                     : "text-slate-600 hover:text-primary hover:bg-slate-50"
@@ -50,15 +50,15 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <div className="h-4 w-px bg-slate-200 hidden lg:block" />
+          <div className="h-5 w-px bg-slate-200 hidden lg:block" />
 
           {/* CTA + Mobile Toggle */}
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-2">
             <a
               href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center justify-center rounded-full bg-primary px-5 py-2 text-xs font-bold text-primary-foreground shadow-sm hover:bg-primary/90 hover:scale-105 active:scale-95 transition-all"
+              className="hidden sm:inline-flex items-center justify-center rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/20 hover:bg-primary/90 hover:scale-105 active:scale-95 transition-all"
             >
               Register
             </a>
