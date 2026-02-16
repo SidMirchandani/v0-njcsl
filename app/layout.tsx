@@ -18,7 +18,11 @@ export const metadata: Metadata = {
   description:
     "Making ACSL participation accessible and free for elementary and middle school students across New Jersey. A 501(c)(3) non-profit organization.",
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/favicon.png", type: "image/png" },
+    ],
+    apple: "/favicon.png",
   },
 };
 
