@@ -127,7 +127,7 @@ export default function HomePage() {
       </section>
 
       {/* Why Choose NJCSL */}
-      <section className="bg-slate-50 py-24 sm:py-32">
+      <section className="bg-white py-24 sm:py-32 border-y border-slate-100">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-5xl text-balance">
@@ -141,7 +141,7 @@ export default function HomePage() {
           <div className="mx-auto mt-16 grid max-w-5xl gap-8 md:grid-cols-3">
             {features.map((feature) => (
               <Link key={feature.title} href={feature.href}>
-                <Card className="group h-full border-none bg-white shadow-sm ring-1 ring-slate-200 transition-all hover:ring-primary/40 hover:shadow-xl hover:-translate-y-1">
+                <Card className="group h-full border border-slate-200 bg-white shadow-sm transition-all hover:border-primary/40 hover:shadow-xl hover:-translate-y-1">
                   <CardContent className="p-8">
                     <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
                       <feature.icon className="h-6 w-6" />
@@ -161,7 +161,7 @@ export default function HomePage() {
       </section>
 
       {/* Pricing */}
-      <section className="bg-background py-24 sm:py-32">
+      <section className="bg-white py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-5xl text-balance">
@@ -173,7 +173,7 @@ export default function HomePage() {
             </p>
           </div>
           <div className="mx-auto mt-16 max-w-md">
-            <Card className="relative border-none bg-white shadow-2xl shadow-primary/10 ring-2 ring-primary/20">
+            <Card className="relative border border-slate-200 bg-white shadow-2xl shadow-primary/5 ring-1 ring-primary/10">
               <div className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-primary px-4 py-1 text-xs font-bold uppercase tracking-widest text-white shadow-lg shadow-primary/20">
                 Most Popular
               </div>
@@ -218,11 +218,11 @@ export default function HomePage() {
       </section>
 
       {/* Non-Profit Banner */}
-      <section className="bg-slate-50 py-24 sm:py-32">
+      <section className="bg-white py-24 sm:py-32 border-t border-slate-100">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-3xl">
-            <Card className="overflow-hidden border-none bg-white shadow-xl ring-1 ring-slate-200">
-              <div className="bg-primary/5 p-8 sm:p-12 text-center">
+            <Card className="overflow-hidden border border-slate-200 bg-white shadow-xl">
+              <div className="p-8 sm:p-12 text-center">
                 <div className="mb-6 inline-flex h-16 w-16 items-center justify-center rounded-full bg-red-50 text-red-500 shadow-sm">
                   <Heart className="h-8 w-8 fill-current" />
                 </div>
