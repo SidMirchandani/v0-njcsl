@@ -52,7 +52,7 @@ export default function HomePage() {
     <>
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-background">
-        <PatternBackground pattern="grid" size={40} opacity={0.15} />
+        <PatternBackground pattern="circles" size={100} opacity={0.1} color="var(--primary)" />
         <div className="mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:py-40">
           <div className="mx-auto max-w-3xl text-center">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-sm font-medium text-primary">
@@ -130,7 +130,7 @@ export default function HomePage() {
 
       {/* Why Choose NJCSL */}
       <section className="relative bg-slate-50 border-y border-slate-100 py-24 sm:py-32 overflow-hidden">
-        <PatternBackground pattern="plus" size={30} opacity={0.08} />
+        <PatternBackground pattern="circles" size={120} opacity={0.08} color="var(--primary)" />
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-5xl text-balance">
@@ -221,7 +221,8 @@ export default function HomePage() {
       </section>
 
       {/* Non-Profit Banner */}
-      <section className="bg-slate-50 py-24 sm:py-32 border-t border-slate-100">
+      <section className="relative bg-slate-50 py-24 sm:py-32 border-t border-slate-100 overflow-hidden">
+        <PatternBackground pattern="circles" size={150} opacity={0.06} color="var(--primary)" />
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-3xl">
             <Card className="overflow-hidden border border-slate-200 bg-white shadow-xl">

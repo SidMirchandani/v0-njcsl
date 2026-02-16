@@ -49,7 +49,7 @@ export default function SchedulePage() {
     <>
       {/* Page Header */}
       <section className="relative overflow-hidden border-b border-border bg-muted/30 py-16 sm:py-20">
-        <PatternBackground pattern="plus" size={24} opacity={0.1} />
+        <PatternBackground pattern="circles" size={60} opacity={0.1} color="var(--primary)" />
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-3xl text-center">
             <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl text-balance">

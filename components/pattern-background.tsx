@@ -46,7 +46,7 @@ export const PatternBackground: React.FC<PatternBackgroundProps> = ({
       case "plus":
         return `path('M 0 ${size / 2} L ${size} ${size / 2} M ${size / 2} 0 L ${size / 2} ${size}')`
       case "circles":
-        return `circle(${size / 4}px at center)`
+        return `circle(${size / 2}px at center)`
       case "dots":
       default:
         return `circle(1px at center)`
@@ -66,8 +66,6 @@ export const PatternBackground: React.FC<PatternBackgroundProps> = ({
         style={{
           backgroundImage: pattern === "dots" 
             ? `radial-gradient(${color} 1px, transparent 1px)` 
-            : pattern === "circles"
-            ? `radial-gradient(circle, ${color} 2px, transparent 2px)`
             : undefined,
           backgroundSize: `${size}px ${size}px`,
           opacity: opacity,
@@ -90,6 +88,16 @@ export const PatternBackground: React.FC<PatternBackgroundProps> = ({
               height={size}
               patternUnits="userSpaceOnUse"
             >
+              {pattern === "circles" && (
+                <circle
+                  cx={size / 2}
+                  cy={size / 2}
+                  r={size / 2 - 2}
+                  fill="none"
+                  stroke={color}
+                  strokeWidth="1"
+                />
+              )}
               {pattern === "grid" && (
                 <path
                   d={`M ${size} 0 L 0 0 0 ${size}`}
