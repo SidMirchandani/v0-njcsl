@@ -32,10 +32,10 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${inter.variable}`}>
-      <body className="font-sans antialiased">
+    <html lang="en" className={`${inter.variable} light`}>
+      <body className="font-sans antialiased selection:bg-primary/20 selection:text-primary">
         <SiteHeader />
-        <main className="min-h-screen">{children}</main>
+        <main className="min-h-screen selection:bg-primary/20 selection:text-primary">{children}</main>
         <SiteFooter />
       </body>
     </html>
