@@ -175,7 +175,7 @@ export default function HomePage() {
           <div className="mx-auto mt-16 max-w-md">
             <Card className="relative border border-slate-200 bg-white shadow-2xl shadow-primary/5 ring-1 ring-primary/10">
               <div className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-primary px-4 py-1 text-xs font-bold uppercase tracking-widest text-white shadow-lg shadow-primary/20">
-                Most Popular
+                Our Treat
               </div>
               <CardContent className="p-10 text-center">
                 <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
