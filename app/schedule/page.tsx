@@ -3,6 +3,7 @@ import Link from "next/link"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Trophy, Star, CalendarDays, Info, ArrowRight } from "lucide-react"
+import { MouseGradientBackground } from "@/components/mouse-gradient-background"
 
 export const metadata: Metadata = {
   title: "Schedule",
@@ -47,7 +48,8 @@ export default function SchedulePage() {
   return (
     <>
       {/* Page Header */}
-      <section className="border-b border-border bg-muted/30 py-16 sm:py-20">
+      <MouseGradientBackground className="border-b border-border bg-muted/30">
+        <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-3xl text-center">
             <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl text-balance">
@@ -59,7 +61,8 @@ export default function SchedulePage() {
             </p>
           </div>
         </div>
-      </section>
+        </section>
+      </MouseGradientBackground>
 
       {/* Schedule List */}
       <section className="bg-background py-20 sm:py-24">
