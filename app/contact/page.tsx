@@ -9,7 +9,6 @@ import {
   ArrowRight,
   Zap,
 } from "lucide-react"
-import { MouseGradientBackground } from "@/components/mouse-gradient-background"
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -39,8 +38,7 @@ export default function ContactPage() {
   return (
     <>
       {/* Page Header */}
-      <MouseGradientBackground className="border-b border-border bg-muted/30">
-        <section className="py-16 sm:py-20">
+      <section className="border-b border-border bg-muted/30 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-3xl text-center">
             <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl text-balance">
@@ -52,8 +50,7 @@ export default function ContactPage() {
             </p>
           </div>
         </div>
-        </section>
-      </MouseGradientBackground>
+      </section>
 
       {/* Two Paths */}
       <section className="bg-background py-20 sm:py-24">
@@ -145,8 +142,7 @@ export default function ContactPage() {
       </section>
 
       {/* Process for Schools */}
-      <MouseGradientBackground className="bg-muted/30">
-        <section className="py-20 sm:py-24">
+      <section className="bg-muted/30 py-20 sm:py-24">
         <div className="mx-auto max-w-5xl px-6">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl text-balance">
@@ -171,8 +167,7 @@ export default function ContactPage() {
             ))}
           </div>
         </div>
-        </section>
-      </MouseGradientBackground>
+      </section>
 
       {/* Direct Contact */}
       <section className="bg-background py-20 sm:py-24">

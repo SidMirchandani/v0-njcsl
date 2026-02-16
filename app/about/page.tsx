@@ -7,7 +7,6 @@ import {
   Users,
   ExternalLink,
 } from "lucide-react"
-import { MouseGradientBackground } from "@/components/mouse-gradient-background"
 
 export const metadata: Metadata = {
   title: "About",
@@ -63,8 +62,7 @@ export default function AboutPage() {
   return (
     <>
       {/* Page Header */}
-      <MouseGradientBackground className="border-b border-border bg-muted/30">
-        <section className="py-16 sm:py-20">
+      <section className="border-b border-border bg-muted/30 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-3xl text-center">
             <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl text-balance">
@@ -76,8 +74,7 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
-        </section>
-      </MouseGradientBackground>
+      </section>
 
       {/* Mission */}
       <section className="bg-background py-20 sm:py-24">
@@ -142,8 +139,7 @@ export default function AboutPage() {
       </section>
 
       {/* What is ACSL */}
-      <MouseGradientBackground className="bg-muted/30">
-        <section className="py-20 sm:py-24">
+      <section className="bg-muted/30 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl text-balance">
@@ -167,8 +163,7 @@ export default function AboutPage() {
             </a>
           </div>
         </div>
-        </section>
-      </MouseGradientBackground>
+      </section>
 
       {/* Team Section */}
       <section id="team" className="bg-background py-20 sm:py-24">

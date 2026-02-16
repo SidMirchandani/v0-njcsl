@@ -14,7 +14,6 @@ import {
   ExternalLink,
 } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
-import { MouseGradientBackground } from "@/components/mouse-gradient-background"
 
 const stats = [
   { label: "ACSL Divisions", value: "2", icon: Trophy },
@@ -51,8 +50,7 @@ export default function HomePage() {
   return (
     <>
       {/* Hero Section */}
-      <MouseGradientBackground className="bg-background">
-        <section className="relative overflow-hidden">
+      <section className="relative overflow-hidden bg-background">
         <div className="mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:py-40">
           <div className="mx-auto max-w-3xl text-center">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-sm font-medium text-primary">
@@ -86,8 +84,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-        </section>
-      </MouseGradientBackground>
+      </section>
 
       {/* Stats Bar */}
       <section className="relative z-10 -mt-8 mx-auto max-w-5xl px-6">
@@ -129,8 +126,7 @@ export default function HomePage() {
       </section>
 
       {/* Why Choose NJCSL */}
-      <MouseGradientBackground className="bg-slate-50 border-y border-slate-100">
-        <section className="py-24 sm:py-32">
+      <section className="bg-slate-50 border-y border-slate-100 py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-5xl text-balance">
@@ -161,8 +157,7 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-        </section>
-      </MouseGradientBackground>
+      </section>
 
       {/* Pricing */}
       <section className="bg-white py-24 sm:py-32">
@@ -265,12 +260,7 @@ export default function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <MouseGradientBackground
-        className="bg-primary"
-        patternColor="rgba(255, 255, 255, 0.08)"
-        gradientColor="rgba(255, 255, 255, 0.2)"
-      >
-        <section className="relative overflow-hidden py-24 sm:py-32">
+      <section className="relative overflow-hidden bg-primary py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-6 text-center">
           <h2 className="text-4xl font-extrabold tracking-tight text-primary-foreground sm:text-6xl text-balance">
             Ready to get started?
@@ -298,8 +288,7 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-        </section>
-      </MouseGradientBackground>
+      </section>
     </>
   )
 }

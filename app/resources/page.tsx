@@ -9,7 +9,6 @@ import {
   ArrowRight,
   FileText,
 } from "lucide-react"
-import { MouseGradientBackground } from "@/components/mouse-gradient-background"
 
 export const metadata: Metadata = {
   title: "Resources",
@@ -59,8 +58,7 @@ export default function ResourcesPage() {
   return (
     <>
       {/* Page Header */}
-      <MouseGradientBackground className="border-b border-border bg-muted/30">
-        <section className="py-16 sm:py-20">
+      <section className="border-b border-border bg-muted/30 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-3xl text-center">
             <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl text-balance">
@@ -72,8 +70,7 @@ export default function ResourcesPage() {
             </p>
           </div>
         </div>
-        </section>
-      </MouseGradientBackground>
+      </section>
 
       {/* Official Study Materials */}
       <section className="bg-background py-20 sm:py-24">
@@ -107,8 +104,7 @@ export default function ResourcesPage() {
       </section>
 
       {/* Practice Contests */}
-      <MouseGradientBackground className="bg-muted/30">
-        <section className="py-20 sm:py-24">
+      <section className="bg-muted/30 py-20 sm:py-24">
         <div className="mx-auto max-w-5xl px-6">
           <div className="mb-10 text-center">
             <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl text-balance">
@@ -213,8 +209,7 @@ export default function ResourcesPage() {
             </div>
           </div>
         </div>
-        </section>
-      </MouseGradientBackground>
+      </section>
     </>
   )
 }
