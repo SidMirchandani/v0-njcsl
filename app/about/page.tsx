@@ -7,7 +7,6 @@ import {
   Users,
   ExternalLink,
 } from "lucide-react"
-import { PatternBackground } from "@/components/pattern-background"
 
 export const metadata: Metadata = {
   title: "About",
@@ -63,8 +62,7 @@ export default function AboutPage() {
   return (
     <>
       {/* Page Header */}
-      <section className="relative overflow-hidden border-b border-border bg-muted/30 py-16 sm:py-20">
-        <PatternBackground pattern="circles" size={80} opacity={0.1} color="var(--primary)" />
+      <section className="border-b border-border bg-muted/30 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-3xl text-center">
             <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl text-balance">
@@ -141,8 +139,7 @@ export default function AboutPage() {
       </section>
 
       {/* What is ACSL */}
-      <section className="relative bg-muted/30 py-20 sm:py-24 overflow-hidden">
-        <PatternBackground pattern="circles" size={80} opacity={0.1} color="var(--primary)" />
+      <section className="bg-muted/30 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl text-balance">
