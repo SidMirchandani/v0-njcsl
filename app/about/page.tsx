@@ -141,7 +141,8 @@ export default function AboutPage() {
       </section>
 
       {/* What is ACSL */}
-      <section className="bg-muted/30 py-20 sm:py-24">
+      <section className="relative bg-muted/30 py-20 sm:py-24 overflow-hidden">
+        <PatternBackground pattern="circles" size={80} opacity={0.1} color="var(--primary)" />
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl text-balance">

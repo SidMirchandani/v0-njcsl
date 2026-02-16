@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 
 interface PatternBackgroundProps {
   className?: string
-  pattern?: "dots" | "grid" | "plus"
+  pattern?: "dots" | "grid" | "plus" | "circles"
   color?: string
   opacity?: number
   size?: number
@@ -45,6 +45,8 @@ export const PatternBackground: React.FC<PatternBackgroundProps> = ({
         return `path('M ${size} 0 L 0 0 0 ${size}')`
       case "plus":
         return `path('M 0 ${size / 2} L ${size} ${size / 2} M ${size / 2} 0 L ${size / 2} ${size}')`
+      case "circles":
+        return `circle(${size / 4}px at center)`
       case "dots":
       default:
         return `circle(1px at center)`
@@ -64,6 +66,8 @@ export const PatternBackground: React.FC<PatternBackgroundProps> = ({
         style={{
           backgroundImage: pattern === "dots" 
             ? `radial-gradient(${color} 1px, transparent 1px)` 
+            : pattern === "circles"
+            ? `radial-gradient(circle, ${color} 2px, transparent 2px)`
             : undefined,
           backgroundSize: `${size}px ${size}px`,
           opacity: opacity,

@@ -111,7 +111,7 @@ export default function HomePage() {
 
       {/* What is ACSL */}
       <section className="relative bg-background py-20 sm:py-24 overflow-hidden">
-        <PatternBackground pattern="dots" size={20} opacity={0.05} />
+        <PatternBackground pattern="circles" size={60} opacity={0.15} color="var(--primary)" />
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">
