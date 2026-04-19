@@ -33,14 +33,14 @@ export function SiteHeader() {
         className={cn(
           "pointer-events-auto w-full max-w-fit rounded-2xl border transition-all duration-300",
           scrolled
-            ? "border-slate-200 bg-white/95 backdrop-blur-xl shadow-lg shadow-slate-900/5"
-            : "border-slate-200/60 bg-white/80 backdrop-blur-xl shadow-md shadow-slate-900/5"
+            ? "border-slate-200 bg-white/95 backdrop-filter blur-xl"
+            : "border-slate-200/60 bg-white/80 backdrop-filter blur-xl"
         )}
       >
         <div className="flex h-14 items-center gap-1 px-2">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 group px-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white shadow-sm transition-all duration-200 group-hover:scale-105">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white transition-all duration-200 group-hover:scale-105 border border-primary/80">
               <Code className="h-4 w-4" />
             </div>
             <span className="text-base font-black tracking-tight text-foreground group-hover:text-primary transition-colors duration-200">
@@ -81,7 +81,7 @@ export function SiteHeader() {
               href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center justify-center gap-1.5 rounded-xl bg-primary px-5 py-2 text-sm font-bold text-white shadow-sm hover:bg-primary/90 hover:shadow-md active:scale-95 transition-all duration-200"
+              className="hidden sm:inline-flex items-center justify-center gap-1.5 rounded-xl bg-primary px-5 py-2 text-sm font-bold text-white hover:bg-primary/95 active:scale-95 transition-all duration-200"
             >
               Register
             </a>
@@ -103,7 +103,7 @@ export function SiteHeader() {
         {/* Mobile Navigation */}
         <div
           className={cn(
-            "lg:hidden absolute top-full mt-2 left-0 right-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-900/8 transition-all duration-200 origin-top",
+            "lg:hidden absolute top-full mt-2 left-0 right-0 overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-200 origin-top",
             mobileMenuOpen
               ? "opacity-100 scale-100 translate-y-0"
               : "opacity-0 scale-95 -translate-y-2 pointer-events-none"
@@ -130,7 +130,7 @@ export function SiteHeader() {
               href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-xl bg-primary px-4 py-3 text-sm font-bold text-white shadow-sm hover:bg-primary/90 transition-all duration-200"
+              className="inline-flex items-center justify-center rounded-xl bg-primary px-4 py-3 text-sm font-bold text-white hover:bg-primary/95 active:scale-95 transition-all duration-200"
             >
               Register Now
             </a>
