@@ -2,8 +2,8 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useState } from "react"
-import { Menu, X, Code } from "lucide-react"
+import { useState, useEffect } from "react"
+import { Menu, X, Code, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const navigation = [
@@ -17,96 +17,129 @@ const navigation = [
 export function SiteHeader() {
   const pathname = usePathname()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20)
+    }
+    window.addEventListener("scroll", handleScroll)
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
 
   return (
-    <div className="fixed top-6 left-0 right-0 z-50 flex justify-center px-6 pointer-events-none">
-      <header className="pointer-events-auto w-full max-w-fit rounded-full border border-slate-200 bg-white/80 backdrop-blur-2xl shadow-xl shadow-black/5 px-4">
-        <div className="flex h-16 items-center gap-6 px-2">
+    <div className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 pt-4 pointer-events-none">
+      <header 
+        className={cn(
+          "pointer-events-auto w-full max-w-fit rounded-2xl border transition-all duration-500",
+          scrolled 
+            ? "border-slate-200/80 bg-white/90 backdrop-blur-2xl shadow-xl shadow-slate-900/5" 
+            : "border-slate-200/50 bg-white/70 backdrop-blur-xl shadow-lg shadow-slate-900/5"
+        )}
+      >
+        <div className="flex h-14 items-center gap-1 px-2">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group ml-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary shadow-md transition-transform group-hover:scale-110 group-active:scale-95">
-              <Code className="h-6 w-6 text-primary-foreground" />
+          <Link href="/" className="flex items-center gap-2.5 group px-3">
+            <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-emerald-600 shadow-lg shadow-primary/25 transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 group-hover:shadow-xl group-hover:shadow-primary/30">
+              <Code className="h-5 w-5 text-white" />
+              <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-white/20 to-transparent" />
             </div>
-            <span className="text-xl font-black tracking-tighter text-foreground group-hover:text-primary transition-colors pr-2">
+            <span className="text-lg font-black tracking-tight text-foreground group-hover:text-primary transition-colors duration-300">
               NJCSL
             </span>
           </Link>
 
+          {/* Divider */}
+          <div className="h-6 w-px bg-gradient-to-b from-transparent via-slate-200 to-transparent mx-1 hidden lg:block" />
+
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-2" aria-label="Main navigation">
+          <nav className="hidden lg:flex items-center gap-0.5 px-1" aria-label="Main navigation">
             {navigation.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
                 className={cn(
-                  "px-5 py-2 text-sm font-bold rounded-full transition-all hover:scale-105",
+                  "relative px-4 py-2 text-sm font-semibold rounded-xl transition-all duration-300",
                   pathname === item.href
-                    ? "text-primary bg-primary/10"
-                    : "text-slate-600 hover:text-primary hover:bg-slate-50"
+                    ? "text-primary"
+                    : "text-slate-600 hover:text-primary"
                 )}
               >
-                {item.name}
+                {pathname === item.href && (
+                  <span className="absolute inset-0 rounded-xl bg-gradient-to-r from-primary/10 to-emerald-500/10 ring-1 ring-primary/10" />
+                )}
+                <span className="relative">{item.name}</span>
               </Link>
             ))}
           </nav>
 
-          <div className="h-5 w-px bg-slate-200 hidden lg:block" />
+          {/* Divider */}
+          <div className="h-6 w-px bg-gradient-to-b from-transparent via-slate-200 to-transparent mx-1 hidden lg:block" />
 
           {/* CTA + Mobile Toggle */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 px-1">
             <a
               href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center justify-center rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/20 hover:bg-primary/90 hover:scale-105 active:scale-95 transition-all"
+              className="hidden sm:inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-primary to-emerald-600 px-5 py-2 text-sm font-bold text-white shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/25 hover:scale-105 active:scale-95 transition-all duration-300"
             >
               Register
+              <ChevronRight className="h-4 w-4" />
             </a>
             <button
               type="button"
-              className="lg:hidden inline-flex items-center justify-center rounded-full p-2 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+              className="lg:hidden inline-flex items-center justify-center rounded-xl p-2.5 text-slate-500 hover:text-foreground hover:bg-slate-100 transition-all duration-300"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? (
-                <X className="h-4 w-4" />
+                <X className="h-5 w-5" />
               ) : (
-                <Menu className="h-4 w-4" />
+                <Menu className="h-5 w-5" />
               )}
             </button>
           </div>
         </div>
 
         {/* Mobile Navigation */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden absolute top-full mt-2 left-0 right-0 overflow-hidden rounded-3xl border border-slate-200 bg-white/95 backdrop-blur-xl shadow-xl animate-in fade-in zoom-in duration-200 origin-top">
-            <nav className="flex flex-col p-4 gap-1" aria-label="Mobile navigation">
-              {navigation.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={cn(
-                    "px-4 py-3 text-sm font-bold rounded-2xl transition-all",
-                    pathname === item.href
-                      ? "text-primary bg-primary/10"
-                      : "text-slate-600 hover:text-primary hover:bg-slate-50"
-                  )}
-                >
-                  {item.name}
-                </Link>
-              ))}
-              <a
-                href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center justify-center rounded-2xl bg-primary px-4 py-3 text-sm font-bold text-primary-foreground shadow-sm hover:bg-primary/90 transition-all"
+        <div 
+          className={cn(
+            "lg:hidden absolute top-full mt-3 left-4 right-4 overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 backdrop-blur-2xl shadow-2xl shadow-slate-900/10 transition-all duration-300 origin-top",
+            mobileMenuOpen 
+              ? "opacity-100 scale-100 translate-y-0" 
+              : "opacity-0 scale-95 -translate-y-2 pointer-events-none"
+          )}
+        >
+          <nav className="flex flex-col p-3 gap-1" aria-label="Mobile navigation">
+            {navigation.map((item, index) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={cn(
+                  "relative px-4 py-3.5 text-sm font-semibold rounded-xl transition-all duration-300",
+                  pathname === item.href
+                    ? "text-primary bg-gradient-to-r from-primary/10 to-emerald-500/10"
+                    : "text-slate-600 hover:text-primary hover:bg-slate-50"
+                )}
+                style={{ animationDelay: `${index * 50}ms` }}
               >
-                Register Now
-              </a>
-            </nav>
-          </div>
-        )}
+                {item.name}
+              </Link>
+            ))}
+            <div className="h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent my-2" />
+            <a
+              href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-emerald-600 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/25 transition-all duration-300"
+            >
+              Register Now
+              <ChevronRight className="h-4 w-4" />
+            </a>
+          </nav>
+        </div>
       </header>
     </div>
   )
