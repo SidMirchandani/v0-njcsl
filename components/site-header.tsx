@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Menu, X, Code } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -17,96 +17,125 @@ const navigation = [
 export function SiteHeader() {
   const pathname = usePathname()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20)
+    }
+    window.addEventListener("scroll", handleScroll)
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
 
   return (
-    <div className="fixed top-6 left-0 right-0 z-50 flex justify-center px-6 pointer-events-none">
-      <header className="pointer-events-auto w-full max-w-fit rounded-full border border-slate-200 bg-white/80 backdrop-blur-2xl shadow-xl shadow-black/5 px-4">
-        <div className="flex h-16 items-center gap-6 px-2">
+    <div className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 pt-4 pointer-events-none">
+      <header
+        className={cn(
+          "pointer-events-auto w-full max-w-fit rounded-2xl border transition-all duration-300",
+          scrolled
+            ? "border-slate-300 bg-white/95 backdrop-blur-xl"
+            : "border-slate-200 bg-white/80 backdrop-blur-xl"
+        )}
+      >
+        <div className="flex h-14 items-center gap-1 px-2">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group ml-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary shadow-md transition-transform group-hover:scale-110 group-active:scale-95">
-              <Code className="h-6 w-6 text-primary-foreground" />
+          <Link href="/" className="flex items-center gap-2.5 group px-3">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white transition-all duration-200 group-hover:scale-105">
+              <Code className="h-4 w-4" />
             </div>
-            <span className="text-xl font-black tracking-tighter text-foreground group-hover:text-primary transition-colors pr-2">
+            <span className="text-base font-black tracking-tight text-foreground group-hover:text-primary transition-colors duration-200">
               NJCSL
             </span>
           </Link>
 
+          {/* Divider */}
+          <div className="h-5 w-px bg-slate-200 mx-2 hidden lg:block" />
+
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-2" aria-label="Main navigation">
+          <nav className="hidden lg:flex items-center gap-0.5 px-1" aria-label="Main navigation">
             {navigation.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
                 className={cn(
-                  "px-5 py-2 text-sm font-bold rounded-full transition-all hover:scale-105",
+                  "relative px-4 py-2 text-sm font-semibold rounded-xl transition-all duration-200",
                   pathname === item.href
-                    ? "text-primary bg-primary/10"
-                    : "text-slate-600 hover:text-primary hover:bg-slate-50"
+                    ? "text-primary bg-accent"
+                    : "text-slate-600 hover:text-foreground hover:bg-slate-50"
                 )}
               >
                 {item.name}
+                {pathname === item.href && (
+                  <span className="absolute bottom-1.5 left-1/2 -translate-x-1/2 h-0.5 w-4 rounded-full bg-primary" />
+                )}
               </Link>
             ))}
           </nav>
 
-          <div className="h-5 w-px bg-slate-200 hidden lg:block" />
+          {/* Divider */}
+          <div className="h-5 w-px bg-slate-200 mx-2 hidden lg:block" />
 
           {/* CTA + Mobile Toggle */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 px-1">
             <a
               href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center justify-center rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/20 hover:bg-primary/90 hover:scale-105 active:scale-95 transition-all"
+              className="hidden sm:inline-flex items-center justify-center gap-1.5 rounded-xl bg-primary px-5 py-2 text-sm font-bold text-white hover:bg-emerald-700 active:scale-95 transition-all duration-200"
             >
               Register
             </a>
             <button
               type="button"
-              className="lg:hidden inline-flex items-center justify-center rounded-full p-2 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+              className="lg:hidden inline-flex items-center justify-center rounded-xl p-2 text-slate-500 hover:text-foreground hover:bg-slate-100 transition-all duration-200"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? (
-                <X className="h-4 w-4" />
+                <X className="h-5 w-5" />
               ) : (
-                <Menu className="h-4 w-4" />
+                <Menu className="h-5 w-5" />
               )}
             </button>
           </div>
         </div>
 
         {/* Mobile Navigation */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden absolute top-full mt-2 left-0 right-0 overflow-hidden rounded-3xl border border-slate-200 bg-white/95 backdrop-blur-xl shadow-xl animate-in fade-in zoom-in duration-200 origin-top">
-            <nav className="flex flex-col p-4 gap-1" aria-label="Mobile navigation">
-              {navigation.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={cn(
-                    "px-4 py-3 text-sm font-bold rounded-2xl transition-all",
-                    pathname === item.href
-                      ? "text-primary bg-primary/10"
-                      : "text-slate-600 hover:text-primary hover:bg-slate-50"
-                  )}
-                >
-                  {item.name}
-                </Link>
-              ))}
-              <a
-                href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center justify-center rounded-2xl bg-primary px-4 py-3 text-sm font-bold text-primary-foreground shadow-sm hover:bg-primary/90 transition-all"
+        <div
+          className={cn(
+            "lg:hidden absolute top-full mt-2 left-0 right-0 overflow-hidden rounded-2xl border border-slate-300 bg-white transition-all duration-200 origin-top",
+            mobileMenuOpen
+              ? "opacity-100 scale-100 translate-y-0"
+              : "opacity-0 scale-95 -translate-y-2 pointer-events-none"
+          )}
+        >
+          <nav className="flex flex-col p-2 gap-0.5" aria-label="Mobile navigation">
+            {navigation.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={cn(
+                  "px-4 py-3 text-sm font-semibold rounded-xl transition-all duration-200",
+                  pathname === item.href
+                    ? "text-primary bg-accent"
+                    : "text-slate-600 hover:text-foreground hover:bg-slate-50"
+                )}
               >
-                Register Now
-              </a>
-            </nav>
-          </div>
-        )}
+                {item.name}
+              </Link>
+            ))}
+            <div className="h-px bg-slate-100 my-1.5 mx-2" />
+            <a
+              href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-xl bg-primary px-4 py-3 text-sm font-bold text-white hover:bg-emerald-700 active:scale-95 transition-all duration-200"
+            >
+              Register Now
+            </a>
+          </nav>
+        </div>
       </header>
     </div>
   )
