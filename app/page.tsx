@@ -187,9 +187,9 @@ export default function HomePage() {
           <div className="grid gap-5 md:grid-cols-3">
             {features.map((feature) => (
               <Link key={feature.title} href={feature.href} className="group">
-                <Card className="h-full border border-slate-200 bg-white hover:border-primary/60 hover:bg-primary/2 transition-all duration-300">
+                <Card className="h-full border-2 border-slate-200 bg-white shadow-none rounded-2xl hover:border-primary hover:bg-emerald-50/60 transition-all duration-300">
                   <CardContent className="p-8">
-                    <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/8 text-primary border border-primary/20">
+                    <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary border border-primary/20">
                       <feature.icon className="h-6 w-6" />
                     </div>
                     <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors duration-200">
