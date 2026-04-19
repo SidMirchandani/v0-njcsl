@@ -62,7 +62,7 @@ export default function HomePage() {
 
         <div className="relative mx-auto max-w-5xl px-6 pt-32 pb-20 sm:pt-36 sm:pb-24">
           {/* Badge */}
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 text-sm font-medium text-slate-600">
+          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-sm font-medium text-slate-500 shadow-sm">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full rounded-full bg-primary opacity-60 animate-ping" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
@@ -89,14 +89,14 @@ export default function HomePage() {
               href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-7 py-3.5 text-sm font-bold text-white hover:bg-primary/95 active:scale-95 transition-all duration-200"
+              className="group inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-7 py-3.5 text-sm font-bold text-white shadow-md hover:bg-primary/90 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200"
             >
               Join NJCSL Today
               <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform duration-200" />
             </a>
             <Link
               href="/about"
-              className="group inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-7 py-3.5 text-sm font-bold text-foreground hover:border-slate-300 hover:bg-slate-50 active:scale-95 transition-all duration-200"
+              className="group inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-7 py-3.5 text-sm font-bold text-foreground shadow-sm hover:border-slate-300 hover:bg-slate-50 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
             >
               Learn More
               <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform duration-200" />
@@ -111,7 +111,7 @@ export default function HomePage() {
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
             {stats.map((stat) => (
               <div key={stat.label} className="group flex flex-col items-center text-center gap-2">
-                <div className="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-primary group-hover:bg-primary/5 group-hover:border-primary/40 transition-all duration-200">
+                <div className="rounded-xl bg-slate-50 border border-slate-100 p-2.5 text-primary group-hover:bg-accent group-hover:border-primary/20 transition-all duration-200">
                   <stat.icon className="h-5 w-5" />
                 </div>
                 <span className="text-3xl font-black tracking-tight text-foreground">
@@ -148,13 +148,13 @@ export default function HomePage() {
                 Elementary Division and Classroom Division programs — completely free of charge.
               </p>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-10 flex flex-col gap-5">
+            <div className="rounded-2xl border border-slate-100 bg-slate-50 p-10 flex flex-col gap-5">
               {[
                 { icon: Trophy, label: "Elementary Division", desc: "For younger students beginning their CS journey" },
                 { icon: Code2, label: "Classroom Division", desc: "For more advanced students ready for deeper challenges" },
               ].map((item) => (
                 <div key={item.label} className="flex items-start gap-4">
-                  <div className="rounded-lg bg-white border border-slate-200 p-2.5 text-primary flex-shrink-0">
+                  <div className="rounded-lg bg-white border border-slate-100 p-2.5 text-primary shadow-sm flex-shrink-0">
                     <item.icon className="h-5 w-5" />
                   </div>
                   <div>
@@ -187,9 +187,9 @@ export default function HomePage() {
           <div className="grid gap-5 md:grid-cols-3">
             {features.map((feature) => (
               <Link key={feature.title} href={feature.href} className="group">
-                <Card className="h-full border-2 border-slate-200 bg-white shadow-none rounded-2xl hover:border-primary hover:bg-emerald-50/60 transition-all duration-300">
+                <Card className="h-full border border-slate-100 bg-white shadow-sm hover:shadow-md hover:border-primary/20 hover:-translate-y-1 transition-all duration-300">
                   <CardContent className="p-8">
-                    <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary border border-primary/20">
+                    <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-primary border border-primary/10">
                       <feature.icon className="h-6 w-6" />
                     </div>
                     <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors duration-200">
@@ -241,9 +241,9 @@ export default function HomePage() {
               </ul>
             </div>
 
-            <Card className="border border-slate-200 bg-slate-50">
+            <Card className="border border-slate-100 bg-slate-50 shadow-sm">
               <CardContent className="p-10 text-center">
-                <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-white border border-slate-200 text-primary mb-6">
+                <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-white border border-slate-100 text-primary shadow-sm mb-6">
                   <DollarSign className="h-8 w-8" />
                 </div>
                 <h3 className="text-xl font-bold text-foreground">Student Registration</h3>
@@ -255,7 +255,7 @@ export default function HomePage() {
                   href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-bold text-white hover:bg-primary/95 active:scale-95 transition-all duration-200"
+                  className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-bold text-white shadow-md hover:bg-primary/90 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200"
                 >
                   Register Now
                   <ArrowRight className="h-4 w-4" />
@@ -269,7 +269,7 @@ export default function HomePage() {
       {/* Non-Profit Banner */}
       <section className="bg-slate-50 border-t border-slate-100 py-24 sm:py-28">
         <div className="mx-auto max-w-3xl px-6 text-center">
-          <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white border border-rose-200 text-rose-500">
+          <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white border border-rose-100 text-rose-500 shadow-sm">
             <Heart className="h-7 w-7 fill-current" />
           </div>
           <h2 className="text-3xl font-black text-foreground sm:text-4xl text-balance">
@@ -294,7 +294,7 @@ export default function HomePage() {
               href="https://hackclub.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-bold text-foreground hover:border-slate-300 hover:bg-slate-50 active:scale-95 transition-all duration-200"
+              className="group inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-bold text-foreground shadow-sm hover:border-slate-300 hover:bg-slate-50 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
             >
               Learn More About Hack Club
               <ExternalLink className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
@@ -318,7 +318,7 @@ export default function HomePage() {
               href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center justify-center gap-2 rounded-xl bg-white px-8 py-3.5 text-sm font-bold text-primary hover:bg-slate-50 active:scale-95 transition-all duration-200"
+              className="group inline-flex items-center justify-center gap-2 rounded-xl bg-white px-8 py-3.5 text-sm font-bold text-primary shadow-md hover:bg-slate-50 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200"
             >
               Register Now — It&apos;s Free
               <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform duration-200" />
