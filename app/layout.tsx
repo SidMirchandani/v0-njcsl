@@ -39,7 +39,7 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} light bg-background`}>
       <body className="font-sans antialiased selection:bg-primary/20 selection:text-primary">
         <SiteHeader />
-        <main className="min-h-screen pt-20">
+        <main className="min-h-screen">
           {children}
         </main>
         <SiteFooter />

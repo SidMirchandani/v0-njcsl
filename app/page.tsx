@@ -56,7 +56,7 @@ export default function HomePage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-emerald-50/50 via-background to-background">
+      <section className="relative overflow-hidden bg-gradient-to-b from-emerald-50/50 via-background to-background pt-20">
         {/* Animated background elements */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           {/* Grid pattern */}
