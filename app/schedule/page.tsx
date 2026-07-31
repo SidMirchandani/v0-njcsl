@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Card, CardContent } from "@/components/ui/card"
+import { FloatingBits } from "@/components/floating-bits"
 import { Badge } from "@/components/ui/badge"
 import { Trophy, Star, CalendarDays, Info, ArrowRight } from "lucide-react"
 
@@ -47,13 +48,24 @@ export default function SchedulePage() {
   return (
     <>
       {/* Page Header */}
-      <section className="border-b border-border bg-muted/30 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-6">
+      <section className="relative overflow-hidden bg-primary pattern-dots-dark pattern-move-slow pt-32 pb-16 sm:pt-36 sm:pb-20">
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage: `radial-gradient(circle, #dbe5e0 1px, transparent 1px)`,
+            backgroundSize: "32px 32px",
+            maskImage: "linear-gradient(to bottom, black 30%, transparent 100%)",
+            WebkitMaskImage: "linear-gradient(to bottom, black 30%, transparent 100%)",
+          }}
+        />
+        <FloatingBits glyphs={["{ }", "</>", ";", "=>"]} tone="dark" />
+        <div className="relative mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-3xl text-center">
-            <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl text-balance">
-              2025-2026 Schedule
+            <p className="eyebrow eyebrow-light justify-center mb-4">2025&ndash;2026 Season</p>
+            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl text-balance">
+              Competition Schedule
             </h1>
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-4 text-lg leading-relaxed text-white/85">
               Important dates for ACSL contests and finals throughout the
               academic year.
             </p>
@@ -62,24 +74,22 @@ export default function SchedulePage() {
       </section>
 
       {/* Schedule List */}
-      <section className="bg-background py-20 sm:py-24">
+      <section className="pattern-dots-light py-20 sm:py-24">
         <div className="mx-auto max-w-3xl px-6">
           <div className="flex flex-col gap-4">
             {schedule.map((item, index) => (
               <Card
                 key={index}
-                className={`border bg-card transition-all hover:shadow-md ${
-                  item.type === "finals"
-                    ? "border-primary/30 bg-secondary/30"
-                    : "border-border"
+                className={`glass-hover ${
+                  item.type === "finals" ? "!border-primary/40" : ""
                 }`}
               >
                 <CardContent className="flex items-center gap-4 p-5">
                   <div
                     className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${
                       item.type === "finals"
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-secondary text-primary"
+                        ? "bg-primary/85 backdrop-blur-md border border-white/40 text-primary-foreground"
+                        : "bg-white/60 border border-emerald-600/15 text-primary"
                     }`}
                   >
                     {item.type === "finals" ? (
@@ -111,7 +121,7 @@ export default function SchedulePage() {
           </div>
 
           {/* Important Notes */}
-          <Card className="mt-8 border border-border bg-muted/30">
+          <Card className="mt-8">
             <CardContent className="p-6">
               <div className="flex items-start gap-3">
                 <Info className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
@@ -146,13 +156,13 @@ export default function SchedulePage() {
                 href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90 transition-colors"
+                className="inline-flex items-center justify-center gap-2 glass-primary rounded-xl px-5 py-2.5 text-sm font-bold text-white"
               >
                 Register Now
               </a>
               <Link
                 href="/resources"
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-card px-5 py-2.5 text-sm font-medium text-foreground shadow-sm hover:bg-muted transition-colors"
+                className="inline-flex items-center justify-center gap-2 glass-btn rounded-xl px-5 py-2.5 text-sm font-bold text-foreground"
               >
                 View Study Materials
                 <ArrowRight className="h-4 w-4" />

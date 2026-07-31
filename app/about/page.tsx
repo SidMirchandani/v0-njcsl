@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { Card, CardContent } from "@/components/ui/card"
+import { FloatingBits } from "@/components/floating-bits"
 import {
   GraduationCap,
   Heart,
@@ -62,13 +63,24 @@ export default function AboutPage() {
   return (
     <>
       {/* Page Header */}
-      <section className="border-b border-border bg-muted/30 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-6">
+      <section className="relative overflow-hidden bg-primary pattern-dots-dark pattern-move-slow pt-32 pb-16 sm:pt-36 sm:pb-20">
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage: `radial-gradient(circle, #dbe5e0 1px, transparent 1px)`,
+            backgroundSize: "32px 32px",
+            maskImage: "linear-gradient(to bottom, black 30%, transparent 100%)",
+            WebkitMaskImage: "linear-gradient(to bottom, black 30%, transparent 100%)",
+          }}
+        />
+        <FloatingBits glyphs={["{ }", "</>", ";", "=>"]} tone="dark" />
+        <div className="relative mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-3xl text-center">
-            <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl text-balance">
+            <p className="eyebrow eyebrow-light justify-center mb-4">Who We Are</p>
+            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl text-balance">
               About NJCSL
             </h1>
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-4 text-lg leading-relaxed text-white/85">
               A 501(c)(3) non-profit organization dedicated to making computer
               science education accessible for all students across New Jersey.
             </p>
@@ -77,7 +89,7 @@ export default function AboutPage() {
       </section>
 
       {/* Mission */}
-      <section className="bg-background py-20 sm:py-24">
+      <section className="pattern-dots-light py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto grid max-w-5xl gap-12 lg:grid-cols-2 lg:items-center">
             <div>
@@ -87,9 +99,10 @@ export default function AboutPage() {
               <p className="mt-4 text-base leading-relaxed text-muted-foreground">
                 The New Jersey Computer Science League (NJCSL) was founded to
                 bridge the gap in access to competitive computer science
-                education. We offer ACSL Elementary Division for elementary
-                schools and Classroom Division for middle schools, making
-                participation accessible and free for all students.
+                education. We offer all five ACSL divisions — Elementary,
+                Classroom, Junior, Intermediate, and Senior — making
+                participation accessible and free for students from elementary
+                school through high school.
               </p>
               <p className="mt-4 text-base leading-relaxed text-muted-foreground">
                 We believe every student, regardless of their financial
@@ -102,7 +115,7 @@ export default function AboutPage() {
               {[
                 {
                   icon: Target,
-                  value: "2",
+                  value: "5",
                   label: "ACSL divisions",
                 },
                 {
@@ -121,7 +134,7 @@ export default function AboutPage() {
                   label: "To all NJ students",
                 },
               ].map((item) => (
-                <Card key={item.label} className="border border-border bg-card">
+                <Card key={item.label} className="glass-hover">
                   <CardContent className="p-5 text-center">
                     <item.icon className="mx-auto mb-2 h-5 w-5 text-primary" />
                     <span className="block text-2xl font-bold text-foreground">
@@ -139,24 +152,25 @@ export default function AboutPage() {
       </section>
 
       {/* What is ACSL */}
-      <section className="bg-muted/30 py-20 sm:py-24">
+      <section className="bg-primary pattern-grid-dark py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl text-balance">
+            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl text-balance">
               What is ACSL?
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+            <p className="mt-4 text-base leading-relaxed text-white/85">
               The American Computer Science League (ACSL) is a premier computer
               science competition that challenges students with problems in
               computer science topics including algorithms, data structures, and
               programming. NJCSL brings ACSL competitions to New Jersey students
-              through our Elementary Division and Classroom Division programs.
+              through all five divisions — Elementary, Classroom, Junior,
+              Intermediate, and Senior.
             </p>
             <a
               href="https://www.acsl.org"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-emerald-100 hover:text-white transition-colors"
             >
               Visit ACSL Official Website
               <ExternalLink className="h-4 w-4" />
@@ -166,7 +180,7 @@ export default function AboutPage() {
       </section>
 
       {/* Team Section */}
-      <section id="team" className="bg-background py-20 sm:py-24">
+      <section id="team" className="pattern-grid-light py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl text-balance">
@@ -187,11 +201,17 @@ export default function AboutPage() {
               {advisors.map((member) => (
                 <Card
                   key={member.name}
-                  className="border border-border bg-card text-center"
+                  className="glass-hover text-center"
                 >
                   <CardContent className="p-6">
-                    <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-secondary text-primary">
-                      <GraduationCap className="h-6 w-6" />
+                    <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-primary/85 backdrop-blur-md border border-white/40 text-base font-bold text-white">
+                      {member.name === "TBD"
+                        ? "?"
+                        : member.name
+                            .split(" ")
+                            .map((n) => n[0])
+                            .join("")
+                            .slice(0, 2)}
                     </div>
                     <h4 className="text-base font-semibold text-foreground">
                       {member.name}
@@ -219,11 +239,17 @@ export default function AboutPage() {
               {founders.map((member) => (
                 <Card
                   key={member.name}
-                  className="border border-border bg-card text-center"
+                  className="glass-hover text-center"
                 >
                   <CardContent className="p-6">
-                    <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-secondary text-primary">
-                      <GraduationCap className="h-6 w-6" />
+                    <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-primary/85 backdrop-blur-md border border-white/40 text-base font-bold text-white">
+                      {member.name === "TBD"
+                        ? "?"
+                        : member.name
+                            .split(" ")
+                            .map((n) => n[0])
+                            .join("")
+                            .slice(0, 2)}
                     </div>
                     <h4 className="text-base font-semibold text-foreground">
                       {member.name}
@@ -251,11 +277,17 @@ export default function AboutPage() {
               {directors.map((member) => (
                 <Card
                   key={member.role}
-                  className="border border-border bg-card text-center"
+                  className="glass-hover text-center"
                 >
                   <CardContent className="p-6">
-                    <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-secondary text-primary">
-                      <GraduationCap className="h-6 w-6" />
+                    <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-primary/85 backdrop-blur-md border border-white/40 text-base font-bold text-white">
+                      {member.name === "TBD"
+                        ? "?"
+                        : member.name
+                            .split(" ")
+                            .map((n) => n[0])
+                            .join("")
+                            .slice(0, 2)}
                     </div>
                     <h4 className="text-base font-semibold text-foreground">
                       {member.name}
@@ -277,36 +309,35 @@ export default function AboutPage() {
       </section>
 
       {/* Fiscal Sponsor */}
-      <section className="bg-muted/30 py-20 sm:py-24">
+      <section className="relative overflow-hidden bg-red-700 pattern-dots-dark pattern-move-slow py-20 sm:py-24">
+        <FloatingBits glyphs={["♥", "01", "{ }", ";"]} tone="dark" />
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-3xl">
-            <Card className="border border-border bg-card">
-              <CardContent className="p-8 sm:p-12">
-                <div className="flex flex-col items-center text-center">
-                  <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full bg-red-50 text-red-500">
-                    <Heart className="h-7 w-7" />
-                  </div>
-                  <h2 className="text-2xl font-bold text-foreground text-balance">
-                    Fiscally Sponsored by Hack Club
-                  </h2>
-                  <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
-                    We are proud to be fiscally sponsored by Hack Club, a global
-                    nonprofit network of high school hackers and makers. This
-                    partnership ensures transparency, accountability, and
-                    sustainable growth as we expand our reach across New Jersey.
-                  </p>
-                  <a
-                    href="https://hackclub.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-6 inline-flex items-center gap-2 rounded-md border border-border bg-card px-5 py-2.5 text-sm font-medium text-foreground shadow-sm hover:bg-muted transition-colors"
-                  >
-                    Learn More About Hack Club
-                    <ExternalLink className="h-4 w-4" />
-                  </a>
+            <div className="rounded-2xl border border-white/15 bg-red-950 p-8 sm:p-12">
+              <div className="flex flex-col items-center text-center">
+                <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-white">
+                  <Heart className="h-7 w-7" />
                 </div>
-              </CardContent>
-            </Card>
+                <h2 className="text-2xl font-bold text-white text-balance">
+                  Fiscally Sponsored by Hack Club
+                </h2>
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-white/80">
+                  We are proud to be fiscally sponsored by Hack Club, a global
+                  nonprofit network of high school hackers and makers. This
+                  partnership ensures transparency, accountability, and
+                  sustainable growth as we expand our reach across New Jersey.
+                </p>
+                <a
+                  href="https://hackclub.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-bold text-white transition-colors duration-150 hover:bg-white/20"
+                >
+                  Learn More About Hack Club
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
