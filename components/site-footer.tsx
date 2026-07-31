@@ -1,4 +1,4 @@
-import Link from "next/link"
+﻿import Link from "next/link"
 import { Code, Mail, ExternalLink } from "lucide-react"
 
 const footerLinks = {
@@ -21,8 +21,8 @@ const footerLinks = {
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-muted">
-      <div className="mx-auto max-w-7xl px-6 py-12">
+    <footer className="border-t border-emerald-950/40 bg-[#081711] text-slate-300">
+      <div className="mx-auto max-w-6xl px-6 py-14">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           {/* Brand Column */}
           <div className="md:col-span-1">
@@ -30,19 +30,19 @@ export function SiteFooter() {
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
                 <Code className="h-5 w-5 text-primary-foreground" />
               </div>
-              <span className="text-lg font-bold tracking-tight text-foreground">
+              <span className="text-lg font-bold tracking-tight text-white">
                 NJCSL
               </span>
             </Link>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-4 text-sm leading-relaxed text-slate-400">
               Making ACSL participation accessible and affordable for students
               across New Jersey.
             </p>
-            <div className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
+            <div className="mt-4 flex items-center gap-2 text-sm text-slate-400">
               <Mail className="h-4 w-4" />
               <a
                 href="mailto:contact@njcsl.org"
-                className="hover:text-primary transition-colors"
+                className="hover:text-emerald-400 transition-colors"
               >
                 contact@njcsl.org
               </a>
@@ -51,7 +51,7 @@ export function SiteFooter() {
 
           {/* Organization Links */}
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">
+            <h3 className="text-xs font-bold uppercase tracking-widest text-emerald-400">
               Organization
             </h3>
             <ul className="mt-4 flex flex-col gap-3">
@@ -59,7 +59,7 @@ export function SiteFooter() {
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                    className="text-sm text-slate-400 hover:text-white transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -70,7 +70,7 @@ export function SiteFooter() {
 
           {/* Competition Links */}
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">
+            <h3 className="text-xs font-bold uppercase tracking-widest text-emerald-400">
               Competitions
             </h3>
             <ul className="mt-4 flex flex-col gap-3">
@@ -81,7 +81,7 @@ export function SiteFooter() {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary transition-colors"
+                      className="inline-flex items-center gap-1 text-sm text-slate-400 hover:text-white transition-colors"
                     >
                       {link.name}
                       <ExternalLink className="h-3 w-3" />
@@ -91,7 +91,7 @@ export function SiteFooter() {
                   <li key={link.name}>
                     <Link
                       href={link.href}
-                      className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                      className="text-sm text-slate-400 hover:text-white transition-colors"
                     >
                       {link.name}
                     </Link>
@@ -103,7 +103,7 @@ export function SiteFooter() {
 
           {/* External Links */}
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">
+            <h3 className="text-xs font-bold uppercase tracking-widest text-emerald-400">
               Resources
             </h3>
             <ul className="mt-4 flex flex-col gap-3">
@@ -113,7 +113,7 @@ export function SiteFooter() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary transition-colors"
+                    className="inline-flex items-center gap-1 text-sm text-slate-400 hover:text-white transition-colors"
                   >
                     {link.name}
                     <ExternalLink className="h-3 w-3" />
@@ -125,18 +125,18 @@ export function SiteFooter() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 md:flex-row">
-          <p className="text-sm text-muted-foreground">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 md:flex-row">
+          <p className="text-sm text-slate-500">
             &copy; {new Date().getFullYear()} New Jersey Computer Science League.
             All rights reserved.
           </p>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-slate-500">
             A 501(c)(3) non-profit fiscally sponsored by{" "}
             <a
               href="https://hackclub.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-foreground hover:text-primary transition-colors"
+              className="font-medium text-slate-300 hover:text-emerald-400 transition-colors"
             >
               Hack Club
             </a>

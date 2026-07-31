@@ -6,8 +6,9 @@ function Card({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card"
+      data-tilt
       className={cn(
-        "bg-card text-card-foreground flex flex-col gap-4 rounded-xl border py-5 shadow-sm",
+        "glass spotlight overflow-hidden text-card-foreground flex flex-col gap-4 rounded-2xl py-5",
         className
       )}
       {...props}

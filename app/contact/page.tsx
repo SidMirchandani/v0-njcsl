@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { Card, CardContent } from "@/components/ui/card"
+import { FloatingBits } from "@/components/floating-bits"
 import {
   Mail,
   School,
@@ -38,13 +39,24 @@ export default function ContactPage() {
   return (
     <>
       {/* Page Header */}
-      <section className="border-b border-border bg-muted/30 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-6">
+      <section className="relative overflow-hidden bg-primary pattern-dots-dark pattern-move-slow pt-32 pb-16 sm:pt-36 sm:pb-20">
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage: `radial-gradient(circle, #dbe5e0 1px, transparent 1px)`,
+            backgroundSize: "32px 32px",
+            maskImage: "linear-gradient(to bottom, black 30%, transparent 100%)",
+            WebkitMaskImage: "linear-gradient(to bottom, black 30%, transparent 100%)",
+          }}
+        />
+        <FloatingBits glyphs={["{ }", "</>", ";", "=>"]} tone="dark" />
+        <div className="relative mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-3xl text-center">
-            <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl text-balance">
+            <p className="eyebrow eyebrow-light justify-center mb-4">Contact</p>
+            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl text-balance">
               Get in Touch
             </h1>
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-4 text-lg leading-relaxed text-white/85">
               Whether you are a student looking to register or a school
               interested in partnering, we are here to help.
             </p>
@@ -53,13 +65,13 @@ export default function ContactPage() {
       </section>
 
       {/* Two Paths */}
-      <section className="bg-background py-20 sm:py-24">
+      <section className="pattern-dots-light py-20 sm:py-24">
         <div className="mx-auto max-w-5xl px-6">
           <div className="grid gap-8 md:grid-cols-2">
             {/* Student Registration */}
-            <Card className="border-2 border-primary/20 bg-card">
+            <Card className="glass-hover">
               <CardContent className="flex flex-col p-8">
-                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-secondary text-primary">
+                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-white/60 border border-emerald-600/15 text-primary">
                   <GraduationCap className="h-6 w-6" />
                 </div>
                 <h2 className="text-xl font-bold text-foreground">
@@ -89,7 +101,7 @@ export default function ContactPage() {
                     href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90 transition-colors"
+                    className="inline-flex items-center justify-center gap-2 glass-primary rounded-xl px-5 py-2.5 text-sm font-bold text-white"
                   >
                     <Zap className="h-4 w-4" />
                     Register Now
@@ -99,18 +111,18 @@ export default function ContactPage() {
             </Card>
 
             {/* School Partnership */}
-            <Card className="border border-border bg-card">
+            <Card className="glass-hover">
               <CardContent className="flex flex-col p-8">
-                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-secondary text-primary">
+                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-white/60 border border-emerald-600/15 text-primary">
                   <School className="h-6 w-6" />
                 </div>
                 <h2 className="text-xl font-bold text-foreground">
                   Partner as a School
                 </h2>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                  Interested in incorporating ACSL Elementary Division (for
-                  elementary schools) or Classroom Division (for middle schools)
-                  into your curriculum? We are here to help.
+                  Interested in incorporating ACSL into your curriculum? From
+                  Elementary through Senior Division, we support schools at
+                  every level. We are here to help.
                 </p>
                 <ul className="mt-4 flex flex-col gap-2 text-sm text-muted-foreground">
                   <li className="flex items-start gap-2">
@@ -129,7 +141,7 @@ export default function ContactPage() {
                 <div className="mt-6">
                   <a
                     href="mailto:contact@njcsl.org?subject=Interest in Joining NJCSL&body=Hello NJCSL Team,%0D%0A%0D%0AI am interested in incorporating ACSL exams into our school. Please connect me with your team to learn more about the process.%0D%0A%0D%0AThank you!"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-border bg-card px-5 py-2.5 text-sm font-medium text-foreground shadow-sm hover:bg-muted transition-colors"
+                    className="inline-flex w-full items-center justify-center gap-2 glass-btn rounded-xl px-5 py-2.5 text-sm font-bold text-foreground"
                   >
                     <Mail className="h-4 w-4" />
                     Email Us at contact@njcsl.org
@@ -142,13 +154,14 @@ export default function ContactPage() {
       </section>
 
       {/* Process for Schools */}
-      <section className="bg-muted/30 py-20 sm:py-24">
-        <div className="mx-auto max-w-5xl px-6">
+      <section className="relative overflow-hidden bg-primary pattern-grid-dark py-20 sm:py-24">
+        <FloatingBits glyphs={["1", "2", "3", "=>"]} tone="dark" />
+        <div className="relative mx-auto max-w-5xl px-6">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl text-balance">
+            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl text-balance">
               How School Partnerships Work
             </h2>
-            <p className="mt-3 text-base text-muted-foreground">
+            <p className="mt-3 text-base text-white/70">
               Getting started is simple. Here is what to expect after you reach
               out.
             </p>
@@ -159,8 +172,8 @@ export default function ContactPage() {
                 <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
                   {step.number}
                 </div>
-                <h3 className="font-semibold text-foreground">{step.title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">
+                <h3 className="font-semibold text-white">{step.title}</h3>
+                <p className="mt-1 text-sm text-white/70">
                   {step.description}
                 </p>
               </div>
@@ -170,7 +183,7 @@ export default function ContactPage() {
       </section>
 
       {/* Direct Contact */}
-      <section className="bg-background py-20 sm:py-24">
+      <section className="pattern-grid-light py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-xl text-center">
             <h2 className="text-2xl font-bold tracking-tight text-foreground text-balance">
@@ -180,7 +193,7 @@ export default function ContactPage() {
               Reach out to our team directly. We typically respond within 1-2
               business days.
             </p>
-            <div className="mt-6 inline-flex items-center gap-2 rounded-lg border border-border bg-muted/50 px-6 py-3">
+            <div className="mt-6 inline-flex items-center gap-2 glass rounded-xl px-6 py-3">
               <Mail className="h-5 w-5 text-primary" />
               <a
                 href="mailto:contact@njcsl.org"

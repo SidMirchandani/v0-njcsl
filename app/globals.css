@@ -5,23 +5,23 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #0f172a;
+  --foreground: #0b1c15;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #0b1c15;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
+  --popover-foreground: #0b1c15;
   --primary: #059669;
   --primary-foreground: #ffffff;
   --secondary: #f0fdf4;
   --secondary-foreground: #065f46;
-  --muted: #f8fafc;
-  --muted-foreground: #64748b;
+  --muted: #f6f8f7;
+  --muted-foreground: #5b6b64;
   --accent: #ecfdf5;
   --accent-foreground: #059669;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
+  --border: #e3e9e6;
+  --input: #e3e9e6;
   --ring: #10b981;
   --chart-1: #059669;
   --chart-2: #0ea5e9;
@@ -149,118 +149,223 @@ html {
   background: #94a3b8;
 }
 
-/* Animated gradient background */
-@keyframes gradient-shift {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-20px) rotate(3deg);
-  }
-}
-
-@keyframes float-delayed {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-15px) rotate(-2deg);
-  }
-}
-
-@keyframes pulse-glow {
-  0%, 100% {
-    opacity: 0.5;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.8;
-    transform: scale(1.05);
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-.animate-gradient {
-  background-size: 200% 200%;
-  animation: gradient-shift 8s ease infinite;
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.animate-float-delayed {
-  animation: float-delayed 7s ease-in-out infinite;
-  animation-delay: 1s;
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 3s ease-in-out infinite;
-}
-
-.animate-shimmer {
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-  background-size: 200% 100%;
-  animation: shimmer 2s infinite;
-}
-
-/* Glass morphism utilities */
+/* Liquid glass surfaces — flat, translucent, blurred. No drop shadows. */
 .glass {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(236, 253, 245, 0.75);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(5, 150, 105, 0.16);
 }
 
-.glass-strong {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(30px);
-  -webkit-backdrop-filter: blur(30px);
+.glass-hover {
+  transition: background 150ms ease, transform 200ms ease, border-color 150ms ease;
 }
 
-/* Gradient border effect */
-.gradient-border {
+.glass-hover:hover {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(5, 150, 105, 0.32);
+  transform: translateY(-2px) scale(1.005);
+}
+
+.glass-btn {
+  background: rgba(236, 253, 245, 0.7);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(5, 150, 105, 0.22);
+  transition: background 150ms ease, transform 150ms ease, border-color 150ms ease;
+}
+
+.glass-btn:hover {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(5, 150, 105, 0.4);
+  transform: translateY(-1px);
+}
+
+.glass-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.glass-primary {
+  background: rgba(5, 150, 105, 0.82);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.glass-primary:hover {
+  background: rgba(4, 120, 87, 0.92);
+  transform: translateY(-1px);
+}
+
+.glass-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Section background patterns — every band gets texture, never plain.
+   *-light = for white sections (faint emerald marks)
+   *-dark  = for deep emerald / black bands (faint white marks)
+   Add .pattern-move / .pattern-move-slow to animate. */
+.pattern-dots-light {
+  background-image: radial-gradient(rgba(5, 150, 105, 0.12) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.pattern-grid-light {
+  background-image:
+    linear-gradient(rgba(5, 150, 105, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(5, 150, 105, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.pattern-diag-light {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(5, 150, 105, 0.06) 0,
+    rgba(5, 150, 105, 0.06) 2px,
+    transparent 2px,
+    transparent 16px
+  );
+}
+
+.pattern-dots-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.pattern-grid-dark {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.pattern-diag-dark {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.07) 0,
+    rgba(255, 255, 255, 0.07) 2px,
+    transparent 2px,
+    transparent 16px
+  );
+}
+
+.pattern-move {
+  animation: pattern-pan 16s linear infinite;
+}
+
+.pattern-move-slow {
+  animation: pattern-pan 30s linear infinite;
+}
+
+@keyframes pattern-pan {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 104px 104px;
+  }
+}
+
+/* Floating decorative glyphs (FloatingBits) */
+.bit-bob {
+  animation: bit-bob 10s ease-in-out infinite;
+}
+
+@keyframes bit-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-18px);
+  }
+}
+
+/* Eyebrow variant for dark bands */
+.eyebrow-light {
+  color: #a7f3d0;
+}
+
+/* Soft ambient color blobs the glass blurs against — slowly drifting */
+.ambient-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  pointer-events: none;
+  animation: blob-drift 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes blob-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(50px, -40px) scale(1.1);
+  }
+  66% {
+    transform: translate(-40px, 30px) scale(0.92);
+  }
+}
+
+/* Cursor-following ambient glow (behind all content) */
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 560px;
+  height: 560px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.16), transparent 62%);
+  pointer-events: none;
+  z-index: -5;
+  will-change: transform;
+}
+
+/* Spotlight — an emerald sheen inside a surface that tracks the mouse
+   position and fades in by proximity, not just hover */
+.spotlight {
   position: relative;
-  background: white;
-  border-radius: 1.5rem;
 }
 
-.gradient-border::before {
+.spotlight::before {
   content: "";
   position: absolute;
-  inset: -2px;
-  background: linear-gradient(135deg, #059669, #10b981, #34d399, #059669);
+  inset: 0;
   border-radius: inherit;
-  z-index: -1;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    280px circle at var(--sx, 50%) var(--sy, 50%),
+    rgba(5, 150, 105, 0.16),
+    transparent 65%
+  );
+  opacity: var(--so, 0);
+  transition: opacity 200ms ease;
+  pointer-events: none;
 }
 
-.gradient-border:hover::before {
-  opacity: 1;
+/* Mouse-tilt surfaces */
+[data-tilt] {
+  transition: transform 180ms ease-out;
+  will-change: transform;
 }
 
-/* Glow effects */
-.glow-primary {
-  box-shadow: 0 0 40px rgba(5, 150, 105, 0.15);
+@media (pointer: coarse) {
+  .cursor-glow,
+  .spotlight::before {
+    display: none;
+  }
 }
 
-.glow-primary-strong {
-  box-shadow: 0 0 60px rgba(5, 150, 105, 0.25);
+/* Eyebrow label above section headings */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
 }
