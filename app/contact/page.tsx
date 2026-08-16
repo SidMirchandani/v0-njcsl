@@ -121,7 +121,7 @@ export default function ContactPage() {
                 </h2>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                   Interested in incorporating ACSL into your curriculum? From
-                  Elementary through Senior Division, we support schools at
+                  Elementary through Intermediate Division, we support schools at
                   every level. We are here to help.
                 </p>
                 <ul className="mt-4 flex flex-col gap-2 text-sm text-muted-foreground">

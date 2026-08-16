@@ -202,6 +202,30 @@ html {
   transform: translateY(0) scale(0.98);
 }
 
+/* Dark glass — the same material for cards sitting on the deep emerald and
+   black bands, where the mint surface washes out to grey. Declared after
+   .glass so it overrides when both are present (e.g. on <Card>). */
+.glass-dark {
+  background: rgba(6, 24, 18, 0.5);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.glass-dark.glass-hover:hover {
+  background: rgba(6, 24, 18, 0.66);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* Spotlight sheen for dark surfaces — white instead of emerald */
+.spotlight-dark::before {
+  background: radial-gradient(
+    280px circle at var(--sx, 50%) var(--sy, 50%),
+    rgba(255, 255, 255, 0.14),
+    transparent 65%
+  );
+}
+
 /* Section background patterns — every band gets texture, never plain.
    *-light = for white sections (faint emerald marks)
    *-dark  = for deep emerald / black bands (faint white marks)

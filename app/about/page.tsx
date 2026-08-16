@@ -7,6 +7,8 @@ import {
   Target,
   Users,
   ExternalLink,
+  Medal,
+  Trophy,
 } from "lucide-react"
 
 export const metadata: Metadata = {
@@ -38,6 +40,27 @@ const founders = [
     name: "Ansh Shah",
     role: "Co-Founder & Vice President",
     subtitle: "John P. Stevens High School",
+  },
+]
+
+const lastYearResults = [
+  {
+    icon: Users,
+    value: "2",
+    label: "Teams Fielded",
+    detail: "Competing across our first full ACSL season",
+  },
+  {
+    icon: Trophy,
+    value: "6",
+    label: "Finalists",
+    detail: "Advanced to the ACSL Finals round",
+  },
+  {
+    icon: Medal,
+    value: "1",
+    label: "Gold Medalist",
+    detail: "Top honors at the ACSL Finals",
   },
 ]
 
@@ -99,8 +122,8 @@ export default function AboutPage() {
               <p className="mt-4 text-base leading-relaxed text-muted-foreground">
                 The New Jersey Computer Science League (NJCSL) was founded to
                 bridge the gap in access to competitive computer science
-                education. We offer all five ACSL divisions — Elementary,
-                Classroom, Junior, Intermediate, and Senior — making
+                education. We offer four ACSL divisions — Elementary,
+                Classroom, Junior, and Intermediate — making
                 participation accessible and free for students from elementary
                 school through high school.
               </p>
@@ -115,7 +138,7 @@ export default function AboutPage() {
               {[
                 {
                   icon: Target,
-                  value: "5",
+                  value: "4",
                   label: "ACSL divisions",
                 },
                 {
@@ -163,8 +186,8 @@ export default function AboutPage() {
               science competition that challenges students with problems in
               computer science topics including algorithms, data structures, and
               programming. NJCSL brings ACSL competitions to New Jersey students
-              through all five divisions — Elementary, Classroom, Junior,
-              Intermediate, and Senior.
+              through four divisions — Elementary, Classroom, Junior, and
+              Intermediate.
             </p>
             <a
               href="https://www.acsl.org"
@@ -175,6 +198,49 @@ export default function AboutPage() {
               Visit ACSL Official Website
               <ExternalLink className="h-4 w-4" />
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Last Year */}
+      <section className="relative overflow-hidden bg-[#0b0f0e] pattern-diag-dark pattern-move py-20 sm:py-24">
+        <FloatingBits glyphs={["★", "01", "{ }", "=>"]} tone="dark" />
+        <div className="relative mx-auto max-w-6xl px-6">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="eyebrow eyebrow-light justify-center mb-4">Last Year</p>
+            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl text-balance">
+              Our First Season in Numbers
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-white/70">
+              In our inaugural year, NJCSL students proved what access can do.
+              Two teams took on the American Computer Science League — and six of
+              our students went all the way to the Finals, with one bringing home
+              a gold medal.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-5 sm:grid-cols-3">
+            {lastYearResults.map((result) => (
+              <Card
+                key={result.label}
+                className="glass-dark glass-hover spotlight-dark"
+              >
+                <CardContent className="p-8 text-center">
+                  <div className="mx-auto mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 border border-white/20 text-white">
+                    <result.icon className="h-6 w-6" />
+                  </div>
+                  <span className="block text-4xl font-bold tracking-tight text-white tabular-nums">
+                    {result.value}
+                  </span>
+                  <p className="mt-1 text-sm font-bold text-white">
+                    {result.label}
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-white/70">
+                    {result.detail}
+                  </p>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
       </section>

@@ -25,7 +25,7 @@ const FEATURES = [
     icon: BookOpen,
     title: "Study Materials",
     description:
-      "Comprehensive study materials and resources for every ACSL division, from Elementary through Senior.",
+      "Comprehensive study materials and resources for every ACSL division, from Elementary through Intermediate.",
     href: "/resources",
     bg: "#047857",
   },
@@ -67,7 +67,7 @@ export function WhyChooseScroller() {
     <section
       ref={trackRef}
       className="relative"
-      style={{ height: `${FEATURES.length * 100}vh` }}
+      style={{ height: `${50 + FEATURES.length * 50}vh` }}
     >
       <div
         className="sticky top-0 flex h-screen items-center overflow-hidden transition-[background-color] duration-700"
@@ -118,18 +118,18 @@ export function WhyChooseScroller() {
               >
                 <div
                   data-tilt
-                  className="glass spotlight overflow-hidden rounded-2xl p-10"
+                  className="glass-dark glass-hover spotlight spotlight-dark overflow-hidden rounded-2xl p-10"
                 >
-                  <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-xl bg-white/70 text-primary border border-emerald-600/15">
+                  <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-xl bg-white/10 text-white border border-white/20">
                     <feature.icon className="h-7 w-7" />
                   </div>
-                  <h3 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors duration-150">
+                  <h3 className="text-2xl font-bold text-white transition-colors duration-150">
                     {feature.title}
                   </h3>
-                  <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+                  <p className="mt-3 text-base leading-relaxed text-white/75">
                     {feature.description}
                   </p>
-                  <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                  <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-200 group-hover:text-white transition-colors duration-150">
                     Learn more
                     <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform duration-150" />
                   </div>

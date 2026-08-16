@@ -9,7 +9,6 @@ import {
   Heart,
   ExternalLink,
   Code2,
-  GraduationCap,
 } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { DotField } from "@/components/dot-field"
@@ -17,7 +16,7 @@ import { FloatingBits } from "@/components/floating-bits"
 import { WhyChooseScroller } from "@/components/why-choose-scroller"
 
 const stats = [
-  { label: "ACSL Divisions", value: "5" },
+  { label: "ACSL Divisions", value: "4" },
   { label: "Cost per Student", value: "Free" },
   { label: "NJ-Based", value: "100%" },
   { label: "Non-Profit", value: "501(c)(3)" },
@@ -158,8 +157,8 @@ export default function HomePage() {
               </p>
               <p className="mt-4 text-base leading-relaxed text-muted-foreground">
                 NJCSL brings these competitions to New Jersey students through
-                five divisions — Elementary, Classroom, Junior, Intermediate, and
-                Senior — completely free of charge.
+                four divisions — Elementary, Classroom, Junior, and
+                Intermediate — completely free of charge.
               </p>
             </div>
             <div data-tilt className="glass glass-hover spotlight rounded-2xl p-8 flex flex-col gap-5">
@@ -183,11 +182,6 @@ export default function HomePage() {
                   icon: Code2,
                   label: "Intermediate Division",
                   desc: "For high school students building their skills",
-                },
-                {
-                  icon: GraduationCap,
-                  label: "Senior Division",
-                  desc: "For experienced high school programmers",
                 },
               ].map((item) => (
                 <div key={item.label} className="flex items-start gap-4">

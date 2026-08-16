@@ -5,7 +5,6 @@ import { FloatingBits } from "@/components/floating-bits"
 import { DotField } from "@/components/dot-field"
 import {
   BookOpen,
-  Trophy,
   GraduationCap,
   ExternalLink,
   ArrowRight,
@@ -17,7 +16,7 @@ import {
 export const metadata: Metadata = {
   title: "Resources",
   description:
-    "Access ACSL study materials, practice contests, and preparation resources for all five divisions — Elementary, Classroom, Junior, Intermediate, and Senior.",
+    "Access ACSL study materials, practice contests, and preparation resources for all four divisions — Elementary, Classroom, Junior, and Intermediate.",
 }
 
 const contestNumbers = [1, 2, 3, 4]
@@ -163,33 +162,6 @@ export default function ResourcesPage() {
                 </CardContent>
               </Card>
             ))}
-
-            {/* Senior Division — no public sample contests */}
-            <Card className="glass-hover md:col-span-2">
-              <CardContent className="flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/60 border border-emerald-600/15 text-primary">
-                  <Trophy className="h-5 w-5" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="font-semibold text-foreground">
-                    Senior Division
-                  </h3>
-                  <p className="text-xs text-muted-foreground">
-                    For experienced high school programmers — prepare with the
-                    official ACSL study materials and prior-year problems.
-                  </p>
-                </div>
-                <a
-                  href="https://www.acsl.org/get-started/study-materials"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 glass-btn rounded-xl px-5 py-2.5 text-sm font-bold text-foreground"
-                >
-                  Study Materials
-                  <ExternalLink className="h-4 w-4" />
-                </a>
-              </CardContent>
-            </Card>
           </div>
 
           {/* CTA */}
