@@ -14,10 +14,11 @@ import { Card, CardContent } from "@/components/ui/card"
 import { DotField } from "@/components/dot-field"
 import { FloatingBits } from "@/components/floating-bits"
 import { WhyChooseScroller } from "@/components/why-choose-scroller"
+import { DonateEmbed } from "@/components/donate-embed"
 
 const stats = [
   { label: "ACSL Divisions", value: "4" },
-  { label: "Cost per Student", value: "Free" },
+  { label: "Finalists Last Season", value: "6" },
   { label: "NJ-Based", value: "100%" },
   { label: "Non-Profit", value: "501(c)(3)" },
 ]
@@ -55,8 +56,9 @@ export default function HomePage() {
 
               {/* Subtitle */}
               <p className="mt-6 text-lg leading-relaxed text-muted-foreground max-w-xl">
-                Making ACSL participation accessible and free for elementary,
-                middle, and high school students across New Jersey.
+                Competitive computer science for elementary, middle, and high
+                school students across New Jersey — open to everyone, wherever
+                they go to school.
               </p>
 
               {/* CTA buttons */}
@@ -158,7 +160,7 @@ export default function HomePage() {
               <p className="mt-4 text-base leading-relaxed text-muted-foreground">
                 NJCSL brings these competitions to New Jersey students through
                 four divisions — Elementary, Classroom, Junior, and
-                Intermediate — completely free of charge.
+                Intermediate — each matched to a different level of experience.
               </p>
             </div>
             <div data-tilt className="glass glass-hover spotlight rounded-2xl p-8 flex flex-col gap-5">
@@ -212,20 +214,21 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-6xl px-6">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
             <div>
-              <p className="eyebrow mb-4">Pricing</p>
+              <p className="eyebrow mb-4">What It Costs</p>
               <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance leading-tight">
-                Free for All Students
+                What You Get When You Join
               </h2>
               <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-                No school affiliation required. Individual students can sign up
-                directly at no cost — forever.
+                Every student gets the full season — four contests, the study
+                materials to prepare, and a shot at the Finals. No school
+                affiliation required.
               </p>
               <ul className="mt-8 space-y-3.5">
                 {[
-                  "Full ACSL competition access",
-                  "Study materials included",
-                  "No school affiliation needed",
-                  "Completely free to join",
+                  "All four ACSL contests plus the Finals",
+                  "Official study materials and practice contests",
+                  "A division matched to your grade and experience",
+                  "Contest-day support from the NJCSL team",
                 ].map((item) => (
                   <li
                     key={item}
@@ -307,6 +310,53 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Support / Donate */}
+      <section className="relative overflow-hidden bg-[#0b0f0e] pattern-diag-dark pattern-move py-24 sm:py-28">
+        <DotField rgb="255, 255, 255" baseAlpha={0.05} />
+        <FloatingBits glyphs={["♥", "$", "01", "{ }"]} tone="dark" />
+        <div className="relative mx-auto max-w-6xl px-6">
+          <div className="grid gap-12 lg:grid-cols-[0.85fr_1fr] lg:items-center">
+            <div>
+              <p className="eyebrow eyebrow-light mb-4">Support NJCSL</p>
+              <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl text-balance leading-tight">
+                Students Compete Because People Give
+              </h2>
+              <p className="mt-5 text-base leading-relaxed text-white/75">
+                Entry fees, study materials, and contest-day costs are covered by
+                donations — not by the students who show up to compete. NJCSL is
+                a 501(c)(3), so every gift is tax-deductible.
+              </p>
+              <ul className="mt-8 space-y-3.5">
+                {[
+                  "Covers ACSL entry fees for New Jersey students",
+                  "Funds study materials across all four divisions",
+                  "Run by students and volunteers — no payroll",
+                ].map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-center gap-3 text-sm text-white/85"
+                  >
+                    <CheckCircle className="h-4 w-4 flex-shrink-0 text-emerald-300" />
+                    <span className="font-medium">{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8">
+                <Link
+                  href="/support"
+                  className="group inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-md transition-colors duration-150 hover:bg-white/20"
+                >
+                  More ways to support us
+                  <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+                </Link>
+              </div>
+            </div>
+
+            <DonateEmbed tone="dark" />
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="relative overflow-hidden bg-primary pattern-diag-dark pattern-move py-24 sm:py-28">
         <FloatingBits glyphs={["→", "</>", "{ }", ";"]} tone="dark" />
@@ -315,8 +365,8 @@ export default function HomePage() {
             Ready to Start Your Journey?
           </h2>
           <p className="mt-5 text-base leading-relaxed text-white/85 max-w-xl mx-auto">
-            Join hundreds of New Jersey students competing in ACSL at no cost.
-            Register today and start your computer science journey.
+            Join hundreds of New Jersey students competing in ACSL. Registration
+            for the 2025&ndash;2026 season is open now.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <a
@@ -325,7 +375,7 @@ export default function HomePage() {
               rel="noopener noreferrer"
               className="group inline-flex items-center justify-center gap-2 rounded-xl bg-white/90 backdrop-blur-md border border-white px-8 py-3.5 text-sm font-bold text-primary hover:bg-white hover:-translate-y-px active:translate-y-0 active:scale-[0.98] transition-all duration-150"
             >
-              Register Now — It&apos;s Free
+              Register for the Season
               <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform duration-150" />
             </a>
             <Link

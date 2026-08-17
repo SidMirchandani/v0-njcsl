@@ -1,7 +1,9 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { Card, CardContent } from "@/components/ui/card"
 import { FloatingBits } from "@/components/floating-bits"
 import {
+  ArrowRight,
   GraduationCap,
   Heart,
   Target,
@@ -123,9 +125,9 @@ export default function AboutPage() {
                 The New Jersey Computer Science League (NJCSL) was founded to
                 bridge the gap in access to competitive computer science
                 education. We offer four ACSL divisions — Elementary,
-                Classroom, Junior, and Intermediate — making
-                participation accessible and free for students from elementary
-                school through high school.
+                Classroom, Junior, and Intermediate — so students from
+                elementary school through high school can compete at a level
+                that fits them.
               </p>
               <p className="mt-4 text-base leading-relaxed text-muted-foreground">
                 We believe every student, regardless of their financial
@@ -148,8 +150,8 @@ export default function AboutPage() {
                 },
                 {
                   icon: GraduationCap,
-                  value: "$0",
-                  label: "School integration",
+                  value: "K–12",
+                  label: "Grades welcome",
                 },
                 {
                   icon: Users,
@@ -404,6 +406,41 @@ export default function AboutPage() {
                 </a>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Support Our Mission */}
+      <section className="relative overflow-hidden pattern-diag-light py-20 sm:py-24">
+        <FloatingBits glyphs={["♥", "$", "{ }"]} tone="light" />
+        <div className="relative mx-auto max-w-3xl px-6 text-center">
+          <p className="eyebrow justify-center mb-4">Support Our Mission</p>
+          <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl text-balance leading-tight">
+            Help Us Reach the Next Class
+          </h2>
+          <p className="mt-5 text-base leading-relaxed text-muted-foreground">
+            Donations run through HCB, Hack Club&apos;s non-profit finance
+            platform, and go straight to the season — entry fees, study
+            materials, and the costs of bringing ACSL to more New Jersey
+            classrooms. Gifts are tax-deductible.
+          </p>
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Link
+              href="/support"
+              className="glass-primary group inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-bold text-white"
+            >
+              Support NJCSL
+              <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+            </Link>
+            <a
+              href="https://hcb.hackclub.com/njcsl"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass-btn group inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-bold text-foreground"
+            >
+              View Our Public Ledger
+              <ExternalLink className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
           </div>
         </div>
       </section>

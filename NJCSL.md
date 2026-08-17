@@ -2,7 +2,7 @@
 
 **North-star doc.** Single source of truth for what this project is and how it's built. Code wins over this doc on any conflict — fix the doc when they disagree.
 
-**AS-BUILT:** v4.1 era (commit `03a9a07`) + pending working-tree changes (Senior Division removal, About "Last Year" section) — 2026-08-16.
+**AS-BUILT:** v4.2 (commit `df6ead6`) + pending working-tree changes (Support page, HCB donate embed, copy pivot) — 2026-08-16.
 
 ## What it is
 
@@ -17,20 +17,23 @@ Live at [njcsl.org](https://njcsl.org), deployed on Vercel from this repo (`SidM
 - **Next.js 14.2.16** (App Router, RSC) + **TypeScript** + **React 18**. All routes are statically prerendered.
 - **Tailwind CSS v4** (CSS-based config — no `tailwind.config.js`; tokens live in `app/globals.css`), Inter via `next/font/google`, hardcoded light mode (`className="light"` on `<html>`).
 - **shadcn/ui** (new-york) + Radix primitives in `components/ui/`, Lucide icons, `cn()` in `lib/utils.ts`.
-- **No data layer** — all content (team, schedule, resources, stats) is hardcoded in page components. External links only: Google Forms (registration), acsl.org (study materials), HackerRank (contest platform), Hack Club (partner).
+- **No data layer** — all content (team, schedule, resources, stats) is hardcoded in page components. External links only: Google Forms (registration), acsl.org (study materials), HackerRank (contest platform), Hack Club (partner/fiscal sponsor).
+- **One third-party embed:** the HCB (Hack Club Bank) donation form, iframed on `/support` and the homepage. `DONATE_URL` is exported from `components/donate-embed.tsx` — import it rather than re-typing the URL. The public ledger lives at `hcb.hackclub.com/njcsl`.
 
 ### Structure
 
 ```
 app/
   layout.tsx            # Root layout: header/footer, ambient blobs, InteractiveEffects
-  page.tsx              # Homepage (stats, divisions, WhyChooseScroller, partners)
+  page.tsx              # Homepage (stats, divisions, WhyChooseScroller, donate, partners)
   globals.css           # Tokens, glass system, patterns, animations
-  about/page.tsx        # Mission, "Last Year" results, team
+  about/page.tsx        # Mission, "Last Year" results, team, support CTA
   schedule/page.tsx     # Competition schedule
   resources/page.tsx    # Study materials + sample contests per division
   contact/page.tsx      # Contact and registration info
+  support/page.tsx      # Donate: impact, embedded HCB form, public ledger, other ways to help
 components/
+  donate-embed.tsx      # HCB donation iframe in a framed panel + DONATE_URL export
   site-header.tsx       # Fixed glass pill nav (client). Mobile menu is a SIBLING of
                         # <header>, not a child — a parent backdrop-filter would
                         # create a backdrop root and break the menu's own blur.
@@ -64,5 +67,6 @@ House scheme: commit labels `NJCSL v<MAJOR>.<MINOR>: <Type>: <Text>`; minor bump
 
 ## Changelog (locked decisions)
 
-- **2026-08-16 — v4.1 + pending:** Adopted the glass/motion visual system (why: the flat v4 design read as static; motion + glass gives depth while keeping the emerald palette). Dropped the Senior Division sitewide, 5 → 4 divisions (why: league no longer fields it). Added About "Last Year in Numbers" (2 teams, 6 finalists, 1 gold medalist). Mobile menu moved outside `<header>` to fix backdrop-blur nesting. `.claude/` gitignored.
+- **2026-08-16 — pending (Support):** Added `/support` and a homepage donate band, both embedding the HCB donation form. Chose an iframe over a link-out because the donation should start without leaving the site; the embed always offers an "open in new tab" escape and a fallback link, since third-party-cookie blocking can break in-frame flows. **Scrolling lives in our own wrapper, not the iframe** (iOS Safari mishandles touch-scroll on a fixed-height cross-origin frame), so the frame is sized taller than the form needs and the wrapper clips. Frame height is measured from our own width because HCB sends no resize message. Homepage copy pivoted from "free for students" to "funded by donors" — the league is still free to enter, but the ask now has to land too.
+- **2026-08-16 — v4.1 + v4.2:** Adopted the glass/motion visual system (why: the flat v4 design read as static; motion + glass gives depth while keeping the emerald palette). Dropped the Senior Division sitewide, 5 → 4 divisions (why: league no longer fields it). Added About "Last Year in Numbers" (2 teams, 6 finalists, 1 gold medalist). Mobile menu moved outside `<header>` to fix backdrop-blur nesting. `.claude/` gitignored.
 - **Earlier (v4):** Solid colors, strong borders, no shadows; multi-page layout established under v0.dev sync.

@@ -5,6 +5,7 @@ const footerLinks = {
   organization: [
     { name: "About Us", href: "/about" },
     { name: "Our Team", href: "/about#team" },
+    { name: "Support Us", href: "/support" },
     { name: "Contact", href: "/contact" },
   ],
   competitions: [
@@ -14,6 +15,7 @@ const footerLinks = {
   ],
   external: [
     { name: "ACSL Official Site", href: "https://www.acsl.org", external: true },
+    { name: "Donate on HCB", href: "https://hcb.hackclub.com/donations/start/njcsl", external: true },
     { name: "Hack Club", href: "https://hackclub.com", external: true },
     { name: "HackerRank", href: "https://www.hackerrank.com", external: true },
   ],

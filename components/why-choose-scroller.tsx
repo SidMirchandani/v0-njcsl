@@ -17,7 +17,7 @@ const FEATURES = [
     icon: DollarSign,
     title: "Free Access",
     description:
-      "Participate in ACSL competitions at no cost. We believe financial barriers should never prevent students from competing.",
+      "We cover the entry fees so a student's budget never decides whether they get to compete.",
     href: "/schedule",
     bg: "#059669",
   },
