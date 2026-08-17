@@ -11,9 +11,11 @@ const navigation = [
   { name: "About", href: "/about" },
   { name: "Schedule", href: "/schedule" },
   { name: "Resources", href: "/resources" },
-  { name: "Support", href: "/support" },
   { name: "Contact", href: "/contact" },
 ]
+
+// Sits with the CTA rather than the nav — it's an action, not a section.
+const support = { name: "Support", href: "/support" }
 
 export function SiteHeader() {
   const pathname = usePathname()
@@ -35,13 +37,13 @@ export function SiteHeader() {
           className={cn(
             "pointer-events-auto w-full rounded-2xl border backdrop-blur-2xl backdrop-saturate-150 transition-all duration-300",
             scrolled
-              ? "border-emerald-700/20 bg-white/70"
-              : "border-emerald-700/15 bg-white/50"
+              ? "border-emerald-700/20 bg-white/92"
+              : "border-emerald-700/15 bg-white/85"
           )}
         >
           <div className="flex h-14 items-center gap-1 px-2">
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-2.5 group px-3">
+            <Link href="/" className="flex items-center gap-2.5 group px-2 sm:px-3">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white transition-all duration-200 group-hover:scale-105">
                 <Code className="h-4 w-4" />
               </div>
@@ -78,18 +80,33 @@ export function SiteHeader() {
             <div className="h-5 w-px bg-emerald-700/15 mx-2 hidden lg:block" />
 
             {/* CTA + Mobile Toggle */}
-            <div className="flex items-center gap-2 px-1">
+            <div className="flex items-center gap-1 sm:gap-2 px-1">
+              {/* Support and Register ride along even in the collapsed bar. The
+                  only width that cannot seat them is below ~360px, where the
+                  pill would outgrow the screen — there, Support falls back to
+                  the hamburger menu. */}
+              <Link
+                href={support.href}
+                className={cn(
+                  "inline-flex max-[359px]:hidden items-center justify-center rounded-xl px-2.5 py-2 text-sm font-bold transition-all duration-200 sm:px-4",
+                  pathname === support.href
+                    ? "text-primary bg-accent"
+                    : "text-primary hover:bg-emerald-50"
+                )}
+              >
+                {support.name}
+              </Link>
               <a
                 href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="glass-primary hidden sm:inline-flex items-center justify-center gap-1.5 rounded-xl px-5 py-2 text-sm font-bold text-white"
+                className="glass-primary inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-bold text-white sm:px-5"
               >
                 Register
               </a>
               <button
                 type="button"
-                className="lg:hidden inline-flex items-center justify-center rounded-xl p-2 text-slate-500 hover:text-foreground hover:bg-slate-100 transition-all duration-200"
+                className="lg:hidden inline-flex items-center justify-center rounded-xl p-1.5 sm:p-2 text-slate-500 hover:text-foreground hover:bg-slate-100 transition-all duration-200"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label="Toggle menu"
               >
@@ -108,7 +125,7 @@ export function SiteHeader() {
             with nothing behind it to blur. */}
         <div
           className={cn(
-            "lg:hidden absolute top-full mt-2 left-0 right-0 overflow-hidden rounded-2xl border border-emerald-700/20 bg-white/60 backdrop-blur-2xl backdrop-saturate-150 transition-all duration-200 origin-top",
+            "lg:hidden absolute top-full mt-2 left-0 right-0 overflow-hidden rounded-2xl border border-emerald-700/20 bg-white/90 backdrop-blur-2xl backdrop-saturate-150 transition-all duration-200 origin-top",
             mobileMenuOpen
               ? "pointer-events-auto opacity-100 scale-100 translate-y-0"
               : "opacity-0 scale-95 -translate-y-2 pointer-events-none"
@@ -130,6 +147,18 @@ export function SiteHeader() {
                 {item.name}
               </Link>
             ))}
+            <Link
+              href={support.href}
+              onClick={() => setMobileMenuOpen(false)}
+              className={cn(
+                "px-4 py-3 text-sm font-bold rounded-xl transition-all duration-200",
+                pathname === support.href
+                  ? "text-primary bg-accent"
+                  : "text-primary hover:bg-emerald-50"
+              )}
+            >
+              {support.name}
+            </Link>
             <div className="h-px bg-emerald-700/10 my-1.5 mx-2" />
             <a
               href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
