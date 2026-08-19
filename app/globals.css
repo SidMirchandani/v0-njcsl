@@ -158,12 +158,13 @@ html {
 }
 
 .glass-hover {
-  transition: background 150ms ease, transform 200ms ease, border-color 150ms ease;
+  transition: transform 200ms ease;
 }
 
+/* Hover lifts the card and nothing else — no tint shift, no border shift.
+   The colour stays put; the cursor-proximity edge light (.spotlight) is what
+   responds. */
 .glass-hover:hover {
-  background: rgba(255, 255, 255, 0.88);
-  border-color: rgba(5, 150, 105, 0.32);
   transform: translateY(-2px) scale(1.005);
 }
 
@@ -210,20 +211,6 @@ html {
   backdrop-filter: blur(24px) saturate(140%);
   -webkit-backdrop-filter: blur(24px) saturate(140%);
   border: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.glass-dark.glass-hover:hover {
-  background: rgba(6, 24, 18, 0.66);
-  border-color: rgba(255, 255, 255, 0.28);
-}
-
-/* Spotlight sheen for dark surfaces — white instead of emerald */
-.spotlight-dark::before {
-  background: radial-gradient(
-    280px circle at var(--sx, 50%) var(--sy, 50%),
-    rgba(255, 255, 255, 0.14),
-    transparent 65%
-  );
 }
 
 /* Section background patterns — every band gets texture, never plain.
@@ -348,25 +335,53 @@ html {
   will-change: transform;
 }
 
-/* Spotlight — an emerald sheen inside a surface that tracks the mouse
-   position and fades in by proximity, not just hover */
+/* Spotlight — a surface whose edge lights up toward the mouse, fading in by
+   proximity rather than on hover */
 .spotlight {
   position: relative;
 }
 
+/* Cursor-proximity edge light: a 2px inner ring whose brightness is a
+   radial gradient centred on the cursor, so only the stretch of edge nearest
+   the pointer lights up. The two masks XOR to leave just the ring — a border
+   cannot take a gradient directly. */
 .spotlight::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
+  padding: 2px;
   background: radial-gradient(
-    280px circle at var(--sx, 50%) var(--sy, 50%),
-    rgba(5, 150, 105, 0.16),
-    transparent 65%
+    240px circle at var(--sx, 50%) var(--sy, 50%),
+    rgba(5, 150, 105, 0.95),
+    rgba(5, 150, 105, 0.25) 45%,
+    transparent 72%
   );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  /* Bleeds a little light off the lit stretch of edge, so it glows rather
+     than just drawing a brighter border. */
+  filter: drop-shadow(0 0 6px rgba(5, 150, 105, 0.5));
   opacity: var(--so, 0);
   transition: opacity 200ms ease;
   pointer-events: none;
+}
+
+/* Declared after the light rule so it wins on cards carrying both. */
+.spotlight-dark::before {
+  background: radial-gradient(
+    240px circle at var(--sx, 50%) var(--sy, 50%),
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0.3) 45%,
+    transparent 72%
+  );
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.45));
 }
 
 /* Mouse-tilt surfaces */
