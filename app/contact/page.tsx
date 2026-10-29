@@ -98,7 +98,7 @@ export default function ContactPage() {
                 </ul>
                 <div className="mt-6 flex flex-col gap-3">
                   <a
-                    href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
+                    href="https://forms.gle/hv5LPPbVb1rhn7kt5"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 glass-primary rounded-xl px-5 py-2.5 text-sm font-bold text-white"

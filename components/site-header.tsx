@@ -97,7 +97,7 @@ export function SiteHeader() {
                 {support.name}
               </Link>
               <a
-                href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
+                href="https://forms.gle/hv5LPPbVb1rhn7kt5"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="glass-primary inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-bold text-white sm:px-5"
@@ -161,7 +161,7 @@ export function SiteHeader() {
             </Link>
             <div className="h-px bg-emerald-700/10 my-1.5 mx-2" />
             <a
-              href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
+              href="https://forms.gle/hv5LPPbVb1rhn7kt5"
               target="_blank"
               rel="noopener noreferrer"
               className="glass-primary inline-flex items-center justify-center rounded-xl px-4 py-3 text-sm font-bold text-white"

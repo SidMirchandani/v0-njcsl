@@ -24,7 +24,7 @@ const stats = [
 ]
 
 const REGISTER_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
+  "https://forms.gle/hv5LPPbVb1rhn7kt5"
 
 export default function HomePage() {
   return (

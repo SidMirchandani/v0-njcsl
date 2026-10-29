@@ -153,7 +153,7 @@ export default function SchedulePage() {
             </p>
             <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
-                href="https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform"
+                href="https://forms.gle/hv5LPPbVb1rhn7kt5"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 glass-primary rounded-xl px-5 py-2.5 text-sm font-bold text-white"

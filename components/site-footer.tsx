@@ -11,7 +11,7 @@ const footerLinks = {
   competitions: [
     { name: "Schedule", href: "/schedule" },
     { name: "Resources", href: "/resources" },
-    { name: "Register", href: "https://docs.google.com/forms/d/e/1FAIpQLSf5jS6OQrTV8mUDlqppduq6JFW0BSeOHY8JzM9XPWLgvTU5cw/viewform", external: true },
+    { name: "Register", href: "https://forms.gle/hv5LPPbVb1rhn7kt5", external: true },
   ],
   external: [
     { name: "ACSL Official Site", href: "https://www.acsl.org", external: true },
