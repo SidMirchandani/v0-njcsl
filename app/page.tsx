@@ -366,7 +366,7 @@ export default function HomePage() {
           </h2>
           <p className="mt-5 text-base leading-relaxed text-white/85 max-w-xl mx-auto">
             Join hundreds of New Jersey students competing in ACSL. Registration
-            for the 2025&ndash;2026 season is open now.
+            for the 2026&ndash;27 season is open now.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <a
