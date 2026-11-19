@@ -54,11 +54,16 @@ const season = [
   { event: "Finals", window: "May 29", highlight: true },
 ]
 
-const included = [
-  "All four ACSL contests plus the Finals",
-  "Official study materials and practice contests",
-  "A division matched to your grade and experience",
-  "Contest-day support from the NJCSL team",
+/* `note` is the aside ACSL charges for separately, set apart from what NJCSL
+   itself covers. */
+const included: { text: string; note?: string }[] = [
+  {
+    text: "All four ACSL contests",
+    note: "+$35 direct payment to ACSL for participation in finals",
+  },
+  { text: "Official study materials and practice contests" },
+  { text: "A division matched to your grade and experience" },
+  { text: "Contest-day support from the NJCSL team" },
 ]
 
 export default function HomePage() {
@@ -285,7 +290,7 @@ export default function HomePage() {
             <ul className="flex flex-col gap-px overflow-hidden rounded-2xl border border-border bg-border">
               {included.map((item) => (
                 <li
-                  key={item}
+                  key={item.text}
                   data-reveal
                   data-reveal-group="included"
                   className="flex items-start gap-4 bg-white px-7 py-6"
@@ -295,7 +300,15 @@ export default function HomePage() {
                     strokeWidth={2.5}
                   />
                   <span className="text-sm leading-relaxed text-foreground">
-                    {item}
+                    {item.text}
+                    {item.note && (
+                      <>
+                        {" "}
+                        <span className="italic text-primary">
+                          ({item.note})
+                        </span>
+                      </>
+                    )}
                   </span>
                 </li>
               ))}
