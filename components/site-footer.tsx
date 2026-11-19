@@ -22,8 +22,10 @@ const footerLinks = {
 }
 
 export function SiteFooter() {
+  // relative + z-10: the pinned hero is a positioned element, so without its
+  // own layer this in-flow footer would be painted over by it.
   return (
-    <footer className="border-t border-emerald-950/40 bg-[#081711] text-slate-300">
+    <footer className="relative z-10 border-t border-emerald-950/40 bg-[#081711] text-slate-300">
       <div className="mx-auto max-w-6xl px-6 py-14">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           {/* Brand Column */}

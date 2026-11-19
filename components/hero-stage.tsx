@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react"
+import { useLayoutEffect, useRef, type ReactNode } from "react"
 import { HeroScene } from "./hero-scene"
 
 /**
@@ -24,8 +24,11 @@ export function HeroStage({ children }: { children: ReactNode }) {
     }
   }, [])
 
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+  // useLayoutEffect, not useEffect: a reload that restores a scroll position
+  // further down the page would otherwise paint the pinned panel once before
+  // it is hidden.
+  useLayoutEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
     let frame = 0
     const paint = () => {
@@ -33,10 +36,14 @@ export function HeroStage({ children }: { children: ReactNode }) {
       const height = section.current?.offsetHeight ?? 1
       const progress = Math.min(1, Math.max(0, window.scrollY / height))
       if (panel.current) {
-        panel.current.style.transform = `scale(${1 - progress * 0.05})`
+        // Taking the panel out of paint once it is covered is correctness, not
+        // motion, so it happens even with reduced motion asked for.
         panel.current.style.visibility = progress >= 1 ? "hidden" : "visible"
+        if (!reduced) {
+          panel.current.style.transform = `scale(${1 - progress * 0.05})`
+        }
       }
-      if (words.current) {
+      if (words.current && !reduced) {
         words.current.style.transform = `translateY(${progress * -56}px)`
         words.current.style.opacity = String(1 - progress * 1.3)
       }
