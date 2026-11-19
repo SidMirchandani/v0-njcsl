@@ -1,68 +1,72 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect } from "react"
 
 /**
- * Drives the mouse-position-reactive layer:
- * - a soft emerald glow that trails the cursor (smoothed with rAF)
- * - `.spotlight` surfaces: an inner sheen positioned at the cursor,
- *   fading in by proximity (up to 220px away), not just on hover
- * - `[data-tilt]` surfaces: gentle 3D tilt toward the cursor
+ * The site's one pointer-driven effect: surfaces marked `.spotlight` light
+ * their edge toward the cursor, fading in by proximity rather than on hover.
+ *
+ * `[data-tilt]` is handled here too, but it is deliberately reserved for a
+ * single hero surface — a whole grid of cards tilting at once is the thing
+ * that makes a page feel like a demo.
+ *
+ * Positions are read in one pass per frame rather than per element per event,
+ * so this stays a single passive listener.
  */
+const PROXIMITY_PX = 220
+const TILT_DEG = 2.5
+
 export function InteractiveEffects() {
-  const glowRef = useRef<HTMLDivElement>(null)
-
   useEffect(() => {
-    let raf = 0
-    let targetX = window.innerWidth / 2
-    let targetY = window.innerHeight / 3
-    let x = targetX
-    let y = targetY
+    if (window.matchMedia("(pointer: coarse)").matches) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
 
-    const onMove = (e: MouseEvent) => {
-      targetX = e.clientX
-      targetY = e.clientY
+    let frame = 0
+    let pending: { x: number; y: number } | null = null
 
+    const apply = ({ x, y }: { x: number; y: number }) => {
       document.querySelectorAll<HTMLElement>(".spotlight").forEach((el) => {
         const r = el.getBoundingClientRect()
-        el.style.setProperty("--sx", `${e.clientX - r.left}px`)
-        el.style.setProperty("--sy", `${e.clientY - r.top}px`)
-        const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right)
-        const dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom)
-        const proximity = Math.max(0, 1 - Math.hypot(dx, dy) / 220)
+        if (r.bottom < -PROXIMITY_PX || r.top > window.innerHeight + PROXIMITY_PX) {
+          return
+        }
+        el.style.setProperty("--sx", `${x - r.left}px`)
+        el.style.setProperty("--sy", `${y - r.top}px`)
+        const dx = Math.max(r.left - x, 0, x - r.right)
+        const dy = Math.max(r.top - y, 0, y - r.bottom)
+        const proximity = Math.max(0, 1 - Math.hypot(dx, dy) / PROXIMITY_PX)
         el.style.setProperty("--so", proximity.toFixed(2))
       })
 
       document.querySelectorAll<HTMLElement>("[data-tilt]").forEach((el) => {
         const r = el.getBoundingClientRect()
-        const px = (e.clientX - (r.left + r.width / 2)) / (r.width / 2)
-        const py = (e.clientY - (r.top + r.height / 2)) / (r.height / 2)
-        if (Math.abs(px) < 1.6 && Math.abs(py) < 1.6) {
-          const rx = Math.max(-1, Math.min(1, py)) * -4
-          const ry = Math.max(-1, Math.min(1, px)) * 5
-          el.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`
+        const px = (x - (r.left + r.width / 2)) / (r.width / 2)
+        const py = (y - (r.top + r.height / 2)) / (r.height / 2)
+        if (Math.abs(px) < 1.5 && Math.abs(py) < 1.5) {
+          const rx = Math.max(-1, Math.min(1, py)) * -TILT_DEG
+          const ry = Math.max(-1, Math.min(1, px)) * TILT_DEG
+          el.style.transform = `perspective(1200px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`
         } else {
           el.style.transform = ""
         }
       })
     }
 
-    const tick = () => {
-      x += (targetX - x) * 0.09
-      y += (targetY - y) * 0.09
-      if (glowRef.current) {
-        glowRef.current.style.transform = `translate(${x - 280}px, ${y - 280}px)`
-      }
-      raf = requestAnimationFrame(tick)
+    const onMove = (e: MouseEvent) => {
+      pending = { x: e.clientX, y: e.clientY }
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        if (pending) apply(pending)
+      })
     }
 
     window.addEventListener("mousemove", onMove, { passive: true })
-    raf = requestAnimationFrame(tick)
     return () => {
       window.removeEventListener("mousemove", onMove)
-      cancelAnimationFrame(raf)
+      if (frame) cancelAnimationFrame(frame)
     }
   }, [])
 
-  return <div ref={glowRef} aria-hidden="true" className="cursor-glow" />
+  return null
 }

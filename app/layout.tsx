@@ -1,14 +1,15 @@
 import type React from "react";
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Quicksand } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { InteractiveEffects } from "@/components/interactive-effects";
+import { ScrollReveal } from "@/components/scroll-reveal";
 
-const inter = Inter({
+const quicksand = Quicksand({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-quicksand",
 });
 
 export const metadata: Metadata = {
@@ -37,21 +38,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} light bg-background`}>
+    <html lang="en" className={`${quicksand.variable} light bg-background`}>
       <body className="font-sans antialiased selection:bg-primary/20 selection:text-primary">
-        {/* Ambient color field behind all glass surfaces */}
-        <div aria-hidden="true" className="fixed inset-0 -z-10 overflow-hidden">
-          <div className="ambient-blob bg-emerald-300/50 h-[460px] w-[460px] -top-24 -left-24" />
-          <div
-            className="ambient-blob bg-teal-200/60 h-[420px] w-[420px] top-1/4 right-[-120px]"
-            style={{ animationDelay: "-7s", animationDuration: "24s" }}
-          />
-          <div
-            className="ambient-blob bg-emerald-200/55 h-[500px] w-[500px] bottom-[-160px] left-1/3"
-            style={{ animationDelay: "-13s", animationDuration: "28s" }}
-          />
-        </div>
+        {/* `[data-reveal]` hides itself and waits for an observer to say it is
+            visible. Without JS that observer never runs, so everything below
+            the fold would stay invisible — this hands those readers the
+            finished page. */}
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <InteractiveEffects />
+        <ScrollReveal />
         <SiteHeader />
         <main className="min-h-screen">
           {children}

@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Card, CardContent } from "@/components/ui/card"
-import { FloatingBits } from "@/components/floating-bits"
 import { DotField } from "@/components/dot-field"
 import {
   BookOpen,
@@ -52,24 +51,23 @@ export default function ResourcesPage() {
   return (
     <>
       {/* Page Header */}
-      <section className="relative overflow-hidden bg-primary pattern-dots-dark pattern-move-slow pt-32 pb-16 sm:pt-36 sm:pb-20">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage: `radial-gradient(circle, #dbe5e0 1px, transparent 1px)`,
-            backgroundSize: "32px 32px",
-            maskImage: "linear-gradient(to bottom, black 30%, transparent 100%)",
-            WebkitMaskImage: "linear-gradient(to bottom, black 30%, transparent 100%)",
-          }}
-        />
-        <FloatingBits glyphs={["{ }", "</>", ";", "=>"]} tone="dark" />
-        <div className="relative mx-auto max-w-7xl px-6">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="eyebrow eyebrow-light justify-center mb-4">Study &amp; Practice</p>
-            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl text-balance">
+      <section className="relative overflow-hidden border-b border-border pt-36 pb-20 sm:pt-44 sm:pb-24">
+        <div className="texture-grid texture-fade pointer-events-none absolute inset-0" />
+        <div className="relative mx-auto max-w-6xl px-6">
+          <div className="max-w-3xl">
+            <p data-reveal className="eyebrow mb-5">Study &amp; Practice</p>
+            <h1
+              data-reveal
+              data-delay="1"
+              className="display text-4xl text-foreground sm:text-5xl lg:text-[3.5rem]"
+            >
               Resources
             </h1>
-            <p className="mt-4 text-lg leading-relaxed text-white/85">
+            <p
+              data-reveal
+              data-delay="2"
+              className="measure mt-6 text-lg leading-relaxed text-muted-foreground"
+            >
               Comprehensive study materials and practice contests to help you
               prepare for ACSL competitions.
             </p>
@@ -78,7 +76,7 @@ export default function ResourcesPage() {
       </section>
 
       {/* Official Study Materials */}
-      <section className="pattern-diag-light py-20 sm:py-24">
+      <section className="bg-surface border-y border-border py-20 sm:py-24">
         <div className="mx-auto max-w-5xl px-6">
           <Card className="glass-hover">
             <CardContent className="flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:p-8">
@@ -86,7 +84,7 @@ export default function ResourcesPage() {
                 <BookOpen className="h-6 w-6" />
               </div>
               <div className="flex-1">
-                <h2 className="text-xl font-bold text-foreground">
+                <h2 className="heading text-xl text-foreground">
                   Official ACSL Study Materials
                 </h2>
                 <p className="mt-1 text-sm text-muted-foreground">
@@ -109,12 +107,11 @@ export default function ResourcesPage() {
       </section>
 
       {/* Practice Contests */}
-      <section className="relative overflow-hidden bg-primary py-20 sm:py-24">
+      <section className="relative overflow-hidden bg-band-deep texture-grid-dark py-20 sm:py-24">
         <DotField rgb="255, 255, 255" baseAlpha={0.06} />
-        <FloatingBits glyphs={["</>", "{ }", "01", ";"]} tone="dark" />
         <div className="relative mx-auto max-w-5xl px-6">
           <div className="mb-10 text-center">
-            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl text-balance">
+            <h2 className="heading text-2xl text-white sm:text-3xl">
               Practice Contests
             </h2>
             <p className="mt-3 text-base text-white/85">
@@ -125,7 +122,12 @@ export default function ResourcesPage() {
 
           <div className="grid gap-8 md:grid-cols-2">
             {divisions.map((division) => (
-              <Card key={division.slug} className="glass-hover">
+              <Card
+                key={division.slug}
+                data-reveal
+                data-reveal-group="divisions"
+                className="glass-hover"
+              >
                 <CardContent className="p-0">
                   <div className="border-b border-emerald-600/10 p-5">
                     <div className="flex items-center gap-3">

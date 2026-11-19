@@ -4,14 +4,19 @@ import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { ArrowRight, BookOpen, DollarSign, Target } from "lucide-react"
 import { DotField } from "./dot-field"
-import { FloatingBits } from "./floating-bits"
 
 /**
- * Scroll-pinned "Why Choose NJCSL?" section. The section occupies one
- * viewport-height per card of scroll distance; while the user scrolls
- * through it, the panel sticks, the active card swaps, and the band's
- * shade of green deepens with each card.
+ * Scroll-pinned "Why Choose NJCSL?" section. While the reader scrolls through
+ * it the panel sticks, the active card swaps, and the band's shade of green
+ * deepens with each card.
  */
+
+/**
+ * How far the page scrolls per card. The section is this tall per card plus
+ * one viewport for the pin itself, so raising it makes the section less
+ * sensitive — each card holds longer before the next one takes over.
+ */
+const SCROLL_PER_CARD_VH = 70
 const FEATURES = [
   {
     icon: DollarSign,
@@ -19,7 +24,7 @@ const FEATURES = [
     description:
       "We cover the entry fees so a student's budget never decides whether they get to compete.",
     href: "/schedule",
-    bg: "#059669",
+    bg: "#064a37",
   },
   {
     icon: BookOpen,
@@ -27,7 +32,7 @@ const FEATURES = [
     description:
       "Comprehensive study materials and resources for every ACSL division, from Elementary through Intermediate.",
     href: "/resources",
-    bg: "#047857",
+    bg: "#053b2c",
   },
   {
     icon: Target,
@@ -35,7 +40,7 @@ const FEATURES = [
     description:
       "Register as an individual student without needing school affiliation. Join NJCSL independently and compete.",
     href: "/contact",
-    bg: "#065f46",
+    bg: "#07271f",
   },
 ]
 
@@ -67,22 +72,21 @@ export function WhyChooseScroller() {
     <section
       ref={trackRef}
       className="relative"
-      style={{ height: `${50 + FEATURES.length * 50}vh` }}
+      style={{ height: `${100 + FEATURES.length * SCROLL_PER_CARD_VH}vh` }}
     >
       <div
         className="sticky top-0 flex h-screen items-center overflow-hidden transition-[background-color] duration-700"
         style={{ backgroundColor: active.bg }}
       >
-        <DotField rgb="255, 255, 255" baseAlpha={0.05} />
-        <FloatingBits glyphs={["</>", "{ }", "=>", ";"]} tone="dark" />
+        <DotField rgb="255, 255, 255" baseAlpha={0.04} />
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-6 lg:grid-cols-2">
           {/* Left — pinned title */}
           <div>
-            <p className="eyebrow eyebrow-light mb-4">Why We&apos;re Different</p>
-            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl text-balance">
-              Why Choose NJCSL?
+            <p className="eyebrow eyebrow-light mb-5">Why we’re different</p>
+            <h2 className="heading text-3xl text-white sm:text-4xl">
+              Why choose NJCSL?
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-white/85 max-w-md">
+            <p className="measure mt-6 text-base leading-relaxed text-white/60">
               We believe every student should have access to quality computer
               science education, regardless of financial situation.
             </p>
@@ -117,19 +121,18 @@ export function WhyChooseScroller() {
                 }`}
               >
                 <div
-                  data-tilt
                   className="glass-dark glass-hover spotlight spotlight-dark overflow-hidden rounded-2xl p-10"
                 >
                   <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-xl bg-white/10 text-white border border-white/20">
                     <feature.icon className="h-7 w-7" />
                   </div>
-                  <h3 className="text-2xl font-bold text-white transition-colors duration-150">
+                  <h3 className="heading text-2xl text-white">
                     {feature.title}
                   </h3>
-                  <p className="mt-3 text-base leading-relaxed text-white/75">
+                  <p className="mt-3 text-base leading-relaxed text-white/60">
                     {feature.description}
                   </p>
-                  <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-200 group-hover:text-white transition-colors duration-150">
+                  <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-white/80 group-hover:text-white transition-colors duration-200">
                     Learn more
                     <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform duration-150" />
                   </div>

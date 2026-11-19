@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import { Card, CardContent } from "@/components/ui/card"
-import { FloatingBits } from "@/components/floating-bits"
 import {
   Mail,
   School,
@@ -39,24 +38,23 @@ export default function ContactPage() {
   return (
     <>
       {/* Page Header */}
-      <section className="relative overflow-hidden bg-primary pattern-dots-dark pattern-move-slow pt-32 pb-16 sm:pt-36 sm:pb-20">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage: `radial-gradient(circle, #dbe5e0 1px, transparent 1px)`,
-            backgroundSize: "32px 32px",
-            maskImage: "linear-gradient(to bottom, black 30%, transparent 100%)",
-            WebkitMaskImage: "linear-gradient(to bottom, black 30%, transparent 100%)",
-          }}
-        />
-        <FloatingBits glyphs={["{ }", "</>", ";", "=>"]} tone="dark" />
-        <div className="relative mx-auto max-w-7xl px-6">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="eyebrow eyebrow-light justify-center mb-4">Contact</p>
-            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl text-balance">
+      <section className="relative overflow-hidden border-b border-border pt-36 pb-20 sm:pt-44 sm:pb-24">
+        <div className="texture-grid texture-fade pointer-events-none absolute inset-0" />
+        <div className="relative mx-auto max-w-6xl px-6">
+          <div className="max-w-3xl">
+            <p data-reveal className="eyebrow mb-5">Contact</p>
+            <h1
+              data-reveal
+              data-delay="1"
+              className="display text-4xl text-foreground sm:text-5xl lg:text-[3.5rem]"
+            >
               Get in Touch
             </h1>
-            <p className="mt-4 text-lg leading-relaxed text-white/85">
+            <p
+              data-reveal
+              data-delay="2"
+              className="measure mt-6 text-lg leading-relaxed text-muted-foreground"
+            >
               Whether you are a student looking to register or a school
               interested in partnering, we are here to help.
             </p>
@@ -65,7 +63,7 @@ export default function ContactPage() {
       </section>
 
       {/* Two Paths */}
-      <section className="pattern-dots-light py-20 sm:py-24">
+      <section className="bg-surface border-y border-border py-20 sm:py-24">
         <div className="mx-auto max-w-5xl px-6">
           <div className="grid gap-8 md:grid-cols-2">
             {/* Student Registration */}
@@ -74,7 +72,7 @@ export default function ContactPage() {
                 <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-white/60 border border-emerald-600/15 text-primary">
                   <GraduationCap className="h-6 w-6" />
                 </div>
-                <h2 className="text-xl font-bold text-foreground">
+                <h2 className="heading text-xl text-foreground">
                   Register as a Student
                 </h2>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
@@ -116,7 +114,7 @@ export default function ContactPage() {
                 <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-white/60 border border-emerald-600/15 text-primary">
                   <School className="h-6 w-6" />
                 </div>
-                <h2 className="text-xl font-bold text-foreground">
+                <h2 className="heading text-xl text-foreground">
                   Partner as a School
                 </h2>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
@@ -154,11 +152,10 @@ export default function ContactPage() {
       </section>
 
       {/* Process for Schools */}
-      <section className="relative overflow-hidden bg-primary pattern-grid-dark py-20 sm:py-24">
-        <FloatingBits glyphs={["1", "2", "3", "=>"]} tone="dark" />
+      <section className="relative overflow-hidden bg-band-deep texture-grid-dark py-20 sm:py-24">
         <div className="relative mx-auto max-w-5xl px-6">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl text-balance">
+            <h2 className="heading text-2xl text-white sm:text-3xl">
               How School Partnerships Work
             </h2>
             <p className="mt-3 text-base text-white/70">
@@ -169,7 +166,7 @@ export default function ContactPage() {
           <div className="mx-auto mt-12 grid max-w-3xl gap-6 sm:grid-cols-3">
             {steps.map((step) => (
               <div key={step.number} className="text-center">
-                <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
+                <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-band-deep text-sm font-bold text-primary-foreground">
                   {step.number}
                 </div>
                 <h3 className="font-semibold text-white">{step.title}</h3>
@@ -183,10 +180,10 @@ export default function ContactPage() {
       </section>
 
       {/* Direct Contact */}
-      <section className="pattern-grid-light py-20 sm:py-24">
+      <section className="bg-surface border-y border-border py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-xl text-center">
-            <h2 className="text-2xl font-bold tracking-tight text-foreground text-balance">
+            <h2 className="heading text-2xl text-foreground">
               Have Questions?
             </h2>
             <p className="mt-3 text-base text-muted-foreground">

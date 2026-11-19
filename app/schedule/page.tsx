@@ -1,44 +1,49 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Card, CardContent } from "@/components/ui/card"
-import { FloatingBits } from "@/components/floating-bits"
 import { Badge } from "@/components/ui/badge"
 import { Trophy, Star, CalendarDays, Info, ArrowRight } from "lucide-react"
 
 export const metadata: Metadata = {
   title: "Schedule",
   description:
-    "View the 2025-2026 ACSL competition schedule, contest dates, and important information.",
+    "View the 2026–27 ACSL competition schedule, contest windows, and Finals dates.",
 }
 
 const schedule = [
   {
-    dateRange: "Oct 20, 2025 - Jan 11, 2026",
+    dateRange: "Oct 19, 2026 – Jan 10, 2027",
     event: "ACSL Contest #1",
     platform: "HackerRank",
     type: "contest" as const,
   },
   {
-    dateRange: "Jan 5, 2026 - Mar 1, 2026",
+    dateRange: "Jan 4, 2027 – Feb 28, 2027",
     event: "ACSL Contest #2",
     platform: "HackerRank",
     type: "contest" as const,
   },
   {
-    dateRange: "Feb 2, 2026 - Apr 12, 2026",
+    dateRange: "Feb 1, 2027 – Apr 11, 2027",
     event: "ACSL Contest #3",
     platform: "HackerRank",
     type: "contest" as const,
   },
   {
-    dateRange: "Mar 2, 2026 - May 17, 2026",
+    dateRange: "Mar 1, 2027 – May 23, 2027",
     event: "ACSL Contest #4",
     platform: "HackerRank",
     type: "contest" as const,
   },
   {
-    dateRange: "May 23, 2026",
-    event: "ACSL Finals",
+    dateRange: "Invitations May 1 – May 28, 2027",
+    event: "Finals invitations",
+    platform: "By email",
+    type: "contest" as const,
+  },
+  {
+    dateRange: "Saturday, May 29, 2027",
+    event: "ACSL Invitational Finals",
     platform: "HackerRank",
     type: "finals" as const,
   },
@@ -48,24 +53,23 @@ export default function SchedulePage() {
   return (
     <>
       {/* Page Header */}
-      <section className="relative overflow-hidden bg-primary pattern-dots-dark pattern-move-slow pt-32 pb-16 sm:pt-36 sm:pb-20">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage: `radial-gradient(circle, #dbe5e0 1px, transparent 1px)`,
-            backgroundSize: "32px 32px",
-            maskImage: "linear-gradient(to bottom, black 30%, transparent 100%)",
-            WebkitMaskImage: "linear-gradient(to bottom, black 30%, transparent 100%)",
-          }}
-        />
-        <FloatingBits glyphs={["{ }", "</>", ";", "=>"]} tone="dark" />
-        <div className="relative mx-auto max-w-7xl px-6">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="eyebrow eyebrow-light justify-center mb-4">2025&ndash;2026 Season</p>
-            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl text-balance">
+      <section className="relative overflow-hidden border-b border-border pt-36 pb-20 sm:pt-44 sm:pb-24">
+        <div className="texture-grid texture-fade pointer-events-none absolute inset-0" />
+        <div className="relative mx-auto max-w-6xl px-6">
+          <div className="max-w-3xl">
+            <p data-reveal className="eyebrow mb-5">2026&ndash;27 Season</p>
+            <h1
+              data-reveal
+              data-delay="1"
+              className="display text-4xl text-foreground sm:text-5xl lg:text-[3.5rem]"
+            >
               Competition Schedule
             </h1>
-            <p className="mt-4 text-lg leading-relaxed text-white/85">
+            <p
+              data-reveal
+              data-delay="2"
+              className="measure mt-6 text-lg leading-relaxed text-muted-foreground"
+            >
               Important dates for ACSL contests and finals throughout the
               academic year.
             </p>
@@ -74,12 +78,14 @@ export default function SchedulePage() {
       </section>
 
       {/* Schedule List */}
-      <section className="pattern-dots-light py-20 sm:py-24">
+      <section className="bg-surface border-y border-border py-20 sm:py-24">
         <div className="mx-auto max-w-3xl px-6">
           <div className="flex flex-col gap-4">
             {schedule.map((item, index) => (
               <Card
                 key={index}
+                data-reveal
+                data-reveal-group="schedule"
                 className={`glass-hover ${
                   item.type === "finals" ? "!border-primary/40" : ""
                 }`}
@@ -133,9 +139,12 @@ export default function SchedulePage() {
                     <li>All contests are conducted on HackerRank</li>
                     <li>
                       Contest windows allow flexible scheduling within the date
-                      range
+                      range; each closes at 11:59pm on its final day
                     </li>
                     <li>Finals are completed independently on HackerRank</li>
+                    <li>
+                      ACSL charges a nominal per-student fee for the Finals
+                    </li>
                     <li>
                       We support equitable participation through need-based fee
                       waivers

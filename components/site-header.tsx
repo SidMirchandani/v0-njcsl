@@ -19,6 +19,9 @@ const support = { name: "Support", href: "/support" }
 
 export function SiteHeader() {
   const pathname = usePathname()
+  // On the landing page the header arrives with the hero's opening, as the
+  // mark lands. Everywhere else it is simply there.
+  const withHeroIntro = pathname === "/"
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -31,7 +34,12 @@ export function SiteHeader() {
   }, [])
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 pt-4 pointer-events-none">
+    <div
+      className={cn(
+        "fixed top-0 left-0 right-0 z-50 flex justify-center px-4 pt-4 pointer-events-none",
+        withHeroIntro && "hero-header-in"
+      )}
+    >
       <div className="relative w-full max-w-fit">
         <header
           className={cn(

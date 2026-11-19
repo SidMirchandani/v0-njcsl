@@ -1,14 +1,13 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Card, CardContent } from "@/components/ui/card"
-import { FloatingBits } from "@/components/floating-bits"
 import { DotField } from "@/components/dot-field"
 import { DonateEmbed, DONATE_URL } from "@/components/donate-embed"
 import {
   ArrowRight,
   BookOpen,
   ExternalLink,
-  Heart,
+
   Mail,
   Megaphone,
   Receipt,
@@ -68,24 +67,23 @@ export default function SupportPage() {
   return (
     <>
       {/* Page Header */}
-      <section className="relative overflow-hidden bg-primary pattern-dots-dark pattern-move-slow pt-32 pb-16 sm:pt-36 sm:pb-20">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage: `radial-gradient(circle, #dbe5e0 1px, transparent 1px)`,
-            backgroundSize: "32px 32px",
-            maskImage: "linear-gradient(to bottom, black 30%, transparent 100%)",
-            WebkitMaskImage: "linear-gradient(to bottom, black 30%, transparent 100%)",
-          }}
-        />
-        <FloatingBits glyphs={["♥", "01", "{ }", "=>"]} tone="dark" />
-        <div className="relative mx-auto max-w-7xl px-6">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="eyebrow eyebrow-light justify-center mb-4">Support Us</p>
-            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl text-balance">
+      <section className="relative overflow-hidden border-b border-border pt-36 pb-20 sm:pt-44 sm:pb-24">
+        <div className="texture-grid texture-fade pointer-events-none absolute inset-0" />
+        <div className="relative mx-auto max-w-6xl px-6">
+          <div className="max-w-3xl">
+            <p data-reveal className="eyebrow mb-5">Support Us</p>
+            <h1
+              data-reveal
+              data-delay="1"
+              className="display text-4xl text-foreground sm:text-5xl lg:text-[3.5rem]"
+            >
               Fund a Student&apos;s Season
             </h1>
-            <p className="mt-4 text-lg leading-relaxed text-white/85">
+            <p
+              data-reveal
+              data-delay="2"
+              className="measure mt-6 text-lg leading-relaxed text-muted-foreground"
+            >
               NJCSL covers what it costs a New Jersey student to compete in ACSL.
               Donations are what make that possible — and they are tax-deductible.
             </p>
@@ -94,13 +92,12 @@ export default function SupportPage() {
       </section>
 
       {/* Donate — impact on the left, live HCB form on the right */}
-      <section className="relative overflow-hidden pattern-dots-light py-20 sm:py-24">
-        <FloatingBits glyphs={["$", "♥", "{ }"]} tone="light" />
+      <section className="relative overflow-hidden bg-surface border-y border-border py-20 sm:py-24">
         <div className="relative mx-auto max-w-6xl px-6">
           <div className="grid gap-12 lg:grid-cols-[0.85fr_1fr] lg:items-start">
             <div className="lg:sticky lg:top-28">
               <p className="eyebrow mb-4">Where It Goes</p>
-              <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance leading-tight">
+              <h2 className="heading text-3xl text-foreground sm:text-4xl leading-tight">
                 Every Dollar Reaches a Competitor
               </h2>
               <p className="mt-5 text-base leading-relaxed text-muted-foreground">
@@ -146,15 +143,14 @@ export default function SupportPage() {
       </section>
 
       {/* Transparency */}
-      <section className="relative overflow-hidden bg-[#0b0f0e] pattern-diag-dark pattern-move py-20 sm:py-24">
+      <section className="relative overflow-hidden bg-band-ink texture-grid-dark py-20 sm:py-24">
         <DotField rgb="255, 255, 255" baseAlpha={0.05} />
-        <FloatingBits glyphs={["01", "=>", "{ }", ";"]} tone="dark" />
         <div className="relative mx-auto max-w-6xl px-6">
           <div className="mx-auto max-w-2xl text-center">
             <p className="eyebrow eyebrow-light justify-center mb-4">
               Transparency
             </p>
-            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl text-balance">
+            <h2 className="heading text-2xl text-white sm:text-3xl">
               Our Books Are Public
             </h2>
             <p className="mt-4 text-base leading-relaxed text-white/70">
@@ -178,10 +174,10 @@ export default function SupportPage() {
       </section>
 
       {/* Other ways to help */}
-      <section className="pattern-grid-light py-20 sm:py-24">
+      <section className="bg-surface border-y border-border py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-6">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl text-balance">
+            <h2 className="heading text-2xl text-foreground sm:text-3xl">
               Other Ways to Help
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
@@ -190,7 +186,12 @@ export default function SupportPage() {
           </div>
           <div className="mt-12 grid gap-5 sm:grid-cols-3">
             {otherWays.map((way) => (
-              <Card key={way.title} className="glass-hover">
+              <Card
+                key={way.title}
+                data-reveal
+                data-reveal-group="other-ways"
+                className="glass-hover"
+              >
                 <CardContent className="flex h-full flex-col p-7">
                   <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-emerald-600/15 bg-white/60 text-primary">
                     <way.icon className="h-6 w-6" />
@@ -215,17 +216,13 @@ export default function SupportPage() {
         </div>
       </section>
 
-      {/* Closing */}
-      <section className="relative overflow-hidden bg-red-700 pattern-dots-dark pattern-move-slow py-20 sm:py-24">
-        <FloatingBits glyphs={["♥", "01", "{ }", ";"]} tone="dark" />
+      {/* Closing — deep emerald, matching the closing band on every page */}
+      <section className="relative overflow-hidden bg-band-deep texture-grid-dark py-20 sm:py-24">
         <div className="relative mx-auto max-w-3xl px-6 text-center">
-          <div className="glass mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl text-rose-500">
-            <Heart className="h-7 w-7 fill-current" />
-          </div>
-          <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl text-balance">
-            Thank You for Backing New Jersey Students
+          <h2 data-reveal className="heading text-2xl text-white sm:text-3xl">
+            Thank you for backing New Jersey students
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-white/75">
+          <p data-reveal data-delay="1" className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/70">
             Last season, two NJCSL teams sent six students to the ACSL Finals and
             brought home a gold medal. Your support is what puts the next group
             in the room.

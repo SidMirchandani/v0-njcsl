@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Card, CardContent } from "@/components/ui/card"
-import { FloatingBits } from "@/components/floating-bits"
 import {
   ArrowRight,
   GraduationCap,
@@ -88,24 +87,23 @@ export default function AboutPage() {
   return (
     <>
       {/* Page Header */}
-      <section className="relative overflow-hidden bg-primary pattern-dots-dark pattern-move-slow pt-32 pb-16 sm:pt-36 sm:pb-20">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage: `radial-gradient(circle, #dbe5e0 1px, transparent 1px)`,
-            backgroundSize: "32px 32px",
-            maskImage: "linear-gradient(to bottom, black 30%, transparent 100%)",
-            WebkitMaskImage: "linear-gradient(to bottom, black 30%, transparent 100%)",
-          }}
-        />
-        <FloatingBits glyphs={["{ }", "</>", ";", "=>"]} tone="dark" />
-        <div className="relative mx-auto max-w-7xl px-6">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="eyebrow eyebrow-light justify-center mb-4">Who We Are</p>
-            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl text-balance">
+      <section className="relative overflow-hidden border-b border-border pt-36 pb-20 sm:pt-44 sm:pb-24">
+        <div className="texture-grid texture-fade pointer-events-none absolute inset-0" />
+        <div className="relative mx-auto max-w-6xl px-6">
+          <div className="max-w-3xl">
+            <p data-reveal className="eyebrow mb-5">Who We Are</p>
+            <h1
+              data-reveal
+              data-delay="1"
+              className="display text-4xl text-foreground sm:text-5xl lg:text-[3.5rem]"
+            >
               About NJCSL
             </h1>
-            <p className="mt-4 text-lg leading-relaxed text-white/85">
+            <p
+              data-reveal
+              data-delay="2"
+              className="measure mt-6 text-lg leading-relaxed text-muted-foreground"
+            >
               A 501(c)(3) non-profit organization dedicated to making computer
               science education accessible for all students across New Jersey.
             </p>
@@ -114,11 +112,11 @@ export default function AboutPage() {
       </section>
 
       {/* Mission */}
-      <section className="pattern-dots-light py-20 sm:py-24">
+      <section className="bg-surface border-y border-border py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto grid max-w-5xl gap-12 lg:grid-cols-2 lg:items-center">
             <div>
-              <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+              <h2 className="heading text-2xl text-foreground sm:text-3xl">
                 Our Mission
               </h2>
               <p className="mt-4 text-base leading-relaxed text-muted-foreground">
@@ -159,7 +157,12 @@ export default function AboutPage() {
                   label: "To all NJ students",
                 },
               ].map((item) => (
-                <Card key={item.label} className="glass-hover">
+                <Card
+                  key={item.label}
+                  data-reveal
+                  data-reveal-group="about-stats"
+                  className="glass-hover"
+                >
                   <CardContent className="p-5 text-center">
                     <item.icon className="mx-auto mb-2 h-5 w-5 text-primary" />
                     <span className="block text-2xl font-bold text-foreground">
@@ -177,10 +180,10 @@ export default function AboutPage() {
       </section>
 
       {/* What is ACSL */}
-      <section className="bg-primary pattern-grid-dark py-20 sm:py-24">
+      <section className="bg-band-deep texture-grid-dark py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl text-balance">
+            <h2 className="heading text-2xl text-white sm:text-3xl">
               What is ACSL?
             </h2>
             <p className="mt-4 text-base leading-relaxed text-white/85">
@@ -205,12 +208,11 @@ export default function AboutPage() {
       </section>
 
       {/* Last Year */}
-      <section className="relative overflow-hidden bg-[#0b0f0e] pattern-diag-dark pattern-move py-20 sm:py-24">
-        <FloatingBits glyphs={["★", "01", "{ }", "=>"]} tone="dark" />
+      <section className="relative overflow-hidden bg-band-ink texture-grid-dark py-20 sm:py-24">
         <div className="relative mx-auto max-w-6xl px-6">
           <div className="mx-auto max-w-2xl text-center">
             <p className="eyebrow eyebrow-light justify-center mb-4">Last Year</p>
-            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl text-balance">
+            <h2 className="heading text-2xl text-white sm:text-3xl">
               Our First Season in Numbers
             </h2>
             <p className="mt-4 text-base leading-relaxed text-white/70">
@@ -225,13 +227,15 @@ export default function AboutPage() {
             {lastYearResults.map((result) => (
               <Card
                 key={result.label}
+                data-reveal
+                data-reveal-group="last-year"
                 className="glass-dark glass-hover spotlight-dark"
               >
                 <CardContent className="p-8 text-center">
                   <div className="mx-auto mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 border border-white/20 text-white">
                     <result.icon className="h-6 w-6" />
                   </div>
-                  <span className="block text-4xl font-bold tracking-tight text-white tabular-nums">
+                  <span className="block heading text-4xl text-white tabular-nums">
                     {result.value}
                   </span>
                   <p className="mt-1 text-sm font-bold text-white">
@@ -248,10 +252,10 @@ export default function AboutPage() {
       </section>
 
       {/* Team Section */}
-      <section id="team" className="pattern-grid-light py-20 sm:py-24">
+      <section id="team" className="bg-surface border-y border-border py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl text-balance">
+            <h2 className="heading text-2xl text-foreground sm:text-3xl">
               Meet Our Team
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
@@ -269,6 +273,8 @@ export default function AboutPage() {
               {advisors.map((member) => (
                 <Card
                   key={member.name}
+                  data-reveal
+                  data-reveal-group="team"
                   className="glass-hover text-center"
                 >
                   <CardContent className="p-6">
@@ -307,6 +313,8 @@ export default function AboutPage() {
               {founders.map((member) => (
                 <Card
                   key={member.name}
+                  data-reveal
+                  data-reveal-group="team"
                   className="glass-hover text-center"
                 >
                   <CardContent className="p-6">
@@ -345,6 +353,8 @@ export default function AboutPage() {
               {directors.map((member) => (
                 <Card
                   key={member.role}
+                  data-reveal
+                  data-reveal-group="directors"
                   className="glass-hover text-center"
                 >
                   <CardContent className="p-6">
@@ -377,8 +387,7 @@ export default function AboutPage() {
       </section>
 
       {/* Fiscal Sponsor */}
-      <section className="relative overflow-hidden bg-red-700 pattern-dots-dark pattern-move-slow py-20 sm:py-24">
-        <FloatingBits glyphs={["♥", "01", "{ }", ";"]} tone="dark" />
+      <section className="relative overflow-hidden bg-band-ink texture-grid-dark py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-3xl">
             <div className="rounded-2xl border border-white/15 bg-red-950 p-8 sm:p-12">
@@ -386,7 +395,7 @@ export default function AboutPage() {
                 <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-white">
                   <Heart className="h-7 w-7" />
                 </div>
-                <h2 className="text-2xl font-bold text-white text-balance">
+                <h2 className="text-2xl font-bold text-white">
                   Fiscally Sponsored by Hack Club
                 </h2>
                 <p className="mt-4 max-w-xl text-base leading-relaxed text-white/80">
@@ -411,11 +420,10 @@ export default function AboutPage() {
       </section>
 
       {/* Support Our Mission */}
-      <section className="relative overflow-hidden pattern-diag-light py-20 sm:py-24">
-        <FloatingBits glyphs={["♥", "$", "{ }"]} tone="light" />
+      <section className="relative overflow-hidden py-20 sm:py-24">
         <div className="relative mx-auto max-w-3xl px-6 text-center">
           <p className="eyebrow justify-center mb-4">Support Our Mission</p>
-          <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl text-balance leading-tight">
+          <h2 className="heading text-2xl text-foreground sm:text-3xl leading-tight">
             Help Us Reach the Next Class
           </h2>
           <p className="mt-5 text-base leading-relaxed text-muted-foreground">

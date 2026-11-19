@@ -1,85 +1,102 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./hero.css";
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
   --background: #ffffff;
-  --foreground: #0b1c15;
+  /* Off-white ground for alternating sections. Cards are white, so they need
+     a surface to sit on — this is what keeps them legible without tinting
+     every card green. */
+  --surface: #f5f8f6;
+  --foreground: #0a1512;
   --card: #ffffff;
-  --card-foreground: #0b1c15;
+  --card-foreground: #0a1512;
   --popover: #ffffff;
-  --popover-foreground: #0b1c15;
-  --primary: #059669;
+  --popover-foreground: #0a1512;
+  /* Deeper than the old #059669: reads institutional rather than neon. */
+  --primary: #047857;
   --primary-foreground: #ffffff;
   --secondary: #f0fdf4;
   --secondary-foreground: #065f46;
-  --muted: #f6f8f7;
-  --muted-foreground: #5b6b64;
+  --muted: #f5f8f6;
+  --muted-foreground: #596b64;
   --accent: #ecfdf5;
-  --accent-foreground: #059669;
-  --destructive: #ef4444;
+  --accent-foreground: #047857;
+  --destructive: #b91c1c;
   --destructive-foreground: #ffffff;
-  --border: #e3e9e6;
-  --input: #e3e9e6;
-  --ring: #10b981;
-  --chart-1: #059669;
+  --border: #e4eae7;
+  --input: #e4eae7;
+  --ring: #047857;
+  --chart-1: #047857;
   --chart-2: #0ea5e9;
   --chart-3: #6366f1;
   --chart-4: #f59e0b;
   --chart-5: #ec4899;
   --radius: 0.75rem;
   --sidebar: #ffffff;
-  --sidebar-foreground: #0f172a;
-  --sidebar-primary: #059669;
+  --sidebar-foreground: #0a1512;
+  --sidebar-primary: #047857;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #f0fdf4;
   --sidebar-accent-foreground: #065f46;
-  --sidebar-border: #e2e8f0;
-  --sidebar-ring: #10b981;
+  --sidebar-border: #e4eae7;
+  --sidebar-ring: #047857;
+
+  /* Deep grounds for full-bleed bands */
+  --band-deep: #064a37;
+  --band-ink: #0a1210;
+
+  /* One easing curve for the whole site. Decelerating, no overshoot — the
+     difference between motion that feels engineered and motion that feels
+     bouncy. */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @custom-variant dark (&:is(.dark *));
 
 .dark {
   --background: #ffffff;
-  --foreground: #0f172a;
+  --surface: #f5f8f6;
+  --foreground: #0a1512;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #0a1512;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #059669;
+  --popover-foreground: #0a1512;
+  --primary: #047857;
   --primary-foreground: #ffffff;
   --secondary: #f0fdf4;
   --secondary-foreground: #065f46;
-  --muted: #f8fafc;
-  --muted-foreground: #64748b;
+  --muted: #f5f8f6;
+  --muted-foreground: #596b64;
   --accent: #ecfdf5;
-  --accent-foreground: #059669;
-  --destructive: #ef4444;
+  --accent-foreground: #047857;
+  --destructive: #b91c1c;
   --destructive-foreground: #ffffff;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #10b981;
-  --chart-1: #059669;
+  --border: #e4eae7;
+  --input: #e4eae7;
+  --ring: #047857;
+  --chart-1: #047857;
   --chart-2: #0ea5e9;
   --chart-3: #6366f1;
   --chart-4: #f59e0b;
   --chart-5: #ec4899;
   --sidebar: #ffffff;
-  --sidebar-foreground: #0f172a;
-  --sidebar-primary: #059669;
+  --sidebar-foreground: #0a1512;
+  --sidebar-primary: #047857;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #f0fdf4;
   --sidebar-accent-foreground: #065f46;
-  --sidebar-border: #e2e8f0;
-  --sidebar-ring: #10b981;
+  --sidebar-border: #e4eae7;
+  --sidebar-ring: #047857;
 }
 
 @theme inline {
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-quicksand);
   --font-serif: var(--font-merriweather);
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -98,6 +115,8 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-band-deep: var(--band-deep);
+  --color-band-ink: var(--band-ink);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -123,238 +142,281 @@
   }
   body {
     @apply bg-background text-foreground font-sans;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 }
 
-/* Smooth scrolling */
 html {
   scroll-behavior: smooth;
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f8fafc;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 3px;
+  background: #d4dcd8;
+  border: 3px solid #ffffff;
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #b6c2bc;
 }
 
-/* Liquid glass surfaces — flat, translucent, blurred. No drop shadows. */
+/* ---------------------------------------------------------------------------
+   Typography
+   Large type gets tighter tracking and lighter weight than Tailwind's
+   defaults — the single biggest difference between display type that looks
+   designed and display type that looks like a default heading.
+--------------------------------------------------------------------------- */
+.display {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+
+.heading {
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  line-height: 1.15;
+}
+
+/* Caps a paragraph at a comfortable reading measure. */
+.measure {
+  max-width: 60ch;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.eyebrow-light {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+/* ---------------------------------------------------------------------------
+   Scroll reveal
+   Content rises into place once, on first entry. Driven by ScrollReveal,
+   which adds .is-visible. --reveal-delay staggers siblings.
+--------------------------------------------------------------------------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+/* Stagger steps, so markup can say data-delay="2" instead of carrying an
+   inline custom property. */
+[data-reveal][data-delay="1"] { --reveal-delay: 70ms; }
+[data-reveal][data-delay="2"] { --reveal-delay: 140ms; }
+[data-reveal][data-delay="3"] { --reveal-delay: 210ms; }
+[data-reveal][data-delay="4"] { --reveal-delay: 280ms; }
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 700ms var(--ease),
+    transform 700ms var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* ---------------------------------------------------------------------------
+   Surfaces
+   White cards on an off-white ground, separated by a hairline. No tint, no
+   shadow — the border and the ground do the work.
+--------------------------------------------------------------------------- */
 .glass {
-  background: rgba(236, 253, 245, 0.75);
-  backdrop-filter: blur(24px) saturate(150%);
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
-  border: 1px solid rgba(5, 150, 105, 0.16);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(10, 21, 18, 0.08);
 }
 
 .glass-hover {
-  transition: transform 200ms ease;
+  transition:
+    transform 400ms var(--ease),
+    border-color 400ms var(--ease);
 }
 
-/* Hover lifts the card and nothing else — no tint shift, no border shift.
-   The colour stays put; the cursor-proximity edge light (.spotlight) is what
-   responds. */
 .glass-hover:hover {
-  transform: translateY(-2px) scale(1.005);
+  transform: translateY(-3px);
+  border-color: rgba(4, 120, 87, 0.28);
 }
 
+.glass-dark {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.glass-dark.glass-hover:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* ---------------------------------------------------------------------------
+   Controls
+--------------------------------------------------------------------------- */
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+  border: 1px solid transparent;
+  transition:
+    background 200ms var(--ease),
+    transform 200ms var(--ease);
+}
+
+.btn-primary:hover {
+  background: #036449;
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: var(--foreground);
+  border: 1px solid rgba(10, 21, 18, 0.12);
+  transition:
+    border-color 200ms var(--ease),
+    transform 200ms var(--ease);
+}
+
+.btn-secondary:hover {
+  border-color: rgba(10, 21, 18, 0.28);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+}
+
+/* On deep bands */
+.btn-on-dark {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  transition:
+    background 200ms var(--ease),
+    transform 200ms var(--ease);
+}
+
+.btn-on-dark:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+.btn-light {
+  background: #ffffff;
+  color: var(--primary);
+  border: 1px solid transparent;
+  transition:
+    transform 200ms var(--ease),
+    background 200ms var(--ease);
+}
+
+.btn-light:hover {
+  background: #f3f7f5;
+  transform: translateY(-1px);
+}
+
+/* Aliases kept so existing markup keeps working: .glass-btn is the secondary
+   button, .glass-primary the primary one. */
 .glass-btn {
-  background: rgba(236, 253, 245, 0.7);
-  backdrop-filter: blur(16px) saturate(150%);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
-  border: 1px solid rgba(5, 150, 105, 0.22);
-  transition: background 150ms ease, transform 150ms ease, border-color 150ms ease;
+  background: #ffffff;
+  color: var(--foreground);
+  border: 1px solid rgba(10, 21, 18, 0.12);
+  transition:
+    border-color 200ms var(--ease),
+    transform 200ms var(--ease);
 }
 
 .glass-btn:hover {
-  background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(5, 150, 105, 0.4);
+  border-color: rgba(10, 21, 18, 0.28);
   transform: translateY(-1px);
 }
 
 .glass-btn:active {
-  transform: translateY(0) scale(0.98);
+  transform: translateY(0);
 }
 
 .glass-primary {
-  background: rgba(5, 150, 105, 0.82);
-  backdrop-filter: blur(16px) saturate(150%);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  transition: background 150ms ease, transform 150ms ease;
+  background: var(--primary);
+  color: #ffffff;
+  border: 1px solid transparent;
+  transition:
+    background 200ms var(--ease),
+    transform 200ms var(--ease);
 }
 
 .glass-primary:hover {
-  background: rgba(4, 120, 87, 0.92);
+  background: #036449;
   transform: translateY(-1px);
 }
 
 .glass-primary:active {
-  transform: translateY(0) scale(0.98);
+  transform: translateY(0);
 }
 
-/* Dark glass — the same material for cards sitting on the deep emerald and
-   black bands, where the mint surface washes out to grey. Declared after
-   .glass so it overrides when both are present (e.g. on <Card>). */
-.glass-dark {
-  background: rgba(6, 24, 18, 0.5);
-  backdrop-filter: blur(24px) saturate(140%);
-  -webkit-backdrop-filter: blur(24px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-/* Section background patterns — every band gets texture, never plain.
-   *-light = for white sections (faint emerald marks)
-   *-dark  = for deep emerald / black bands (faint white marks)
-   Add .pattern-move / .pattern-move-slow to animate. */
-.pattern-dots-light {
-  background-image: radial-gradient(rgba(5, 150, 105, 0.12) 1px, transparent 1px);
-  background-size: 26px 26px;
-}
-
-.pattern-grid-light {
+/* ---------------------------------------------------------------------------
+   Texture
+   One grid, very faint, used sparingly. Static — a background that pans is a
+   background that competes with the text.
+--------------------------------------------------------------------------- */
+.texture-grid {
   background-image:
-    linear-gradient(rgba(5, 150, 105, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(5, 150, 105, 0.08) 1px, transparent 1px);
-  background-size: 44px 44px;
+    linear-gradient(rgba(10, 21, 18, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 21, 18, 0.028) 1px, transparent 1px);
+  background-size: 72px 72px;
 }
 
-.pattern-diag-light {
-  background-image: repeating-linear-gradient(
-    45deg,
-    rgba(5, 150, 105, 0.06) 0,
-    rgba(5, 150, 105, 0.06) 2px,
-    transparent 2px,
-    transparent 16px
-  );
-}
-
-.pattern-dots-dark {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
-  background-size: 26px 26px;
-}
-
-.pattern-grid-dark {
+.texture-grid-dark {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-  background-size: 44px 44px;
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
 }
 
-.pattern-diag-dark {
-  background-image: repeating-linear-gradient(
-    45deg,
-    rgba(255, 255, 255, 0.07) 0,
-    rgba(255, 255, 255, 0.07) 2px,
-    transparent 2px,
-    transparent 16px
-  );
+/* Fades a texture out toward the bottom of its band. */
+.texture-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
 }
 
-.pattern-move {
-  animation: pattern-pan 16s linear infinite;
-}
-
-.pattern-move-slow {
-  animation: pattern-pan 30s linear infinite;
-}
-
-@keyframes pattern-pan {
-  from {
-    background-position: 0 0;
-  }
-  to {
-    background-position: 104px 104px;
-  }
-}
-
-/* Floating decorative glyphs (FloatingBits) */
-.bit-bob {
-  animation: bit-bob 10s ease-in-out infinite;
-}
-
-@keyframes bit-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-18px);
-  }
-}
-
-/* Eyebrow variant for dark bands */
-.eyebrow-light {
-  color: #a7f3d0;
-}
-
-/* Soft ambient color blobs the glass blurs against — slowly drifting */
-.ambient-blob {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(90px);
-  pointer-events: none;
-  animation: blob-drift 20s ease-in-out infinite;
-  will-change: transform;
-}
-
-@keyframes blob-drift {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  33% {
-    transform: translate(50px, -40px) scale(1.1);
-  }
-  66% {
-    transform: translate(-40px, 30px) scale(0.92);
-  }
-}
-
-/* Cursor-following ambient glow (behind all content) */
-.cursor-glow {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 560px;
-  height: 560px;
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.16), transparent 62%);
-  pointer-events: none;
-  z-index: -5;
-  will-change: transform;
-}
-
-/* Spotlight — a surface whose edge lights up toward the mouse, fading in by
-   proximity rather than on hover */
+/* ---------------------------------------------------------------------------
+   Cursor-proximity edge light
+   A hairline ring whose brightness follows the pointer, fading in by
+   proximity rather than on hover. The two masks XOR to leave just the ring.
+--------------------------------------------------------------------------- */
 .spotlight {
   position: relative;
 }
 
-/* Cursor-proximity edge light: a 2px inner ring whose brightness is a
-   radial gradient centred on the cursor, so only the stretch of edge nearest
-   the pointer lights up. The two masks XOR to leave just the ring — a border
-   cannot take a gradient directly. */
 .spotlight::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 2px;
+  padding: 1px;
   background: radial-gradient(
-    240px circle at var(--sx, 50%) var(--sy, 50%),
-    rgba(5, 150, 105, 0.95),
-    rgba(5, 150, 105, 0.25) 45%,
+    220px circle at var(--sx, 50%) var(--sy, 50%),
+    rgba(4, 120, 87, 0.8),
+    rgba(4, 120, 87, 0.18) 45%,
     transparent 72%
   );
   -webkit-mask:
@@ -365,46 +427,55 @@ html {
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
   mask-composite: exclude;
-  /* Bleeds a little light off the lit stretch of edge, so it glows rather
-     than just drawing a brighter border. */
-  filter: drop-shadow(0 0 6px rgba(5, 150, 105, 0.5));
   opacity: var(--so, 0);
-  transition: opacity 200ms ease;
+  transition: opacity 300ms var(--ease);
   pointer-events: none;
 }
 
-/* Declared after the light rule so it wins on cards carrying both. */
+/* Declared after the light rule so it wins on surfaces carrying both. */
 .spotlight-dark::before {
   background: radial-gradient(
-    240px circle at var(--sx, 50%) var(--sy, 50%),
-    rgba(255, 255, 255, 0.95),
-    rgba(255, 255, 255, 0.3) 45%,
+    220px circle at var(--sx, 50%) var(--sy, 50%),
+    rgba(255, 255, 255, 0.85),
+    rgba(255, 255, 255, 0.22) 45%,
     transparent 72%
   );
-  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.45));
 }
 
-/* Mouse-tilt surfaces */
+/* Mouse tilt — reserved for a single hero surface, never a grid of cards. */
 [data-tilt] {
-  transition: transform 180ms ease-out;
+  transition: transform 500ms var(--ease);
   will-change: transform;
 }
 
 @media (pointer: coarse) {
-  .cursor-glow,
   .spotlight::before {
     display: none;
   }
 }
 
-/* Eyebrow label above section headings */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--primary);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal],
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .glass-hover:hover,
+  .btn-primary:hover,
+  .btn-secondary:hover,
+  .btn-on-dark:hover,
+  .btn-light:hover {
+    transform: none;
+  }
+
+  [data-tilt] {
+    transform: none !important;
+    transition: none;
+  }
 }
