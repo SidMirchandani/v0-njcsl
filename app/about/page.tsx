@@ -278,7 +278,7 @@ export default function AboutPage() {
                   className="glass-hover text-center"
                 >
                   <CardContent className="p-6">
-                    <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-primary/85 backdrop-blur-md border border-white/40 text-base font-bold text-white">
+                    <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-base font-bold text-primary-foreground">
                       {member.name === "TBD"
                         ? "?"
                         : member.name
@@ -318,7 +318,7 @@ export default function AboutPage() {
                   className="glass-hover text-center"
                 >
                   <CardContent className="p-6">
-                    <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-primary/85 backdrop-blur-md border border-white/40 text-base font-bold text-white">
+                    <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-base font-bold text-primary-foreground">
                       {member.name === "TBD"
                         ? "?"
                         : member.name
@@ -358,7 +358,7 @@ export default function AboutPage() {
                   className="glass-hover text-center"
                 >
                   <CardContent className="p-6">
-                    <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-primary/85 backdrop-blur-md border border-white/40 text-base font-bold text-white">
+                    <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-base font-bold text-primary-foreground">
                       {member.name === "TBD"
                         ? "?"
                         : member.name

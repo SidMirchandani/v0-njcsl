@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation"
 import { useState, useEffect } from "react"
 import { Menu, X, Code } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { ThemeToggle } from "./theme-toggle"
 
 const navigation = [
   { name: "Home", href: "/" },
@@ -45,8 +46,8 @@ export function SiteHeader() {
           className={cn(
             "pointer-events-auto w-full rounded-2xl border backdrop-blur-2xl backdrop-saturate-150 transition-all duration-300",
             scrolled
-              ? "border-emerald-700/20 bg-white/92"
-              : "border-emerald-700/15 bg-white/85"
+              ? "border-emerald-700/20 bg-white/92 dark:border-white/15 dark:bg-[#0f1d18]/92"
+              : "border-emerald-700/15 bg-white/85 dark:border-white/10 dark:bg-[#0f1d18]/85"
           )}
         >
           <div className="flex h-14 items-center gap-1 px-2">
@@ -61,7 +62,7 @@ export function SiteHeader() {
             </Link>
 
             {/* Divider */}
-            <div className="h-5 w-px bg-emerald-700/15 mx-2 hidden lg:block" />
+            <div className="h-5 w-px bg-border mx-2 hidden lg:block" />
 
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center gap-0.5 px-1" aria-label="Main navigation">
@@ -73,7 +74,7 @@ export function SiteHeader() {
                     "relative px-4 py-2 text-sm font-semibold rounded-xl transition-all duration-200",
                     pathname === item.href
                       ? "text-primary bg-accent"
-                      : "text-slate-600 hover:text-foreground hover:bg-slate-50"
+                      : "text-muted-foreground hover:text-foreground hover:bg-accent"
                   )}
                 >
                   {item.name}
@@ -85,7 +86,7 @@ export function SiteHeader() {
             </nav>
 
             {/* Divider */}
-            <div className="h-5 w-px bg-emerald-700/15 mx-2 hidden lg:block" />
+            <div className="h-5 w-px bg-border mx-2 hidden lg:block" />
 
             {/* CTA + Mobile Toggle */}
             <div className="flex items-center gap-1 sm:gap-2 px-1">
@@ -93,13 +94,14 @@ export function SiteHeader() {
                   only width that cannot seat them is below ~360px, where the
                   pill would outgrow the screen — there, Support falls back to
                   the hamburger menu. */}
+              <ThemeToggle className="hidden sm:inline-flex" />
               <Link
                 href={support.href}
                 className={cn(
                   "inline-flex max-[359px]:hidden items-center justify-center rounded-xl px-2.5 py-2 text-sm font-bold transition-all duration-200 sm:px-4",
                   pathname === support.href
                     ? "text-primary bg-accent"
-                    : "text-primary hover:bg-emerald-50"
+                    : "text-primary hover:bg-accent"
                 )}
               >
                 {support.name}
@@ -114,7 +116,7 @@ export function SiteHeader() {
               </a>
               <button
                 type="button"
-                className="lg:hidden inline-flex items-center justify-center rounded-xl p-1.5 sm:p-2 text-slate-500 hover:text-foreground hover:bg-slate-100 transition-all duration-200"
+                className="lg:hidden inline-flex items-center justify-center rounded-xl p-1.5 sm:p-2 text-muted-foreground hover:text-foreground hover:bg-accent transition-all duration-200"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label="Toggle menu"
               >
@@ -133,7 +135,7 @@ export function SiteHeader() {
             with nothing behind it to blur. */}
         <div
           className={cn(
-            "lg:hidden absolute top-full mt-2 left-0 right-0 overflow-hidden rounded-2xl border border-emerald-700/20 bg-white/90 backdrop-blur-2xl backdrop-saturate-150 transition-all duration-200 origin-top",
+            "lg:hidden absolute top-full mt-2 left-0 right-0 overflow-hidden rounded-2xl border border-emerald-700/20 bg-white/90 dark:border-white/15 dark:bg-[#0f1d18]/92 backdrop-blur-2xl backdrop-saturate-150 transition-all duration-200 origin-top",
             mobileMenuOpen
               ? "pointer-events-auto opacity-100 scale-100 translate-y-0"
               : "opacity-0 scale-95 -translate-y-2 pointer-events-none"
@@ -149,7 +151,7 @@ export function SiteHeader() {
                   "px-4 py-3 text-sm font-semibold rounded-xl transition-all duration-200",
                   pathname === item.href
                     ? "text-primary bg-accent"
-                    : "text-slate-600 hover:text-foreground hover:bg-white/60"
+                    : "text-muted-foreground hover:text-foreground hover:bg-accent"
                 )}
               >
                 {item.name}
@@ -162,12 +164,18 @@ export function SiteHeader() {
                 "px-4 py-3 text-sm font-bold rounded-xl transition-all duration-200",
                 pathname === support.href
                   ? "text-primary bg-accent"
-                  : "text-primary hover:bg-emerald-50"
+                  : "text-primary hover:bg-accent"
               )}
             >
               {support.name}
             </Link>
-            <div className="h-px bg-emerald-700/10 my-1.5 mx-2" />
+            <div className="h-px bg-border my-1.5 mx-2" />
+            <div className="flex items-center justify-between px-4 py-2 sm:hidden">
+              <span className="text-sm font-semibold text-muted-foreground">
+                Theme
+              </span>
+              <ThemeToggle />
+            </div>
             <a
               href="https://forms.gle/hv5LPPbVb1rhn7kt5"
               target="_blank"

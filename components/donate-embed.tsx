@@ -105,7 +105,7 @@ export function DonateEmbed({
         // In fullscreen there is nothing behind the panel for the glass to
         // sample, so it falls back to a solid ground of the same family.
         fullscreen
-          ? cn("h-screen w-screen rounded-none", dark ? "bg-[#0b1712]" : "bg-white")
+          ? cn("h-screen w-screen rounded-none", dark ? "bg-[#0b1712]" : "bg-card")
           : "rounded-2xl",
         className
       )}
@@ -212,8 +212,10 @@ export function DonateEmbed({
         </div>
         {!loaded && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-white">
-            <Loader2 className="h-5 w-5 animate-spin text-primary" />
-            <p className="text-sm font-medium text-muted-foreground">
+            {/* Fixed light-theme ink: this sits on the white well that holds
+                HCB's light-themed page, in both themes. */}
+            <Loader2 className="h-5 w-5 animate-spin text-[#047857]" />
+            <p className="text-sm font-medium text-[#596b64]">
               Loading the donation form&hellip;
             </p>
           </div>

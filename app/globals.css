@@ -57,39 +57,47 @@
 @custom-variant dark (&:is(.dark *));
 
 .dark {
-  --background: #ffffff;
-  --surface: #f5f8f6;
-  --foreground: #0a1512;
-  --card: #ffffff;
-  --card-foreground: #0a1512;
-  --popover: #ffffff;
-  --popover-foreground: #0a1512;
-  --primary: #047857;
-  --primary-foreground: #ffffff;
-  --secondary: #f0fdf4;
-  --secondary-foreground: #065f46;
-  --muted: #f5f8f6;
-  --muted-foreground: #596b64;
-  --accent: #ecfdf5;
-  --accent-foreground: #047857;
-  --destructive: #b91c1c;
-  --destructive-foreground: #ffffff;
-  --border: #e4eae7;
-  --input: #e4eae7;
-  --ring: #047857;
-  --chart-1: #047857;
-  --chart-2: #0ea5e9;
-  --chart-3: #6366f1;
-  --chart-4: #f59e0b;
-  --chart-5: #ec4899;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #0a1512;
-  --sidebar-primary: #047857;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f0fdf4;
-  --sidebar-accent-foreground: #065f46;
-  --sidebar-border: #e4eae7;
-  --sidebar-ring: #047857;
+  --background: #0b1512;
+  /* Alternating ground, a step up from the page rather than down. */
+  --surface: #101c18;
+  --foreground: #e9f1ed;
+  --card: #13211c;
+  --card-foreground: #e9f1ed;
+  --popover: #13211c;
+  --popover-foreground: #e9f1ed;
+  /* Brighter than the light theme's #047857: that green is unreadable as
+     text on a dark ground. */
+  --primary: #2fbd85;
+  --primary-foreground: #04150f;
+  --secondary: #152a23;
+  --secondary-foreground: #a7f3d0;
+  --muted: #101c18;
+  --muted-foreground: #9aaaa3;
+  --accent: #152a23;
+  --accent-foreground: #6ee7b7;
+  --destructive: #f87171;
+  --destructive-foreground: #1a0606;
+  --border: #223029;
+  --input: #223029;
+  --ring: #2fbd85;
+  --chart-1: #2fbd85;
+  --chart-2: #38bdf8;
+  --chart-3: #818cf8;
+  --chart-4: #fbbf24;
+  --chart-5: #f472b6;
+  --sidebar: #0b1512;
+  --sidebar-foreground: #e9f1ed;
+  --sidebar-primary: #2fbd85;
+  --sidebar-primary-foreground: #04150f;
+  --sidebar-accent: #152a23;
+  --sidebar-accent-foreground: #a7f3d0;
+  --sidebar-border: #223029;
+  --sidebar-ring: #2fbd85;
+
+  /* The bands stay deep in both themes; ink goes below the page ground so it
+     still reads as a separate band. */
+  --band-deep: #06402f;
+  --band-ink: #050d0b;
 }
 
 @theme inline {
@@ -245,6 +253,11 @@ html {
   border: 1px solid rgba(10, 21, 18, 0.08);
 }
 
+.dark .glass {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
 .glass-hover {
   transition:
     transform 400ms var(--ease),
@@ -254,6 +267,10 @@ html {
 .glass-hover:hover {
   transform: translateY(-3px);
   border-color: rgba(4, 120, 87, 0.28);
+}
+
+.dark .glass-hover:hover {
+  border-color: rgba(47, 189, 133, 0.4);
 }
 
 .glass-dark {
@@ -272,7 +289,7 @@ html {
 --------------------------------------------------------------------------- */
 .btn-primary {
   background: var(--primary);
-  color: #ffffff;
+  color: var(--primary-foreground);
   border: 1px solid transparent;
   transition:
     background 200ms var(--ease),
@@ -280,7 +297,7 @@ html {
 }
 
 .btn-primary:hover {
-  background: #036449;
+  background: color-mix(in oklab, var(--primary) 88%, black);
   transform: translateY(-1px);
 }
 
@@ -289,12 +306,16 @@ html {
 }
 
 .btn-secondary {
-  background: #ffffff;
+  background: var(--card);
   color: var(--foreground);
   border: 1px solid rgba(10, 21, 18, 0.12);
   transition:
     border-color 200ms var(--ease),
     transform 200ms var(--ease);
+}
+
+.dark .btn-secondary {
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
 .btn-secondary:hover {
@@ -304,6 +325,10 @@ html {
 
 .btn-secondary:active {
   transform: translateY(0);
+}
+
+.dark .btn-secondary:hover {
+  border-color: rgba(255, 255, 255, 0.32);
 }
 
 /* On deep bands */
@@ -323,7 +348,9 @@ html {
 
 .btn-light {
   background: #ffffff;
-  color: var(--primary);
+  /* Its ground is white in both themes, so it cannot follow --primary: the
+     dark theme's brighter green only reaches 2.4:1 on white. */
+  color: #046b4e;
   border: 1px solid transparent;
   transition:
     transform 200ms var(--ease),
@@ -338,12 +365,16 @@ html {
 /* Aliases kept so existing markup keeps working: .glass-btn is the secondary
    button, .glass-primary the primary one. */
 .glass-btn {
-  background: #ffffff;
+  background: var(--card);
   color: var(--foreground);
   border: 1px solid rgba(10, 21, 18, 0.12);
   transition:
     border-color 200ms var(--ease),
     transform 200ms var(--ease);
+}
+
+.dark .glass-btn {
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
 .glass-btn:hover {
@@ -357,7 +388,7 @@ html {
 
 .glass-primary {
   background: var(--primary);
-  color: #ffffff;
+  color: var(--primary-foreground);
   border: 1px solid transparent;
   transition:
     background 200ms var(--ease),
@@ -365,7 +396,7 @@ html {
 }
 
 .glass-primary:hover {
-  background: #036449;
+  background: color-mix(in oklab, var(--primary) 88%, black);
   transform: translateY(-1px);
 }
 
@@ -383,6 +414,12 @@ html {
     linear-gradient(rgba(10, 21, 18, 0.028) 1px, transparent 1px),
     linear-gradient(90deg, rgba(10, 21, 18, 0.028) 1px, transparent 1px);
   background-size: 72px 72px;
+}
+
+.dark .texture-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
 }
 
 .texture-grid-dark {
@@ -430,6 +467,15 @@ html {
   opacity: var(--so, 0);
   transition: opacity 300ms var(--ease);
   pointer-events: none;
+}
+
+.dark .spotlight::before {
+  background: radial-gradient(
+    220px circle at var(--sx, 50%) var(--sy, 50%),
+    rgba(47, 189, 133, 0.75),
+    rgba(47, 189, 133, 0.16) 45%,
+    transparent 72%
+  );
 }
 
 /* Declared after the light rule so it wins on surfaces carrying both. */

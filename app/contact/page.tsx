@@ -69,7 +69,7 @@ export default function ContactPage() {
             {/* Student Registration */}
             <Card className="glass-hover">
               <CardContent className="flex flex-col p-8">
-                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-white/60 border border-emerald-600/15 text-primary">
+                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-accent border border-border text-primary">
                   <GraduationCap className="h-6 w-6" />
                 </div>
                 <h2 className="heading text-xl text-foreground">
@@ -111,7 +111,7 @@ export default function ContactPage() {
             {/* School Partnership */}
             <Card className="glass-hover">
               <CardContent className="flex flex-col p-8">
-                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-white/60 border border-emerald-600/15 text-primary">
+                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-accent border border-border text-primary">
                   <School className="h-6 w-6" />
                 </div>
                 <h2 className="heading text-xl text-foreground">

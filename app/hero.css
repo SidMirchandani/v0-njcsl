@@ -197,8 +197,8 @@
     width: calc(var(--mark) * var(--ring-ratio));
     aspect-ratio: 1;
     border-radius: 9999px;
-    background: #ffffff;
-    border: 1.5px solid #dde5e1;
+    background: var(--card);
+    border: 1.5px solid var(--border);
     animation: hero-intro-fly-ring 2.2s both;
   }
 
@@ -210,7 +210,7 @@
     font-size: clamp(1.5rem, 5vmin, 2.75rem);
     font-weight: 600;
     letter-spacing: -0.02em;
-    color: #0a1512;
+    color: var(--foreground);
     animation: hero-intro-name 1.45s ease-out both;
   }
 

@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils"
  * (`Drift`).
  */
 
-const INK = "fill-white stroke-[#dde5e1]"
+const INK = "fill-[var(--card)] stroke-[var(--border)]"
 
 function Card({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
   return (
@@ -31,7 +31,7 @@ function Wire({ d, slow = false }: { d: string; slow?: boolean }) {
       strokeWidth={2}
       strokeDasharray="4 9"
       strokeLinecap="round"
-      className={cn("hs-wire stroke-[#cfdbd5]", slow && "hs-wire-slow")}
+      className={cn("hs-wire stroke-[var(--border)]", slow && "hs-wire-slow")}
     />
   )
 }
@@ -61,8 +61,8 @@ function Traveller({
 function ContestChip({ label, width = 104 }: { label: string; width?: number }) {
   return (
     <>
-      <rect x={-width / 2} y={-15} width={width} height={30} rx={15} className="fill-[#047857]" />
-      <text textAnchor="middle" y={4.5} fontSize={13} fontWeight={500} className="fill-white">
+      <rect x={-width / 2} y={-15} width={width} height={30} rx={15} className="fill-[var(--primary)]" />
+      <text textAnchor="middle" y={4.5} fontSize={13} fontWeight={500} className="fill-[var(--primary-foreground)]">
         {label}
       </text>
     </>
@@ -70,13 +70,13 @@ function ContestChip({ label, width = 104 }: { label: string; width?: number }) 
 }
 
 function PageDot() {
-  return <rect x={-12} y={-15} width={24} height={30} rx={5} className="fill-[#047857]" />
+  return <rect x={-12} y={-15} width={24} height={30} rx={5} className="fill-[var(--primary)]" />
 }
 
 function CheckDot() {
   return (
     <>
-      <circle r={11} className="fill-[#10b981]" />
+      <circle r={11} className="fill-[var(--primary)]" />
       <path
         d="M-5 0 L-1.5 3.5 L5 -3.5"
         fill="none"
@@ -95,8 +95,8 @@ function PracticeCard({ x, y, w }: { x: number; y: number; w: number }) {
   return (
     <g className="hs-sway">
       <Card x={x} y={y} w={w} h={152} />
-      <rect x={x + 18} y={y + 18} width={22} height={28} rx={4} className="fill-[#047857]/15" />
-      <text x={x + 50} y={y + 37} fontSize={15} fontWeight={500} className="fill-[#0a1512]">
+      <rect x={x + 18} y={y + 18} width={22} height={28} rx={4} className="fill-[var(--primary)]/15" />
+      <text x={x + 50} y={y + 37} fontSize={15} fontWeight={500} className="fill-[var(--foreground)]">
         Practice Contest.pdf
       </text>
       {lines.map((part, i) => (
@@ -117,7 +117,7 @@ function PracticeCard({ x, y, w }: { x: number; y: number; w: number }) {
         width={w - 20}
         height={3}
         rx={1.5}
-        className="hs-scan fill-[#047857]"
+        className="hs-scan fill-[var(--primary)]"
       />
     </g>
   )
@@ -134,7 +134,7 @@ function ScheduleCard({ x, y, w }: { x: number; y: number; w: number }) {
   return (
     <g className="hs-sway" style={{ animationDelay: "-2s" }}>
       <Card x={x} y={y} w={w} h={214} />
-      <text x={x + 18} y={y + 32} fontSize={15} fontWeight={500} className="fill-[#0a1512]">
+      <text x={x + 18} y={y + 32} fontSize={15} fontWeight={500} className="fill-[var(--foreground)]">
         HackerRank
       </text>
       {rows.map((row, i) => (
@@ -145,9 +145,9 @@ function ScheduleCard({ x, y, w }: { x: number; y: number; w: number }) {
             width={w - 24}
             height={32}
             rx={9}
-            className="fill-[#f5f8f6]"
+            className="fill-[var(--surface)]"
           />
-          <text x={x + 24} y={y + 69 + i * 39} fontSize={13} className="fill-[#3b4a44]">
+          <text x={x + 24} y={y + 69 + i * 39} fontSize={13} className="fill-[var(--muted-foreground)]">
             {row.label}
           </text>
           <text
@@ -155,7 +155,7 @@ function ScheduleCard({ x, y, w }: { x: number; y: number; w: number }) {
             y={y + 69 + i * 39}
             fontSize={12}
             textAnchor="end"
-            className="fill-[#047857]"
+            className="fill-[var(--primary)]"
           >
             {row.date}
           </text>
@@ -172,19 +172,19 @@ function ResultsCard({ x, y }: { x: number; y: number }) {
   return (
     <g className="hs-sway" style={{ animationDelay: "-3.5s" }}>
       <Card x={x} y={y} w={232} h={172} />
-      <text x={x + 18} y={y + 31} fontSize={15} fontWeight={500} className="fill-[#0a1512]">
+      <text x={x + 18} y={y + 31} fontSize={15} fontWeight={500} className="fill-[var(--foreground)]">
         Season Results
       </text>
       {students.map((who, i) => (
         <g key={who}>
-          <circle cx={x + 34} cy={y + 67 + i * 39} r={14} className="fill-[#047857]/15" />
+          <circle cx={x + 34} cy={y + 67 + i * 39} r={14} className="fill-[var(--primary)]/15" />
           <text
             x={x + 34}
             y={y + 71 + i * 39}
             fontSize={10}
             fontWeight={600}
             textAnchor="middle"
-            className="fill-[#047857]"
+            className="fill-[var(--primary)]"
           >
             {who}
           </text>
@@ -194,7 +194,7 @@ function ResultsCard({ x, y }: { x: number; y: number }) {
             width={70}
             height={22}
             rx={7}
-            className="fill-[#eef3f0]"
+            className="fill-[var(--surface)]"
           />
           <rect
             x={x + 60}
@@ -202,7 +202,7 @@ function ResultsCard({ x, y }: { x: number; y: number }) {
             width={70}
             height={22}
             rx={7}
-            className="hs-cell fill-[#10b981]/20"
+            className="hs-cell fill-[var(--primary)]/20"
             style={{ animationDelay: `${7.7 + i * 0.4}s` }}
           />
           <text
@@ -211,7 +211,7 @@ function ResultsCard({ x, y }: { x: number; y: number }) {
             fontSize={13}
             fontWeight={500}
             textAnchor="middle"
-            className="hs-cell fill-[#0a1512]"
+            className="hs-cell fill-[var(--foreground)]"
             style={{ animationDelay: `${7.9 + i * 0.4}s` }}
           >
             {marks[i]} / 5
@@ -232,7 +232,7 @@ function Students({ x, y, gap, r = 24 }: { x: number; y: number; gap: number; r?
             cx={x + i * gap}
             cy={y}
             r={r}
-            className="fill-white stroke-[#dde5e1]"
+            className="fill-[var(--card)] stroke-[var(--border)]"
             strokeWidth={1.5}
           />
           <text
@@ -241,7 +241,7 @@ function Students({ x, y, gap, r = 24 }: { x: number; y: number; gap: number; r?
             fontSize={r * 0.54}
             fontWeight={600}
             textAnchor="middle"
-            className="fill-[#596b64]"
+            className="fill-[var(--muted-foreground)]"
           >
             {who}
           </text>
@@ -265,7 +265,7 @@ function Hub({ cx, cy, r }: { cx: number; cy: number; r: number }) {
         cx={cx}
         cy={cy}
         r={r}
-        className="hs-ring fill-[#047857]/10"
+        className="hs-ring fill-[var(--primary)]/10"
         style={{ transformOrigin: `${cx}px ${cy}px` }}
       />
       <g className="hs-orbit" style={{ transformOrigin: `${cx}px ${cy}px` }}>
@@ -277,27 +277,27 @@ function Hub({ cx, cy, r }: { cx: number; cy: number; r: number }) {
           strokeWidth={1.5}
           strokeDasharray="3 9"
           strokeLinecap="round"
-          className="stroke-[#dde5e1]"
+          className="stroke-[var(--border)]"
         />
-        <circle cx={cx + orbit} cy={cy} r={r * 0.11} className="fill-[#047857]" />
+        <circle cx={cx + orbit} cy={cy} r={r * 0.11} className="fill-[var(--primary)]" />
         <circle
           cx={cx - orbit * 0.5}
           cy={cy + orbit * 0.866}
           r={r * 0.09}
-          className="fill-[#10b981]"
+          className="fill-[var(--primary)]"
         />
         <circle
           cx={cx - orbit * 0.5}
           cy={cy - orbit * 0.866}
           r={r * 0.07}
-          className="fill-[#047857]/40"
+          className="fill-[var(--primary)]/40"
         />
       </g>
       <circle
         cx={cx}
         cy={cy}
         r={r}
-        className="fill-white stroke-[#dde5e1]"
+        className="fill-[var(--card)] stroke-[var(--border)]"
         strokeWidth={1.5}
       />
       <image href="/favicon.png" x={cx - r * 0.62} y={cy - r * 0.62} width={r * 1.24} height={r * 1.24} />
@@ -306,7 +306,7 @@ function Hub({ cx, cy, r }: { cx: number; cy: number; r: number }) {
 }
 
 const CHIP =
-  "whitespace-nowrap rounded-full border border-[#e4eae7] bg-white px-3 py-1 text-xs text-[#9aa8a2]"
+  "whitespace-nowrap rounded-full border border-[var(--border)] bg-card px-3 py-1 text-xs text-muted-foreground"
 
 const FLOATERS: {
   at: string
@@ -317,19 +317,19 @@ const FLOATERS: {
   what: React.ReactNode
 }[] = [
   { at: "3%", time: 21, start: -3, sway: 34, what: <span className={CHIP}>Contest #1</span> },
-  { at: "10%", time: 17, start: -11, sway: -22, wide: true, what: <span className="block h-3 w-3 rounded-full bg-[#047857]/20" /> },
-  { at: "17%", time: 24, start: -16, sway: 40, what: <span className="block h-10 w-8 rounded-md border border-[#e4eae7] bg-white" /> },
+  { at: "10%", time: 17, start: -11, sway: -22, wide: true, what: <span className="block h-3 w-3 rounded-full bg-[var(--primary)]/20" /> },
+  { at: "17%", time: 24, start: -16, sway: 40, what: <span className="block h-10 w-8 rounded-md border border-[var(--border)] bg-card" /> },
   { at: "24%", time: 19, start: -6, sway: -30, wide: true, what: <span className={CHIP}>Oct 19</span> },
-  { at: "32%", time: 26, start: -20, sway: 26, what: <span className="block h-2.5 w-2.5 rounded-full bg-[#10b981]/30" /> },
+  { at: "32%", time: 26, start: -20, sway: 26, what: <span className="block h-2.5 w-2.5 rounded-full bg-[var(--primary)]/30" /> },
   { at: "40%", time: 20, start: -1, sway: -36, wide: true, what: <span className={CHIP}>Junior</span> },
-  { at: "47%", time: 23, start: -13, sway: 24, what: <span className="grid h-7 w-7 place-items-center rounded-full bg-[#10b981]/15"><Check className="h-3.5 w-3.5 text-[#059669]" /></span> },
-  { at: "55%", time: 18, start: -8, sway: -26, wide: true, what: <span className="block h-4 w-4 rounded-full bg-[#047857]/15" /> },
+  { at: "47%", time: 23, start: -13, sway: 24, what: <span className="grid h-7 w-7 place-items-center rounded-full bg-[var(--primary)]/15"><Check className="h-3.5 w-3.5 text-[var(--primary)]" /></span> },
+  { at: "55%", time: 18, start: -8, sway: -26, wide: true, what: <span className="block h-4 w-4 rounded-full bg-[var(--primary)]/15" /> },
   { at: "62%", time: 25, start: -18, sway: 38, what: <span className={CHIP}>5 / 5</span> },
-  { at: "69%", time: 16, start: -4, sway: -20, wide: true, what: <span className="block h-10 w-8 rounded-md border border-[#e4eae7] bg-white" /> },
+  { at: "69%", time: 16, start: -4, sway: -20, wide: true, what: <span className="block h-10 w-8 rounded-md border border-[var(--border)] bg-card" /> },
   { at: "76%", time: 22, start: -10, sway: 30, what: <span className={CHIP}>Contest #2</span> },
-  { at: "83%", time: 19, start: -15, sway: -34, wide: true, what: <span className="block h-3 w-3 rounded-full bg-[#10b981]/25" /> },
+  { at: "83%", time: 19, start: -15, sway: -34, wide: true, what: <span className="block h-3 w-3 rounded-full bg-[var(--primary)]/25" /> },
   { at: "89%", time: 24, start: -7, sway: 22, what: <span className={CHIP}>Finals</span> },
-  { at: "95%", time: 20, start: -17, sway: -28, wide: true, what: <span className="grid h-7 w-7 place-items-center rounded-full bg-[#047857]/10"><Check className="h-3.5 w-3.5 text-[#047857]/60" /></span> },
+  { at: "95%", time: 20, start: -17, sway: -28, wide: true, what: <span className="grid h-7 w-7 place-items-center rounded-full bg-[var(--primary)]/10"><Check className="h-3.5 w-3.5 text-[var(--primary)]/60" /></span> },
 ]
 
 /** Pieces of a season floating up the panel, faint enough to read words over. */

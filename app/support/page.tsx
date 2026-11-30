@@ -112,7 +112,7 @@ export default function SupportPage() {
                     data-tilt
                     className="glass glass-hover spotlight flex items-start gap-4 rounded-2xl p-5"
                   >
-                    <div className="flex-shrink-0 rounded-xl border border-emerald-600/15 bg-white/60 p-2.5 text-primary">
+                    <div className="flex-shrink-0 rounded-xl border border-border bg-accent p-2.5 text-primary">
                       <item.icon className="h-5 w-5" />
                     </div>
                     <div>
@@ -127,7 +127,7 @@ export default function SupportPage() {
                 ))}
               </div>
 
-              <div className="mt-8 flex items-start gap-3 rounded-2xl border border-emerald-600/15 bg-white/60 p-5">
+              <div className="mt-8 flex items-start gap-3 rounded-2xl border border-border bg-accent p-5">
                 <Receipt className="mt-0.5 h-5 w-5 flex-shrink-0 text-primary" />
                 <p className="text-sm leading-relaxed text-muted-foreground">
                   NJCSL is a 501(c)(3) non-profit fiscally sponsored by Hack
@@ -193,7 +193,7 @@ export default function SupportPage() {
                 className="glass-hover"
               >
                 <CardContent className="flex h-full flex-col p-7">
-                  <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-emerald-600/15 bg-white/60 text-primary">
+                  <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-accent text-primary">
                     <way.icon className="h-6 w-6" />
                   </div>
                   <h3 className="text-base font-bold text-foreground">

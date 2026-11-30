@@ -219,7 +219,7 @@ export default function HomePage() {
                   key={division.name}
                   data-reveal
                   data-reveal-group="divisions"
-                  className="glass-hover spotlight bg-white p-7"
+                  className="glass-hover spotlight bg-card p-7"
                 >
                   <division.icon
                     className="h-5 w-5 text-primary"
@@ -293,7 +293,7 @@ export default function HomePage() {
                   key={item.text}
                   data-reveal
                   data-reveal-group="included"
-                  className="flex items-start gap-4 bg-white px-7 py-6"
+                  className="flex items-start gap-4 bg-card px-7 py-6"
                 >
                   <Check
                     className="mt-0.5 h-4 w-4 shrink-0 text-primary"

@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { InteractiveEffects } from "@/components/interactive-effects";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { THEME_INIT_SCRIPT } from "@/components/theme-toggle";
 
 const quicksand = Quicksand({
   subsets: ["latin"],
@@ -38,7 +39,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${quicksand.variable} light bg-background`}>
+    <html
+      lang="en"
+      className={`${quicksand.variable} bg-background`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Runs before first paint so a dark-theme reader never sees a white
+            flash. dangerouslySetInnerHTML is the only way to inline it. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="font-sans antialiased selection:bg-primary/20 selection:text-primary">
         {/* `[data-reveal]` hides itself and waits for an observer to say it is
             visible. Without JS that observer never runs, so everything below

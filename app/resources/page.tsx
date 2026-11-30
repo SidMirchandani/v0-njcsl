@@ -80,7 +80,7 @@ export default function ResourcesPage() {
         <div className="mx-auto max-w-5xl px-6">
           <Card className="glass-hover">
             <CardContent className="flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:p-8">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white/60 border border-emerald-600/15 text-primary">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-accent border border-border text-primary">
                 <BookOpen className="h-6 w-6" />
               </div>
               <div className="flex-1">
@@ -131,7 +131,7 @@ export default function ResourcesPage() {
                 <CardContent className="p-0">
                   <div className="border-b border-emerald-600/10 p-5">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/60 border border-emerald-600/15 text-primary">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent border border-border text-primary">
                         <division.icon className="h-5 w-5" />
                       </div>
                       <div>

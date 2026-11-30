@@ -74,7 +74,7 @@ export function HeroStage({ children }: { children: ReactNode }) {
         <p className="hero-intro-name">NJCSL</p>
       </div>
       <div ref={panel} className="origin-top will-change-transform">
-        <div className="hero-panel relative overflow-hidden rounded-3xl bg-white border border-border h-[calc(100svh-1.5rem)] min-h-[32rem]">
+        <div className="hero-panel relative overflow-hidden rounded-3xl bg-card border border-border h-[calc(100svh-1.5rem)] min-h-[32rem]">
           {/* There from the first moment, behind the mark as well. */}
           <div aria-hidden className="absolute inset-0 pointer-events-none">
             <span className="hs-glow hs-glow-emerald" />

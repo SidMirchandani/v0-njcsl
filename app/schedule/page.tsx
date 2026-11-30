@@ -94,8 +94,8 @@ export default function SchedulePage() {
                   <div
                     className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${
                       item.type === "finals"
-                        ? "bg-primary/85 backdrop-blur-md border border-white/40 text-primary-foreground"
-                        : "bg-white/60 border border-emerald-600/15 text-primary"
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-accent border border-border text-primary"
                     }`}
                   >
                     {item.type === "finals" ? (
