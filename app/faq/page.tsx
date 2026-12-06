@@ -130,6 +130,20 @@ const sections: { title: string; items: QA[] }[] = [
         ),
       },
       {
+        id: "early-deadline",
+        q: "Why is NJCSL's contest deadline earlier than ACSL's official deadline?",
+        a: (
+          <>
+            NJCSL is free, so many students sign up, but team spots are
+            limited and some students who register never take a contest. Our
+            earlier deadline encourages everyone to take each contest sooner.
+            If a student hasn&rsquo;t taken a contest by our deadline, we may
+            give their spot to a student on the waitlist, who still has time
+            to compete before ACSL&rsquo;s official deadline.
+          </>
+        ),
+      },
+      {
         id: "hackerrank-link",
         q: "My HackerRank link is no longer working?",
         a: (
