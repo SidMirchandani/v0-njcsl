@@ -40,7 +40,7 @@ const sections: { title: string; items: QA[] }[] = [
         a: (
           <>
             Any New Jersey student in grades K–12. You don&rsquo;t need a
-            school team or a teacher sponsor — just{" "}
+            school team or a teacher sponsor. Just{" "}
             <a href={REGISTER_URL} target="_blank" rel="noopener noreferrer" className={linkCls}>
               register
             </a>
@@ -67,7 +67,7 @@ const sections: { title: string; items: QA[] }[] = [
         a: (
           <>
             Only one: students who qualify for the Finals pay $35 directly to
-            ACSL. Need-based help is available — email <Mailto />.
+            ACSL. Need-based help is available. Email <Mailto />.
           </>
         ),
       },
@@ -80,10 +80,10 @@ const sections: { title: string; items: QA[] }[] = [
         q: "Which division should I pick?",
         a: (
           <ul className="list-disc space-y-1 pl-5">
-            <li><strong>Elementary</strong> — elementary school students starting out in CS</li>
-            <li><strong>Classroom</strong> — theory only, open to any grade</li>
-            <li><strong>Junior</strong> — middle school</li>
-            <li><strong>Intermediate</strong> — high school</li>
+            <li><strong>Elementary</strong>: elementary school students starting out in CS</li>
+            <li><strong>Classroom</strong>: theory only, open to any grade</li>
+            <li><strong>Junior</strong>: middle school</li>
+            <li><strong>Intermediate</strong>: high school</li>
           </ul>
         ),
       },
@@ -105,7 +105,7 @@ const sections: { title: string; items: QA[] }[] = [
         a: (
           <>
             There are four contests a season, all on HackerRank. Each has a
-            window — take it any time inside it, before 11:59pm on the last day.
+            window, and you can take it any time before 11:59pm on the last day.
           </>
         ),
       },
@@ -173,13 +173,13 @@ const sections: { title: string; items: QA[] }[] = [
     items: [
       {
         q: "Can my school partner with NJCSL?",
-        a: <>Yes — email <Mailto /> and we&rsquo;ll set it up with you.</>,
+        a: <>Yes. Email <Mailto /> and we&rsquo;ll set it up with you.</>,
       },
       {
         q: "How can I support NJCSL?",
         a: (
           <>
-            <Link href="/support" className={linkCls}>Donate</Link> — gifts are
+            <Link href="/support" className={linkCls}>Donate</Link>. Gifts are
             tax-deductible, and every dollar is visible on our{" "}
             <a href="https://hcb.hackclub.com/njcsl" target="_blank" rel="noopener noreferrer" className={linkCls}>
               public ledger
