@@ -187,7 +187,7 @@ export default function ContactPage() {
               Have Questions?
             </h2>
             <p className="mt-3 text-base text-muted-foreground">
-              Reach out to our team directly. We typically respond within 1-2
+              Reach out to our team directly. We typically respond within 2–3
               business days.
             </p>
             <div className="mt-6 inline-flex items-center gap-2 glass rounded-xl px-6 py-3">
