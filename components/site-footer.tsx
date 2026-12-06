@@ -12,6 +12,7 @@ const footerLinks = {
     { name: "Schedule", href: "/schedule" },
     { name: "Resources", href: "/resources" },
     { name: "FAQ", href: "/faq" },
+    { name: "Sponsors", href: "/sponsors" },
     { name: "Register", href: "https://forms.gle/hv5LPPbVb1rhn7kt5", external: true },
   ],
   external: [

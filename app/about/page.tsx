@@ -12,37 +12,15 @@ import {
   Trophy,
 } from "lucide-react"
 
+import { advisors, directors, founders } from "@/lib/team"
+
 export const metadata: Metadata = {
   title: "About",
   description:
     "Learn about the New Jersey Computer Science League, our mission, and the team behind NJCSL.",
 }
 
-const advisors = [
-  {
-    name: "Deepika Macherla",
-    role: "ACSL Advisor",
-    subtitle: "Regulatory Business Analyst",
-  },
-  {
-    name: "Ali Khan",
-    role: "Outreach Advisor",
-    subtitle: "Lead QA Analyst",
-  },
-]
 
-const founders = [
-  {
-    name: "Siddharth Mirchandani",
-    role: "Co-Founder & President",
-    subtitle: "Edison Academy Magnet School",
-  },
-  {
-    name: "Ansh Shah",
-    role: "Co-Founder & Vice President",
-    subtitle: "John P. Stevens High School",
-  },
-]
 
 const lastYearResults = [
   {
@@ -65,23 +43,6 @@ const lastYearResults = [
   },
 ]
 
-const directors = [
-  {
-    name: "Selena Shanker",
-    role: "North Jersey Region Director",
-    subtitle: "Summit High School",
-  },
-  {
-    name: "TBD",
-    role: "Central Jersey Region Director",
-    subtitle: "",
-  },
-  {
-    name: "TBD",
-    role: "South Jersey Region Director",
-    subtitle: "",
-  },
-]
 
 export default function AboutPage() {
   return (
