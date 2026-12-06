@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import type { ReactNode } from "react"
 import { ChevronDown, Mail } from "lucide-react"
+import { FaqDeepLinks, CopyQuestionLink } from "@/components/faq-deep-links"
 
 export const metadata: Metadata = {
   title: "FAQ",
@@ -19,13 +20,14 @@ const Mailto = () => (
   </a>
 )
 
-type QA = { q: string; a: ReactNode }
+type QA = { id: string; q: string; a: ReactNode }
 
 const sections: { title: string; items: QA[] }[] = [
   {
     title: "Getting started",
     items: [
       {
+        id: "what-is-njcsl",
         q: "What is NJCSL?",
         a: (
           <>
@@ -36,6 +38,7 @@ const sections: { title: string; items: QA[] }[] = [
         ),
       },
       {
+        id: "who-can-join",
         q: "Who can join?",
         a: (
           <>
@@ -54,6 +57,7 @@ const sections: { title: string; items: QA[] }[] = [
     title: "Cost",
     items: [
       {
+        id: "cost",
         q: "How much does it cost?",
         a: (
           <>
@@ -63,6 +67,7 @@ const sections: { title: string; items: QA[] }[] = [
         ),
       },
       {
+        id: "fees",
         q: "Are there any fees at all?",
         a: (
           <>
@@ -77,6 +82,7 @@ const sections: { title: string; items: QA[] }[] = [
     title: "Divisions",
     items: [
       {
+        id: "divisions",
         q: "Which division should I pick?",
         a: (
           <ul className="list-disc space-y-1 pl-5">
@@ -88,10 +94,12 @@ const sections: { title: string; items: QA[] }[] = [
         ),
       },
       {
+        id: "switch-division",
         q: "Can I switch divisions?",
         a: <>No. Your division is set for the season once you register.</>,
       },
       {
+        id: "multiple-divisions",
         q: "Can I enter more than one division?",
         a: <>No. Each student competes in one division.</>,
       },
@@ -101,6 +109,7 @@ const sections: { title: string; items: QA[] }[] = [
     title: "Contests",
     items: [
       {
+        id: "how-contests-work",
         q: "How do contests work?",
         a: (
           <>
@@ -110,6 +119,7 @@ const sections: { title: string; items: QA[] }[] = [
         ),
       },
       {
+        id: "contest-dates",
         q: "When are the contests?",
         a: (
           <>
@@ -120,6 +130,7 @@ const sections: { title: string; items: QA[] }[] = [
         ),
       },
       {
+        id: "hackerrank-link",
         q: "My HackerRank link is no longer working?",
         a: (
           <>
@@ -134,6 +145,7 @@ const sections: { title: string; items: QA[] }[] = [
     title: "Teams & Finals",
     items: [
       {
+        id: "teams",
         q: "How are teams formed?",
         a: (
           <>
@@ -143,6 +155,7 @@ const sections: { title: string; items: QA[] }[] = [
         ),
       },
       {
+        id: "finals",
         q: "How do I qualify for the Finals?",
         a: (
           <>
@@ -157,6 +170,7 @@ const sections: { title: string; items: QA[] }[] = [
     title: "Preparing",
     items: [
       {
+        id: "prepare",
         q: "How do I prepare?",
         a: (
           <>
@@ -172,10 +186,12 @@ const sections: { title: string; items: QA[] }[] = [
     title: "Schools, parents & support",
     items: [
       {
+        id: "school-partner",
         q: "Can my school partner with NJCSL?",
         a: <>Yes. Email <Mailto /> and we&rsquo;ll set it up with you.</>,
       },
       {
+        id: "support",
         q: "How can I support NJCSL?",
         a: (
           <>
@@ -189,6 +205,7 @@ const sections: { title: string; items: QA[] }[] = [
         ),
       },
       {
+        id: "contact",
         q: "How do I contact you?",
         a: <>Email <Mailto />. We reply within 2–3 business days.</>,
       },
@@ -224,6 +241,8 @@ export default function FAQPage() {
         </div>
       </section>
 
+      <FaqDeepLinks />
+
       {/* FAQ List */}
       <section className="bg-surface border-y border-border py-20 sm:py-24">
         <div className="mx-auto flex max-w-3xl flex-col gap-12 px-6">
@@ -235,8 +254,9 @@ export default function FAQPage() {
               <div className="flex flex-col gap-3">
                 {section.items.map((item) => (
                   <details
-                    key={item.q}
-                    className="group glass glass-hover rounded-2xl border border-border"
+                    key={item.id}
+                    id={item.id}
+                    className="group glass glass-hover scroll-mt-28 rounded-2xl border border-border target:border-primary"
                   >
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-foreground [&::-webkit-details-marker]:hidden">
                       {item.q}
@@ -244,6 +264,9 @@ export default function FAQPage() {
                     </summary>
                     <div className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground">
                       {item.a}
+                      <div className="mt-4">
+                        <CopyQuestionLink id={item.id} />
+                      </div>
                     </div>
                   </details>
                 ))}
