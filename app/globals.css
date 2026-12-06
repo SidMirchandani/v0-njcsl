@@ -15,20 +15,20 @@
   --popover: #ffffff;
   --popover-foreground: #1b1a17;
   /* Deeper than the old #059669: reads institutional rather than neon. */
-  --primary: #047857;
+  --primary: #05976a;
   --primary-foreground: #ffffff;
   --secondary: #f0fdf4;
   --secondary-foreground: #065f46;
   --muted: #f3efe7;
   --muted-foreground: #5f5b53;
   --accent: #ecfdf5;
-  --accent-foreground: #047857;
+  --accent-foreground: #05976a;
   --destructive: #b91c1c;
   --destructive-foreground: #ffffff;
   --border: #e5dfd3;
   --input: #e5dfd3;
-  --ring: #047857;
-  --chart-1: #047857;
+  --ring: #05976a;
+  --chart-1: #05976a;
   --chart-2: #0ea5e9;
   --chart-3: #6366f1;
   --chart-4: #f59e0b;
@@ -36,15 +36,15 @@
   --radius: 0.75rem;
   --sidebar: #ffffff;
   --sidebar-foreground: #0a1512;
-  --sidebar-primary: #047857;
+  --sidebar-primary: #05976a;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #f0fdf4;
   --sidebar-accent-foreground: #065f46;
   --sidebar-border: #e5dfd3;
-  --sidebar-ring: #047857;
+  --sidebar-ring: #05976a;
 
   /* Deep grounds for full-bleed bands */
-  --band-deep: #064a37;
+  --band-deep: #05553d;
   --band-ink: #0a1210;
 
   /* One easing curve for the whole site. Decelerating, no overshoot — the
@@ -254,7 +254,7 @@ h3 {
 .texture-grid,
 .texture-grid-dark,
 .texture-fade {
-  background: none;
+  background-image: none;
   mask-image: none;
 }
 

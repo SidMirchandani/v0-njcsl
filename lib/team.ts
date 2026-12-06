@@ -13,24 +13,6 @@ export const founders = [
   },
 ]
 
-export const directors = [
-  {
-    name: "Selena Shanker",
-    role: "North Jersey Region Director",
-    subtitle: "Summit High School",
-  },
-  {
-    name: "TBD",
-    role: "Central Jersey Region Director",
-    subtitle: "",
-  },
-  {
-    name: "TBD",
-    role: "South Jersey Region Director",
-    subtitle: "",
-  },
-]
-
 export const advisors = [
   {
     name: "Deepika Macherla",

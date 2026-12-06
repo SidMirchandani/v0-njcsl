@@ -2,7 +2,7 @@ import Link from "next/link"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { DonateEmbed } from "@/components/donate-embed"
 import { XyzLogo } from "@/components/sponsor-logos"
-import { founders, directors } from "@/lib/team"
+import { founders, advisors } from "@/lib/team"
 
 const REGISTER_URL = "https://forms.gle/hv5LPPbVb1rhn7kt5"
 const LEDGER_URL = "https://hcb.hackclub.com/njcsl"
@@ -83,7 +83,7 @@ function SectionHead({ title, sub }: { title: string; sub?: string }) {
 }
 
 export default function HomePage() {
-  const team = [...founders, ...directors.filter((d) => d.name !== "TBD")]
+  const team = [...founders, ...advisors]
 
   return (
     <>
@@ -254,9 +254,9 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-6">
           <SectionHead
             title="Run by students"
-            sub="NJCSL is organized by New Jersey high school students, with adult advisors."
+            sub="Founded and run by New Jersey high school students, with two adult advisors."
           />
-          <ul className="grid gap-5 sm:grid-cols-3">
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {team.map((m) => (
               <li key={m.name} className="glass rounded-lg p-6">
                 <p className="font-semibold text-foreground">{m.name}</p>

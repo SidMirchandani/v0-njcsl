@@ -56,7 +56,7 @@ const otherWays = [
   {
     icon: Mail,
     title: "Volunteer or advise",
-    desc: "Regional directors and advisors keep the league running. We're always looking for more.",
+    desc: "Students, advisors and volunteers keep the league running. We're always looking for more help.",
     href: "/contact",
     cta: "Get in touch",
   },

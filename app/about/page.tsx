@@ -12,7 +12,7 @@ import {
   Trophy,
 } from "lucide-react"
 
-import { advisors, directors, founders } from "@/lib/team"
+import { advisors, founders } from "@/lib/team"
 
 export const metadata: Metadata = {
   title: "About",
@@ -305,45 +305,6 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* Regional Directors */}
-          <div className="mx-auto mt-12 max-w-5xl">
-            <h3 className="mb-6 text-center text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Regional Directors
-            </h3>
-            <div className="mx-auto grid max-w-3xl gap-4 sm:grid-cols-3">
-              {directors.map((member) => (
-                <Card
-                  key={member.role}
-                  data-reveal
-                  data-reveal-group="directors"
-                  className="glass-hover text-center"
-                >
-                  <CardContent className="p-6">
-                    <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-base font-bold text-primary-foreground">
-                      {member.name === "TBD"
-                        ? "?"
-                        : member.name
-                            .split(" ")
-                            .map((n) => n[0])
-                            .join("")
-                            .slice(0, 2)}
-                    </div>
-                    <h4 className="text-base font-semibold text-foreground">
-                      {member.name}
-                    </h4>
-                    <p className="mt-1 text-sm font-medium text-primary">
-                      {member.role}
-                    </p>
-                    {member.subtitle && (
-                      <p className="mt-1 text-xs text-muted-foreground">
-                        {member.subtitle}
-                      </p>
-                    )}
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 
