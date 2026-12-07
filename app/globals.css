@@ -344,3 +344,40 @@ h3 {
     opacity: 0;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Switching theme
+   The new theme spreads out of the toggle as a circle instead of the whole
+   screen flipping at once. The browser's default cross-fade is off so the
+   circle is the only thing moving. See ThemeToggle.
+--------------------------------------------------------------------------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Declared here rather than started from script so it is one of the
+   transition's own animations: the transition then stays open until the
+   circle reaches the far corner, in every browser. Centre and radius are set
+   on <html> by ThemeToggle. An even ease-in-out: a strong ease-out covers
+   most of the screen at once and then crawls through the far corner. */
+:root.theme-switching::view-transition-new(root) {
+  animation: theme-reveal 600ms cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0px at var(--vt-x) var(--vt-y));
+  }
+  to {
+    clip-path: circle(var(--vt-r) at var(--vt-x) var(--vt-y));
+  }
+}
+
+/* While the theme switches, nothing else animates. */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}

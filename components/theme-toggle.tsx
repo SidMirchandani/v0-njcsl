@@ -1,10 +1,15 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useState, type MouseEvent } from "react"
+import { flushSync } from "react-dom"
 import { Moon, Sun } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 export type Theme = "light" | "dark"
+
+type ViewTransitionDocument = Document & {
+  startViewTransition?: (update: () => void) => { finished: Promise<void> }
+}
 
 /**
  * The script that runs before first paint, inlined in <head>. It has to set
@@ -62,10 +67,60 @@ export function ThemeToggle({ className }: { className?: string }) {
     return () => media.removeEventListener("change", onSystemChange)
   }, [])
 
-  const toggle = () => {
+  /**
+   * The new theme grows out of the button as a circle, via the View
+   * Transitions API: the browser snapshots the page, the theme flips
+   * underneath, and the new snapshot is revealed through an expanding clip.
+   * Where the API is missing, or less motion is asked for, it just switches.
+   * Same approach as Modern Classroom's toggle.
+   */
+  const toggle = (event: MouseEvent<HTMLButtonElement>) => {
     const next: Theme = theme === "dark" ? "light" : "dark"
-    apply(next)
-    setTheme(next)
+    const doc = document as ViewTransitionDocument
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+    if (!doc.startViewTransition || still) {
+      apply(next)
+      setTheme(next)
+      return
+    }
+
+    const rect = event.currentTarget.getBoundingClientRect()
+    const x = rect.left + rect.width / 2
+    const y = rect.top + rect.height / 2
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    )
+
+    // Every other transition is off for the length of the switch. Buttons and
+    // links ease their colours, and the new snapshot is live, so inside the
+    // circle the theme would still be fading in as the circle grew. With them
+    // off, what the circle reveals is already final.
+    const root = document.documentElement
+    root.classList.add("theme-switching")
+
+    // The circle is a CSS animation on the transition itself (`theme-reveal`
+    // in globals.css), not one started from here: a transition ends when the
+    // browser's own animations do, and a script-started animation does not
+    // reliably hold it open (on phones the circle could stop halfway and the
+    // page snap). This only says where it grows from and how far.
+    root.style.setProperty("--vt-x", `${x}px`)
+    root.style.setProperty("--vt-y", `${y}px`)
+    root.style.setProperty("--vt-r", `${radius}px`)
+
+    // flushSync so the "after" snapshot really has the new theme in it,
+    // including this button's own label.
+    const transition = doc.startViewTransition(() => {
+      flushSync(() => {
+        apply(next)
+        setTheme(next)
+      })
+    })
+
+    transition.finished
+      .catch(() => {})
+      .finally(() => root.classList.remove("theme-switching"))
   }
 
   return (
