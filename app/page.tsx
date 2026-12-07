@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { DonateEmbed } from "@/components/donate-embed"
-import { XyzLogo } from "@/components/sponsor-logos"
+import { HackClubLogo, XyzLogo } from "@/components/sponsor-logos"
 import { founders, advisors } from "@/lib/team"
 
 const REGISTER_URL = "https://forms.gle/hv5LPPbVb1rhn7kt5"
@@ -40,14 +40,17 @@ const pillars = [
 
 const steps = [
   {
+    when: "Open now",
     title: "Register",
     body: "Fill out one form. We place you on an NJCSL team in your division.",
   },
   {
+    when: "Oct 19 – May 23",
     title: "Take four contests",
     body: "Each contest is open for weeks on HackerRank. Contest #1 has an earlier NJCSL deadline of Dec 15.",
   },
   {
+    when: "May 29",
     title: "Go to Finals",
     body: "Top scorers are invited to the ACSL Finals on May 29. ACSL charges finalists $35.",
   },
@@ -133,10 +136,10 @@ export default function HomePage() {
               {season.map((row) => (
                 <div key={row.event} className="flex items-center justify-between py-3">
                   <dt className="text-sm text-foreground">{row.event}</dt>
-                  <dd className="text-right text-sm tabular-nums text-muted-foreground">
+                  <dd className="text-right font-mono text-[0.8125rem] tabular-nums text-muted-foreground">
                     {row.window}
                     {row.note && (
-                      <span className="block text-xs font-semibold text-primary">
+                      <span className="block font-sans text-xs font-semibold text-primary">
                         ({row.note})
                       </span>
                     )}
@@ -159,25 +162,32 @@ export default function HomePage() {
       <section className="border-y border-border">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-6 py-8 sm:flex-row sm:justify-between">
           <p className="text-sm text-muted-foreground">Supported by</p>
-          <div className="flex items-center gap-10 text-foreground/70">
-            <a
-              href="https://hackclub.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-semibold hover:text-foreground"
-            >
-              Hack Club <span className="font-normal text-muted-foreground">(fiscal sponsor)</span>
-            </a>
-            <a
-              href="https://gen.xyz"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-foreground"
-              aria-label=".xyz"
-            >
-              <XyzLogo className="h-7 w-auto" />
-            </a>
-          </div>
+          <ul className="flex items-end gap-12 text-foreground/75">
+            {/* Each mark sits on a shared baseline with its role beneath, so
+                "who does what" reads at a glance without a sentence. */}
+            <li>
+              <a
+                href="https://hackclub.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center gap-2 transition-colors hover:text-foreground"
+              >
+                <HackClubLogo className="h-8 w-auto" />
+                <span className="text-xs text-muted-foreground">Fiscal sponsor</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://gen.xyz"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center gap-2 transition-colors hover:text-foreground"
+              >
+                <XyzLogo className="h-8 w-auto" />
+                <span className="text-xs text-muted-foreground">In-kind sponsor</span>
+              </a>
+            </li>
+          </ul>
           <Link href="/sponsors" className="text-sm font-semibold text-primary hover:underline">
             Become a sponsor
           </Link>
@@ -191,13 +201,50 @@ export default function HomePage() {
             title="What NJCSL does"
             sub="ACSL is a national computer science competition that students usually enter through a school team. NJCSL is a team open to every New Jersey student."
           />
-          <div className="grid gap-5 md:grid-cols-3">
-            {pillars.map((p) => (
-              <div key={p.title} className="glass rounded-lg p-6">
-                <h3 className="text-lg font-semibold text-foreground">{p.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.body}</p>
-              </div>
-            ))}
+          <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-start">
+            <dl className="divide-y divide-border border-y border-border">
+              {pillars.map((p) => (
+                <div key={p.title} className="py-5">
+                  <dt className="text-lg font-semibold text-foreground">{p.title}</dt>
+                  <dd className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{p.body}</dd>
+                </div>
+              ))}
+            </dl>
+
+            {/* One real question beats a paragraph about "challenging
+                problems": it shows a reader exactly what they'd be doing. */}
+            <figure className="glass rounded-lg p-7">
+              <figcaption className="flex items-baseline justify-between gap-4">
+                <span className="text-sm font-semibold text-foreground">Try one</span>
+                <span className="font-mono text-xs text-muted-foreground">
+                  Computer Number Systems
+                </span>
+              </figcaption>
+              <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+                Evaluate, and give the answer in base 10:
+              </p>
+              <p className="mt-3 font-mono text-2xl text-foreground">
+                1A<sub className="text-sm">16</sub> + 17<sub className="text-sm">8</sub>
+                {" "}&minus; 101<sub className="text-sm">2</sub>
+              </p>
+              <details className="group mt-6 border-t border-border pt-4">
+                <summary className="cursor-pointer list-none text-sm font-semibold text-primary marker:hidden hover:underline">
+                  <span className="group-open:hidden">Show the answer</span>
+                  <span className="hidden group-open:inline">Hide the answer</span>
+                </summary>
+                <p className="mt-3 font-mono text-sm leading-relaxed text-foreground">
+                  1A<sub>16</sub> = 26, &nbsp;17<sub>8</sub> = 15, &nbsp;101<sub>2</sub> = 5
+                  <br />
+                  26 + 15 &minus; 5 = <strong className="font-bold text-foreground">36</strong>
+                </p>
+              </details>
+              <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
+                An example in the style of an ACSL short-answer question.{" "}
+                <Link href="/resources" className="font-semibold text-primary hover:underline">
+                  Real practice contests
+                </Link>
+              </p>
+            </figure>
           </div>
         </div>
       </section>
@@ -209,7 +256,12 @@ export default function HomePage() {
           <ol className="grid gap-8 md:grid-cols-3">
             {steps.map((s, i) => (
               <li key={s.title} className="border-t-2 border-primary pt-5">
-                <p className="text-sm font-semibold text-primary">Step {i + 1}</p>
+                <p className="flex items-baseline gap-3 text-sm">
+                  <span className="font-mono text-xs text-muted-foreground">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="font-mono font-medium text-foreground">{s.when}</span>
+                </p>
                 <h3 className="mt-1 text-xl font-semibold text-foreground">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
               </li>
@@ -266,6 +318,16 @@ export default function HomePage() {
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {team.map((m) => (
               <li key={m.name} className="glass rounded-lg p-6">
+                <span
+                  aria-hidden
+                  className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-primary/12 font-serif text-base font-semibold text-foreground"
+                >
+                  {m.name
+                    .split(" ")
+                    .map((n) => n[0])
+                    .join("")
+                    .slice(0, 2)}
+                </span>
                 <p className="font-semibold text-foreground">{m.name}</p>
                 <p className="mt-1 text-sm text-primary">{m.role}</p>
                 <p className="mt-1 text-sm text-muted-foreground">{m.subtitle}</p>
