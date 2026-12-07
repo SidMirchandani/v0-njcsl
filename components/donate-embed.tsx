@@ -214,7 +214,7 @@ export function DonateEmbed({
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-white">
             {/* Fixed light-theme ink: this sits on the white well that holds
                 HCB's light-themed page, in both themes. */}
-            <Loader2 className="h-5 w-5 animate-spin text-[#047857]" />
+            <Loader2 className="h-5 w-5 animate-spin text-[#05976a]" />
             <p className="text-sm font-medium text-[#596b64]">
               Loading the donation form&hellip;
             </p>

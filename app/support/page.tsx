@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Card, CardContent } from "@/components/ui/card"
-import { DotField } from "@/components/dot-field"
 import { DonateEmbed, DONATE_URL } from "@/components/donate-embed"
 import {
   ArrowRight,
@@ -57,7 +56,7 @@ const otherWays = [
   {
     icon: Mail,
     title: "Volunteer or advise",
-    desc: "Regional directors and advisors keep the league running. We're always looking for more.",
+    desc: "Students, advisors and volunteers keep the league running. We're always looking for more help.",
     href: "/contact",
     cta: "Get in touch",
   },
@@ -144,7 +143,6 @@ export default function SupportPage() {
 
       {/* Transparency */}
       <section className="relative overflow-hidden bg-band-ink texture-grid-dark py-20 sm:py-24">
-        <DotField rgb="255, 255, 255" baseAlpha={0.05} />
         <div className="relative mx-auto max-w-6xl px-6">
           <div className="mx-auto max-w-2xl text-center">
             <p className="eyebrow eyebrow-light justify-center mb-4">

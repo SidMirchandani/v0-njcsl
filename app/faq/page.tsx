@@ -124,22 +124,24 @@ const sections: { title: string; items: QA[] }[] = [
         a: (
           <>
             Windows run from October 19 to May 23, and the Finals are May 29.
-            Exact dates are on the{" "}
+            Exact dates, including NJCSL&rsquo;s earlier deadline for Contest
+            #1, are on the{" "}
             <Link href="/schedule" className={linkCls}>Schedule</Link> page.
           </>
         ),
       },
       {
         id: "early-deadline",
-        q: "Why is NJCSL's contest deadline earlier than ACSL's official deadline?",
+        q: "Why is NJCSL's Contest #1 deadline earlier than ACSL's?",
         a: (
           <>
             NJCSL is free, so many students sign up, but team spots are
-            limited and some students who register never take a contest. Our
-            earlier deadline encourages everyone to take each contest sooner.
-            If a student hasn&rsquo;t taken a contest by our deadline, we may
-            give their spot to a student on the waitlist, who still has time
-            to compete before ACSL&rsquo;s official deadline.
+            limited and some students who register never take a contest. For
+            Contest #1 only, NJCSL sets an earlier deadline. If a student
+            hasn&rsquo;t taken Contest #1 by then, we may give their spot to a
+            student on the waitlist, who still has time to compete before
+            ACSL&rsquo;s official deadline. For Contests #2&ndash;#4,
+            ACSL&rsquo;s official deadlines apply.
           </>
         ),
       },

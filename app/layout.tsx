@@ -1,16 +1,19 @@
 import type React from "react";
 import type { Metadata, Viewport } from "next";
-import { Quicksand } from "next/font/google";
+import { Inter, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { InteractiveEffects } from "@/components/interactive-effects";
-import { ScrollReveal } from "@/components/scroll-reveal";
 import { THEME_INIT_SCRIPT } from "@/components/theme-toggle";
 
-const quicksand = Quicksand({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-quicksand",
+  variable: "--font-inter",
+});
+
+const serif = Source_Serif_4({
+  subsets: ["latin"],
+  variable: "--font-source-serif",
 });
 
 export const metadata: Metadata = {
@@ -30,7 +33,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#047857",
+  themeColor: "#05976a",
 };
 
 export default function RootLayout({
@@ -41,7 +44,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${quicksand.variable} bg-background`}
+      className={`${inter.variable} ${serif.variable} bg-background`}
       suppressHydrationWarning
     >
       <head>
@@ -50,15 +53,6 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="font-sans antialiased selection:bg-primary/20 selection:text-primary">
-        {/* `[data-reveal]` hides itself and waits for an observer to say it is
-            visible. Without JS that observer never runs, so everything below
-            the fold would stay invisible — this hands those readers the
-            finished page. */}
-        <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
-        <InteractiveEffects />
-        <ScrollReveal />
         <SiteHeader />
         <main className="min-h-screen">
           {children}

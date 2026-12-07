@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Card, CardContent } from "@/components/ui/card"
-import { DotField } from "@/components/dot-field"
 import {
   BookOpen,
   GraduationCap,
@@ -108,7 +107,6 @@ export default function ResourcesPage() {
 
       {/* Practice Contests */}
       <section className="relative overflow-hidden bg-band-deep texture-grid-dark py-20 sm:py-24">
-        <DotField rgb="255, 255, 255" baseAlpha={0.06} />
         <div className="relative mx-auto max-w-5xl px-6">
           <div className="mb-10 text-center">
             <h2 className="heading text-2xl text-white sm:text-3xl">

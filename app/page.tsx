@@ -1,467 +1,353 @@
 import Link from "next/link"
-import {
-  ArrowRight,
-  ArrowUpRight,
-  BookOpen,
-  CalendarDays,
-  Check,
-  Code2,
-  Target,
-  Trophy,
-} from "lucide-react"
-import { WhyChooseScroller } from "@/components/why-choose-scroller"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { DonateEmbed } from "@/components/donate-embed"
-import { HeroStage } from "@/components/hero-stage"
+import { XyzLogo } from "@/components/sponsor-logos"
+import { founders, advisors } from "@/lib/team"
 
 const REGISTER_URL = "https://forms.gle/hv5LPPbVb1rhn7kt5"
+const LEDGER_URL = "https://hcb.hackclub.com/njcsl"
 
-const stats = [
-  { value: "4", label: "ACSL divisions" },
-  { value: "6", label: "Finalists last season" },
-  { value: "K–12", label: "Grades welcome" },
-  { value: "501(c)(3)", label: "Non-profit" },
+const facts = [
+  "Free to join",
+  "4 contests + Finals",
+  "Grades K–12",
+  "501(c)(3) non-profit",
+]
+
+/* The real ACSL calendar, the same dates the Schedule page lists. */
+const season: { event: string; window: string; note?: string }[] = [
+  { event: "Contest 1", window: "Oct 19 – Jan 10", note: "NJCSL early deadline Dec 15" },
+  { event: "Contest 2", window: "Jan 4 – Feb 28" },
+  { event: "Contest 3", window: "Feb 1 – Apr 11" },
+  { event: "Contest 4", window: "Mar 1 – May 23" },
+  { event: "Finals", window: "May 29" },
+]
+
+const pillars = [
+  {
+    title: "We pay the entry fees",
+    body: "Each ACSL team costs $175. NJCSL covers it from donations, so no student pays to compete.",
+  },
+  {
+    title: "No school team needed",
+    body: "Students register on their own. We place everyone on a team in the right division.",
+  },
+  {
+    title: "Study materials included",
+    body: "Official ACSL practice contests for every division, plus support on contest day.",
+  },
+]
+
+const steps = [
+  {
+    title: "Register",
+    body: "Fill out one form. We place you on an NJCSL team in your division.",
+  },
+  {
+    title: "Take four contests",
+    body: "Each contest is open for weeks on HackerRank. Contest #1 has an earlier NJCSL deadline of Dec 15.",
+  },
+  {
+    title: "Go to Finals",
+    body: "Top scorers are invited to the ACSL Finals on May 29. ACSL charges finalists $35.",
+  },
 ]
 
 const divisions = [
-  {
-    icon: Trophy,
-    name: "Elementary",
-    desc: "For elementary students beginning their CS journey",
-  },
-  {
-    icon: BookOpen,
-    name: "Classroom",
-    desc: "Theory-focused problems, open to all grade levels",
-  },
-  {
-    icon: Target,
-    name: "Junior",
-    desc: "For middle school students ready to compete",
-  },
-  {
-    icon: Code2,
-    name: "Intermediate",
-    desc: "For high school students building their skills",
-  },
+  { name: "Elementary", who: "Elementary school students starting out in CS" },
+  { name: "Classroom", who: "Theory only, open to any grade" },
+  { name: "Junior", who: "Middle school" },
+  { name: "Intermediate", who: "High school" },
 ]
 
-/* The real ACSL calendar — the same dates the schedule page lists. */
-const season = [
-  { event: "Contest #1", window: "Oct 19 – Jan 10" },
-  { event: "Contest #2", window: "Jan 4 – Feb 28" },
-  { event: "Contest #3", window: "Feb 1 – Apr 11" },
-  { event: "Contest #4", window: "Mar 1 – May 23" },
-  { event: "Finals", window: "May 29", highlight: true },
+const lastSeason = [
+  { value: "2", label: "ACSL teams fielded" },
+  { value: "6", label: "Students reached the Finals" },
+  { value: "1", label: "Gold medal at the Finals" },
 ]
 
-/* `note` is the aside ACSL charges for separately, set apart from what NJCSL
-   itself covers. */
-const included: { text: string; note?: string }[] = [
-  {
-    text: "All four ACSL contests",
-    note: "+$35 direct payment to ACSL for participation in finals",
-  },
-  { text: "Official study materials and practice contests" },
-  { text: "A division matched to your grade and experience" },
-  { text: "Contest-day support from the NJCSL team" },
+const topQuestions = [
+  { id: "who-can-join", q: "Who can join?" },
+  { id: "cost", q: "How much does it cost?" },
+  { id: "early-deadline", q: "Why is NJCSL's Contest #1 deadline earlier than ACSL's?" },
+  { id: "hackerrank-link", q: "My HackerRank link is no longer working?" },
 ]
+
+function SectionHead({ title, sub }: { title: string; sub?: string }) {
+  return (
+    <div className="mb-10 max-w-2xl">
+      <h2 className="heading text-3xl text-foreground sm:text-4xl">{title}</h2>
+      {sub && <p className="mt-3 text-base leading-relaxed text-muted-foreground">{sub}</p>}
+    </div>
+  )
+}
 
 export default function HomePage() {
+  const team = [...founders, ...advisors]
+
   return (
-    <div className="overflow-x-clip">
-      {/* ------------------------------------------------------------------
-          Hero
-      ------------------------------------------------------------------ */}
-      <HeroStage>
-        <h1 className="hero-rise hero-rise-1 display text-[2.5rem] sm:text-5xl lg:text-6xl text-foreground">
-          Every New Jersey student gets to compete.
-        </h1>
-        <p className="hero-rise hero-rise-2 mt-5 text-[15px] sm:text-xl text-foreground">
-          We run ACSL across the state. The entry fees are on us.
-        </p>
-        <div className="hero-rise hero-rise-3 mt-7 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href={REGISTER_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-primary group inline-flex h-12 items-center gap-2 rounded-full px-7 text-[15px] font-medium"
-          >
-            Register for the season
-            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-          </a>
-          <Link
-            href="/schedule"
-            className="btn-secondary inline-flex h-12 items-center gap-2 rounded-full px-7 text-[15px] font-medium"
-          >
-            <CalendarDays className="h-4 w-4" />
-            See the schedule
-          </Link>
-        </div>
-      </HeroStage>
-
-      {/* Everything below slides up over the pinned hero. */}
-      <div className="relative z-10 bg-background">
-      {/* ------------------------------------------------------------------
-          The season, and the facts
-      ------------------------------------------------------------------ */}
-      <section className="px-3 pt-3 sm:px-6">
-        <div className="rounded-3xl bg-surface px-5 py-14 sm:px-10 sm:py-20 lg:px-16">
-          <div className="grid gap-12 lg:grid-cols-[1fr_0.85fr] lg:items-start">
-            <div>
-              <p data-reveal className="eyebrow mb-5">
-                2026&ndash;27 season
-              </p>
-              <p
-                data-reveal
-                data-delay="1"
-                className="display max-w-2xl text-[1.75rem] text-foreground sm:text-[2.5rem]"
+    <>
+      {/* Hero */}
+      <section className="pt-32 pb-16 sm:pt-40 sm:pb-24">
+        <div className="mx-auto grid max-w-6xl gap-14 px-6 lg:grid-cols-[1.25fr_1fr] lg:items-start">
+          <div>
+            <p className="eyebrow mb-5">Season 2 · 2026–27</p>
+            <h1 className="display text-4xl text-foreground sm:text-5xl lg:text-[3.6rem]">
+              Free computer science competition for every New Jersey student.
+            </h1>
+            <p className="measure mt-6 text-lg leading-relaxed text-muted-foreground">
+              NJCSL is a student-run non-profit. We register New Jersey
+              students for the American Computer Science League (ACSL) and
+              pay their entry fees.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a
+                href={REGISTER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold"
               >
-                Four contests, one Finals, and a division for every level from
-                elementary school up.
-              </p>
-              <dl
-                data-reveal
-                data-delay="2"
-                className="mt-10 grid grid-cols-2 gap-y-7 border-t border-border pt-8 sm:grid-cols-4"
-              >
-                {stats.map((stat) => (
-                  <div key={stat.label}>
-                    <dt className="sr-only">{stat.label}</dt>
-                    <dd className="heading text-3xl text-foreground tabular-nums">
-                      {stat.value}
-                    </dd>
-                    <p className="mt-1 text-xs leading-snug text-muted-foreground">
-                      {stat.label}
-                    </p>
-                  </div>
-                ))}
-              </dl>
-            </div>
-
-            <div data-reveal data-delay="2" className="glass spotlight rounded-2xl p-7">
-              <div className="flex items-center justify-between">
-                <p className="eyebrow">Contest windows</p>
-                <CalendarDays className="h-4 w-4 text-muted-foreground" />
-              </div>
-              <dl className="mt-6 flex flex-col">
-                {season.map((row) => (
-                  <div
-                    key={row.event}
-                    className="flex items-baseline justify-between border-b border-border py-3.5 last:border-0"
-                  >
-                    <dt
-                      className={
-                        row.highlight
-                          ? "text-sm font-semibold text-primary"
-                          : "text-sm font-medium text-foreground"
-                      }
-                    >
-                      {row.event}
-                    </dt>
-                    <dd className="text-sm tabular-nums text-muted-foreground">
-                      {row.window}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+                Register for the season
+                <ArrowRight className="h-4 w-4" />
+              </a>
               <Link
                 href="/schedule"
-                className="group mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary"
+                className="btn-secondary inline-flex items-center justify-center rounded-md px-6 py-3 text-sm font-semibold"
               >
-                Full schedule
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                See the schedule
               </Link>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------------
-          What is ACSL
-      ------------------------------------------------------------------ */}
-      <section className="py-24 sm:py-32">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="grid gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-            <div>
-              <p data-reveal className="eyebrow mb-5">
-                The competition
-              </p>
-              <h2
-                data-reveal
-                data-delay="1"
-                className="heading text-3xl text-foreground sm:text-4xl"
-              >
-                What is ACSL?
-              </h2>
-              <p
-                data-reveal
-                data-delay="2"
-                className="measure mt-6 text-base leading-relaxed text-muted-foreground"
-              >
-                The American Computer Science League is a long-running national
-                competition. Students work through problems in algorithms, data
-                structures and programming across four contests a season, with
-                the top scorers advancing to the Finals.
-              </p>
-              <p
-                data-reveal
-                data-delay="3"
-                className="measure mt-4 text-base leading-relaxed text-muted-foreground"
-              >
-                NJCSL brings it to New Jersey through four divisions, each
-                matched to a different level of experience.
-              </p>
-            </div>
-
-            <div className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
-              {divisions.map((division) => (
-                <div
-                  key={division.name}
-                  data-reveal
-                  data-reveal-group="divisions"
-                  className="glass-hover spotlight bg-card p-7"
-                >
-                  <division.icon
-                    className="h-5 w-5 text-primary"
-                    strokeWidth={1.75}
-                  />
-                  <h3 className="mt-5 text-base font-semibold text-foreground">
-                    {division.name} Division
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                    {division.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------------
-          Why Choose — scroll-pinned
-      ------------------------------------------------------------------ */}
-      <WhyChooseScroller />
-
-      {/* ------------------------------------------------------------------
-          What's included
-      ------------------------------------------------------------------ */}
-      <section className="py-24 sm:py-32">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
-            <div>
-              <p data-reveal className="eyebrow mb-5">
-                What it costs
-              </p>
-              <h2
-                data-reveal
-                data-delay="1"
-                className="heading text-3xl text-foreground sm:text-4xl"
-              >
-                Nothing, for any student
-              </h2>
-              <p
-                data-reveal
-                data-delay="2"
-                className="measure mt-6 text-base leading-relaxed text-muted-foreground"
-              >
-                NJCSL covers ACSL entry fees from donations, so a student&rsquo;s
-                budget never decides whether they compete. No school
-                affiliation is required to register.
-              </p>
-
-              <div
-                data-reveal
-                data-delay="3"
-                className="mt-10"
-              >
-                <a
-                  href={REGISTER_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary group inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-sm font-semibold"
-                >
-                  Register for the season
-                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                </a>
-              </div>
-            </div>
-
-            <ul className="flex flex-col gap-px overflow-hidden rounded-2xl border border-border bg-border">
-              {included.map((item) => (
-                <li
-                  key={item.text}
-                  data-reveal
-                  data-reveal-group="included"
-                  className="flex items-start gap-4 bg-card px-7 py-6"
-                >
-                  <Check
-                    className="mt-0.5 h-4 w-4 shrink-0 text-primary"
-                    strokeWidth={2.5}
-                  />
-                  <span className="text-sm leading-relaxed text-foreground">
-                    {item.text}
-                    {item.note && (
-                      <>
-                        {" "}
-                        <span className="italic text-primary">
-                          ({item.note})
-                        </span>
-                      </>
-                    )}
-                  </span>
+            <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
+              {facts.map((f) => (
+                <li key={f} className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+                  {f}
                 </li>
               ))}
             </ul>
           </div>
-        </div>
-      </section>
 
-      {/* ------------------------------------------------------------------
-          Fiscal sponsorship — ink band, red as an accent only
-      ------------------------------------------------------------------ */}
-      <section className="relative overflow-hidden bg-band-ink py-24 sm:py-32">
-        <div className="texture-grid-dark pointer-events-none absolute inset-0" />
-        <div className="relative mx-auto max-w-3xl px-6 text-center">
-          <p data-reveal className="eyebrow eyebrow-light justify-center mb-5">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#dc2626]" />
-            Fiscal sponsorship
-          </p>
-          <h2
-            data-reveal
-            data-delay="1"
-            className="heading text-3xl text-white sm:text-4xl"
-          >
-            Backed by Hack Club
-          </h2>
-          <p
-            data-reveal
-            data-delay="2"
-            className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/60"
-          >
-            NJCSL is fiscally sponsored by Hack Club, a nationwide non-profit
-            network of student programmers. Every dollar moves through their
-            finance platform, where our ledger is public.
-          </p>
-          <div
-            data-reveal
-            data-delay="3"
-            className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"
-          >
-            <a
-              href="https://hcb.hackclub.com/njcsl"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-on-dark group inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold"
-            >
-              View our public ledger
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
-            <a
-              href="https://hackclub.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white/70 transition-colors duration-200 hover:text-white"
-            >
-              About Hack Club
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------------
-          Support
-      ------------------------------------------------------------------ */}
-      <section className="border-y border-border bg-surface py-24 sm:py-32">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="grid gap-16 lg:grid-cols-[0.85fr_1fr] lg:items-center">
-            <div>
-              <p data-reveal className="eyebrow mb-5">
-                Support NJCSL
-              </p>
-              <h2
-                data-reveal
-                data-delay="1"
-                className="heading text-3xl text-foreground sm:text-4xl"
-              >
-                Students compete because people give
-              </h2>
-              <p
-                data-reveal
-                data-delay="2"
-                className="measure mt-6 text-base leading-relaxed text-muted-foreground"
-              >
-                Entry fees, study materials and contest-day costs are covered
-                by donations rather than by the students who show up. NJCSL is
-                a 501(c)(3), so every gift is tax-deductible.
-              </p>
-              <div
-                data-reveal
-                data-delay="3"
-                className="mt-10"
-              >
-                <Link
-                  href="/support"
-                  className="btn-secondary group inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold"
-                >
-                  More ways to support us
-                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                </Link>
-              </div>
-            </div>
-
-            <div data-reveal data-delay="2">
-              <DonateEmbed height={620} />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------------
-          Closing CTA — the one saturated band
-      ------------------------------------------------------------------ */}
-      <section className="relative overflow-hidden bg-band-deep py-24 sm:py-32">
-        <div className="texture-grid-dark pointer-events-none absolute inset-0" />
-        <div className="relative mx-auto max-w-3xl px-6 text-center">
-          <h2
-            data-reveal
-            className="display text-4xl text-white sm:text-5xl"
-          >
-            Ready to compete?
-          </h2>
-          <p
-            data-reveal
-            data-delay="1"
-            className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/70"
-          >
-            Registration for the 2026&ndash;27 season is open to every New
-            Jersey student, in any of the four divisions.
-          </p>
-          <div
-            data-reveal
-            data-delay="2"
-            className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"
-          >
-            <a
-              href={REGISTER_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-light group inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-sm font-semibold"
-            >
-              Register now
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-            </a>
+          <div className="glass rounded-lg p-7">
+            <p className="text-sm font-semibold text-foreground">This season</p>
+            <dl className="mt-4 divide-y divide-border">
+              {season.map((row) => (
+                <div key={row.event} className="flex items-center justify-between py-3">
+                  <dt className="text-sm text-foreground">{row.event}</dt>
+                  <dd className="text-right text-sm tabular-nums text-muted-foreground">
+                    {row.window}
+                    {row.note && (
+                      <span className="block text-xs font-semibold text-primary">
+                        ({row.note})
+                      </span>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
             <Link
-              href="/resources"
-              className="btn-on-dark inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-sm font-semibold"
+              href="/schedule"
+              className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
             >
-              Study materials
+              Full schedule
+              <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
       </section>
-      </div>
-    </div>
+
+      {/* Supported by */}
+      <section className="border-y border-border">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-6 py-8 sm:flex-row sm:justify-between">
+          <p className="text-sm text-muted-foreground">Supported by</p>
+          <div className="flex items-center gap-10 text-foreground/70">
+            <a
+              href="https://hackclub.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-semibold hover:text-foreground"
+            >
+              Hack Club <span className="font-normal text-muted-foreground">(fiscal sponsor)</span>
+            </a>
+            <a
+              href="https://gen.xyz"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-foreground"
+              aria-label=".xyz"
+            >
+              <XyzLogo className="h-7 w-auto" />
+            </a>
+          </div>
+          <Link href="/sponsors" className="text-sm font-semibold text-primary hover:underline">
+            Become a sponsor
+          </Link>
+        </div>
+      </section>
+
+      {/* What we do */}
+      <section className="py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <SectionHead
+            title="What NJCSL does"
+            sub="ACSL is a national computer science competition that students usually enter through a school team. NJCSL is a team open to every New Jersey student."
+          />
+          <div className="grid gap-5 md:grid-cols-3">
+            {pillars.map((p) => (
+              <div key={p.title} className="glass rounded-lg p-6">
+                <h3 className="text-lg font-semibold text-foreground">{p.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How a season works */}
+      <section className="border-y border-border bg-surface py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <SectionHead title="How a season works" />
+          <ol className="grid gap-8 md:grid-cols-3">
+            {steps.map((s, i) => (
+              <li key={s.title} className="border-t-2 border-primary pt-5">
+                <p className="text-sm font-semibold text-primary">Step {i + 1}</p>
+                <h3 className="mt-1 text-xl font-semibold text-foreground">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Divisions */}
+      <section className="py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <SectionHead
+            title="Divisions"
+            sub="Pick the one that fits your grade. You compete in one division for the whole season."
+          />
+          <dl className="divide-y divide-border border-y border-border">
+            {divisions.map((d) => (
+              <div key={d.name} className="grid gap-1 py-4 sm:grid-cols-[220px_1fr]">
+                <dt className="font-semibold text-foreground">{d.name}</dt>
+                <dd className="text-muted-foreground">{d.who}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* Last season */}
+      <section className="bg-band-deep py-20 text-white sm:py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="mb-10 max-w-2xl">
+            <h2 className="heading text-3xl sm:text-4xl">Season 1 results</h2>
+            <p className="mt-3 text-base leading-relaxed text-white/75">
+              In our first season, NJCSL students competed nationally in ACSL.
+            </p>
+          </div>
+          <dl className="grid gap-8 sm:grid-cols-3">
+            {lastSeason.map((r) => (
+              <div key={r.label} className="border-t border-white/25 pt-5">
+                <dd className="font-serif text-5xl font-semibold tabular-nums">{r.value}</dd>
+                <dt className="mt-2 text-sm text-white/75">{r.label}</dt>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* Team */}
+      <section className="py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <SectionHead
+            title="Run by students"
+            sub="Founded and run by New Jersey high school students, with two adult advisors."
+          />
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {team.map((m) => (
+              <li key={m.name} className="glass rounded-lg p-6">
+                <p className="font-semibold text-foreground">{m.name}</p>
+                <p className="mt-1 text-sm text-primary">{m.role}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{m.subtitle}</p>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/about#team"
+            className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+          >
+            Meet the full team
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
+
+      {/* Questions */}
+      <section className="border-y border-border bg-surface py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <SectionHead title="Common questions" />
+          <ul className="divide-y divide-border border-y border-border">
+            {topQuestions.map((item) => (
+              <li key={item.id}>
+                <Link
+                  href={`/faq#${item.id}`}
+                  className="flex items-center justify-between py-4 text-foreground hover:text-primary"
+                >
+                  <span className="font-medium">{item.q}</span>
+                  <ArrowRight className="h-4 w-4 shrink-0" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/faq"
+            className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+          >
+            All questions
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
+
+      {/* Donate */}
+      <section className="py-20 sm:py-24">
+        <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[0.9fr_1fr] lg:items-start">
+          <div>
+            <h2 className="heading text-3xl text-foreground sm:text-4xl">
+              Students compete because people give
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              $175 covers one ACSL team of up to 10 students for a full season.
+              $35 sends one finalist to the ACSL Finals. NJCSL is a 501(c)(3),
+              so gifts are tax-deductible.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              Our money is held by Hack Club, our fiscal sponsor, and every
+              transaction is on a{" "}
+              <a
+                href={LEDGER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-primary hover:underline"
+              >
+                public ledger
+              </a>
+              .
+            </p>
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+              <Link href="/sponsors" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
+                Sponsor NJCSL
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link href="/support" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
+                Other ways to help
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+          <DonateEmbed height={620} />
+        </div>
+      </section>
+    </>
   )
 }
