@@ -162,18 +162,24 @@ export default function HomePage() {
       <section className="border-y border-border">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-6 py-8 sm:flex-row sm:justify-between">
           <p className="text-sm text-muted-foreground">Supported by</p>
-          <ul className="flex items-end gap-12 text-foreground/75">
-            {/* Each mark sits on a shared baseline with its role beneath, so
-                "who does what" reads at a glance without a sentence. */}
+          <ul className="flex items-start gap-12">
+            {/* A quiet greyscale row until a mark is hovered or focused, when
+                it takes its own colour and names its role. The role stays in
+                the accessibility tree throughout; only its paint is hidden. */}
             <li>
               <a
                 href="https://hackclub.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col items-center gap-2 transition-colors hover:text-foreground"
+                className="group flex flex-col items-center gap-2 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <HackClubLogo className="h-8 w-auto" />
-                <span className="text-xs text-muted-foreground">Fiscal sponsor</span>
+                {/* Its red greys to 2.9:1 on the dark ground, a hair under the 3:1
+                    graphics minimum, so dark mode lifts the resting grey and
+                    drops the lift again once it is in colour. */}
+                <HackClubLogo className="h-8 w-auto grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0 dark:brightness-125 dark:group-hover:brightness-100 dark:group-focus-visible:brightness-100" />
+                <span className="text-xs text-muted-foreground opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                  Fiscal sponsor
+                </span>
               </a>
             </li>
             <li>
@@ -181,10 +187,12 @@ export default function HomePage() {
                 href="https://gen.xyz"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col items-center gap-2 transition-colors hover:text-foreground"
+                className="group flex flex-col items-center gap-2 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <XyzLogo className="h-8 w-auto" />
-                <span className="text-xs text-muted-foreground">In-kind sponsor</span>
+                <XyzLogo className="h-8 w-auto text-[var(--brand-xyz)] grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" />
+                <span className="text-xs text-muted-foreground opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                  In-kind sponsor
+                </span>
               </a>
             </li>
           </ul>

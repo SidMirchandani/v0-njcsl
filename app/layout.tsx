@@ -1,14 +1,14 @@
 import type React from "react";
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
+import { JetBrains_Mono, Quicksand, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { THEME_INIT_SCRIPT } from "@/components/theme-toggle";
 
-const inter = Inter({
+const quicksand = Quicksand({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-quicksand",
 });
 
 const serif = Source_Serif_4({
@@ -49,7 +49,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${serif.variable} ${mono.variable} bg-background`}
+      className={`${quicksand.variable} ${serif.variable} ${mono.variable} bg-background`}
       suppressHydrationWarning
     >
       <head>

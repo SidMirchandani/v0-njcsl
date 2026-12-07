@@ -4,6 +4,8 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  /* .xyz brand colour for its mark on a light ground (gen.xyz). */
+  --brand-xyz: #4a1955;
   --background: #faf8f4;
   /* Off-white ground for alternating sections. Cards are white, so they need
      a surface to sit on — this is what keeps them legible without tinting
@@ -56,6 +58,8 @@
 @custom-variant dark (&:is(.dark *));
 
 .dark {
+  /* Purple disappears on a dark ground; .xyz's own lime accent does not. */
+  --brand-xyz: #a8d93f;
   --background: #0b1512;
   /* Alternating ground, a step up from the page rather than down. */
   --surface: #101c18;
@@ -100,7 +104,7 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-quicksand), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-source-serif);
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
   --color-background: var(--background);
