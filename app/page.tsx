@@ -2,6 +2,8 @@ import Link from "next/link"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { DonateEmbed } from "@/components/donate-embed"
 import { HackClubLogo, XyzLogo } from "@/components/sponsor-logos"
+import { OpenBadge } from "@/components/open-badge"
+import { HeroStage } from "@/components/hero-stage"
 import { founders, advisors } from "@/lib/team"
 
 const REGISTER_URL = "https://forms.gle/hv5LPPbVb1rhn7kt5"
@@ -15,12 +17,12 @@ const facts = [
 ]
 
 /* The real ACSL calendar, the same dates the Schedule page lists. */
-const season: { event: string; window: string; note?: string }[] = [
-  { event: "Contest 1", window: "Oct 19 – Jan 10", note: "NJCSL early deadline Dec 15" },
-  { event: "Contest 2", window: "Jan 4 – Feb 28" },
-  { event: "Contest 3", window: "Feb 1 – Apr 11" },
-  { event: "Contest 4", window: "Mar 1 – May 23" },
-  { event: "Finals", window: "May 29" },
+const season: { event: string; window: string; start: string; end: string; note?: string }[] = [
+  { event: "Contest 1", window: "Oct 19 – Jan 10", start: "2026-10-19", end: "2027-01-10", note: "NJCSL early deadline Dec 15" },
+  { event: "Contest 2", window: "Jan 4 – Feb 28", start: "2027-01-04", end: "2027-02-28" },
+  { event: "Contest 3", window: "Feb 1 – Apr 11", start: "2027-02-01", end: "2027-04-11" },
+  { event: "Contest 4", window: "Mar 1 – May 23", start: "2027-03-01", end: "2027-05-23" },
+  { event: "Finals", window: "May 29", start: "2027-05-29", end: "2027-05-29" },
 ]
 
 const pillars = [
@@ -90,37 +92,50 @@ export default function HomePage() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="pt-32 pb-16 sm:pt-40 sm:pb-24">
-        <div className="mx-auto grid max-w-6xl gap-14 px-6 lg:grid-cols-[1.25fr_1fr] lg:items-start">
+      {/* Hero: an inset panel pinned under the header while the page slides
+          up over it, with the season acted out quietly behind the words. */}
+      <HeroStage>
+        <h1 className="hero-rise hero-rise-1 display text-[2.5rem] text-foreground sm:text-5xl lg:text-6xl">
+          Every New Jersey student gets to compete.
+        </h1>
+        <p className="hero-rise hero-rise-2 mt-5 text-[15px] text-foreground sm:text-xl">
+          We run ACSL across the state. The entry fees are on us.
+        </p>
+        <div className="hero-rise hero-rise-3 mt-7 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href={REGISTER_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary group inline-flex h-12 items-center gap-2 rounded-full px-7 text-[15px] font-semibold"
+          >
+            Register for the season
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+          </a>
+          <Link
+            href="/schedule"
+            className="btn-secondary inline-flex h-12 items-center rounded-full px-7 text-[15px] font-semibold"
+          >
+            See the schedule
+          </Link>
+        </div>
+      </HeroStage>
+
+      {/* Everything below slides up over the pinned hero. */}
+      <div className="relative z-10 bg-background">
+      {/* This season */}
+      <section className="border-t border-border py-16 sm:py-20">
+        <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[1fr_1fr] lg:items-center">
           <div>
-            <p className="eyebrow mb-5">Season 2 · 2026–27</p>
-            <h1 className="display text-4xl text-foreground sm:text-5xl lg:text-[3.6rem]">
+            <p className="eyebrow mb-4">Season 2 · 2026–27</p>
+            <h2 className="heading text-3xl text-foreground sm:text-4xl">
               Free computer science competition for every New Jersey student.
-            </h1>
-            <p className="measure mt-6 text-lg leading-relaxed text-muted-foreground">
+            </h2>
+            <p className="measure mt-5 text-base leading-relaxed text-muted-foreground">
               NJCSL is a student-run non-profit. We register New Jersey
               students for the American Computer Science League (ACSL) and
               pay their entry fees.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a
-                href={REGISTER_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold"
-              >
-                Register for the season
-                <ArrowRight className="h-4 w-4" />
-              </a>
-              <Link
-                href="/schedule"
-                className="btn-secondary inline-flex items-center justify-center rounded-md px-6 py-3 text-sm font-semibold"
-              >
-                See the schedule
-              </Link>
-            </div>
-            <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
               {facts.map((f) => (
                 <li key={f} className="flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-primary" />
@@ -135,7 +150,10 @@ export default function HomePage() {
             <dl className="mt-4 divide-y divide-border">
               {season.map((row) => (
                 <div key={row.event} className="flex items-center justify-between py-3">
-                  <dt className="text-sm text-foreground">{row.event}</dt>
+                  <dt className="text-sm text-foreground">
+                    {row.event}
+                    <OpenBadge start={row.start} end={row.end} />
+                  </dt>
                   <dd className="text-right font-mono text-[0.8125rem] tabular-nums text-muted-foreground">
                     {row.window}
                     {row.note && (
@@ -160,9 +178,9 @@ export default function HomePage() {
 
       {/* Supported by */}
       <section className="border-y border-border">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-6 py-8 sm:flex-row sm:justify-between">
-          <p className="text-sm text-muted-foreground">Supported by</p>
-          <ul className="flex items-start gap-12">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-6 py-8 sm:grid sm:grid-cols-[1fr_auto_1fr]">
+          <p className="text-sm text-muted-foreground sm:justify-self-start">Supported by</p>
+          <ul className="flex items-center gap-12">
             {/* A quiet greyscale row until a mark is hovered or focused, when
                 it takes its own colour and names its role. The role stays in
                 the accessibility tree throughout; only its paint is hidden. */}
@@ -171,13 +189,13 @@ export default function HomePage() {
                 href="https://hackclub.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col items-center gap-2 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="group relative flex items-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {/* Its red greys to 2.9:1 on the dark ground, a hair under the 3:1
                     graphics minimum, so dark mode lifts the resting grey and
                     drops the lift again once it is in colour. */}
                 <HackClubLogo className="h-8 w-auto grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0 dark:brightness-125 dark:group-hover:brightness-100 dark:group-focus-visible:brightness-100" />
-                <span className="text-xs text-muted-foreground opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span className="pointer-events-none absolute top-full left-1/2 mt-1.5 -translate-x-1/2 whitespace-nowrap text-xs text-muted-foreground opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
                   Fiscal sponsor
                 </span>
               </a>
@@ -187,16 +205,16 @@ export default function HomePage() {
                 href="https://gen.xyz"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col items-center gap-2 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="group relative flex items-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <XyzLogo className="h-8 w-auto text-[var(--brand-xyz)] grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0" />
-                <span className="text-xs text-muted-foreground opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span className="pointer-events-none absolute top-full left-1/2 mt-1.5 -translate-x-1/2 whitespace-nowrap text-xs text-muted-foreground opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
                   In-kind sponsor
                 </span>
               </a>
             </li>
           </ul>
-          <Link href="/sponsors" className="text-sm font-semibold text-primary hover:underline">
+          <Link href="/sponsors" className="text-sm font-semibold text-primary hover:underline sm:justify-self-end">
             Become a sponsor
           </Link>
         </div>
@@ -418,6 +436,7 @@ export default function HomePage() {
           <DonateEmbed height={620} />
         </div>
       </section>
+      </div>
     </>
   )
 }
