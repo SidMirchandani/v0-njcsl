@@ -10,42 +10,52 @@ export const metadata: Metadata = {
     "View the 2026–27 ACSL competition schedule, contest windows, and Finals dates.",
 }
 
-const schedule = [
+type ScheduleItem = {
+  dateRange: string
+  event: string
+  platform: string
+  type: "contest" | "finals"
+  /** NJCSL's own, earlier deadline. Set only where NJCSL enforces one. */
+  njcslDeadline?: string
+}
+
+const schedule: ScheduleItem[] = [
   {
     dateRange: "Oct 19, 2026 – Jan 10, 2027",
+    njcslDeadline: "Dec 15, 2026, 11:59 PM",
     event: "ACSL Contest #1",
     platform: "HackerRank",
-    type: "contest" as const,
+    type: "contest"
   },
   {
     dateRange: "Jan 4, 2027 – Feb 28, 2027",
     event: "ACSL Contest #2",
     platform: "HackerRank",
-    type: "contest" as const,
+    type: "contest"
   },
   {
     dateRange: "Feb 1, 2027 – Apr 11, 2027",
     event: "ACSL Contest #3",
     platform: "HackerRank",
-    type: "contest" as const,
+    type: "contest"
   },
   {
     dateRange: "Mar 1, 2027 – May 23, 2027",
     event: "ACSL Contest #4",
     platform: "HackerRank",
-    type: "contest" as const,
+    type: "contest"
   },
   {
     dateRange: "Invitations May 1 – May 28, 2027",
     event: "Finals invitations",
     platform: "By email",
-    type: "contest" as const,
+    type: "contest"
   },
   {
     dateRange: "Saturday, May 29, 2027",
     event: "ACSL Invitational Finals",
     platform: "HackerRank",
-    type: "finals" as const,
+    type: "finals"
   },
 ]
 
@@ -90,7 +100,7 @@ export default function SchedulePage() {
                   item.type === "finals" ? "!border-primary/40" : ""
                 }`}
               >
-                <CardContent className="flex items-center gap-4 p-5">
+                <CardContent className="flex items-start gap-4 p-5">
                   <div
                     className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${
                       item.type === "finals"
@@ -108,10 +118,19 @@ export default function SchedulePage() {
                     <h3 className="font-semibold text-foreground">
                       {item.event}
                     </h3>
+                    {item.njcslDeadline && (
+                      <p className="mt-1.5 text-sm font-semibold text-foreground">
+                        <span className="text-[#05976a] dark:text-primary">NJCSL deadline:</span>{" "}
+                        {item.njcslDeadline}
+                      </p>
+                    )}
                     <div className="mt-1 flex flex-wrap items-center gap-2">
                       <span className="flex items-center gap-1 text-sm text-muted-foreground">
                         <CalendarDays className="h-3.5 w-3.5" />
-                        {item.dateRange}
+                        <span>
+                          {item.njcslDeadline && "ACSL window: "}
+                          {item.dateRange}
+                        </span>
                       </span>
                       <Badge
                         variant="secondary"
@@ -120,6 +139,18 @@ export default function SchedulePage() {
                         {item.platform}
                       </Badge>
                     </div>
+                    {item.njcslDeadline && (
+                      <p className="mt-3 border-t border-border pt-3 text-sm text-muted-foreground">
+                        Take Contest #1 by NJCSL&rsquo;s Dec 15 deadline to keep
+                        your team spot.{" "}
+                        <Link
+                          href="/faq#early-deadline"
+                          className="font-semibold text-primary hover:underline"
+                        >
+                          Why?
+                        </Link>
+                      </p>
+                    )}
                   </div>
                 </CardContent>
               </Card>

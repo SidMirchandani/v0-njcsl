@@ -16,7 +16,7 @@ const facts = [
 
 /* The real ACSL calendar, the same dates the Schedule page lists. */
 const season = [
-  { event: "Contest 1", window: "Oct 19 – Jan 10" },
+  { event: "Contest 1", window: "NJCSL deadline Dec 15" },
   { event: "Contest 2", window: "Jan 4 – Feb 28" },
   { event: "Contest 3", window: "Feb 1 – Apr 11" },
   { event: "Contest 4", window: "Mar 1 – May 23" },
@@ -45,7 +45,7 @@ const steps = [
   },
   {
     title: "Take four contests",
-    body: "Each contest is open for weeks on HackerRank. Take it any time before NJCSL's deadline.",
+    body: "Each contest is open for weeks on HackerRank. Contest #1 has an earlier NJCSL deadline of Dec 15.",
   },
   {
     title: "Go to Finals",
@@ -69,7 +69,7 @@ const lastSeason = [
 const topQuestions = [
   { id: "who-can-join", q: "Who can join?" },
   { id: "cost", q: "How much does it cost?" },
-  { id: "early-deadline", q: "Why is NJCSL's deadline earlier than ACSL's?" },
+  { id: "early-deadline", q: "Why is NJCSL's Contest #1 deadline earlier than ACSL's?" },
   { id: "hackerrank-link", q: "My HackerRank link is no longer working?" },
 ]
 
