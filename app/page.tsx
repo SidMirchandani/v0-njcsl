@@ -15,8 +15,8 @@ const facts = [
 ]
 
 /* The real ACSL calendar, the same dates the Schedule page lists. */
-const season = [
-  { event: "Contest 1", window: "NJCSL deadline Dec 15" },
+const season: { event: string; window: string; note?: string }[] = [
+  { event: "Contest 1", window: "Oct 19 – Jan 10", note: "NJCSL early deadline Dec 15" },
   { event: "Contest 2", window: "Jan 4 – Feb 28" },
   { event: "Contest 3", window: "Feb 1 – Apr 11" },
   { event: "Contest 4", window: "Mar 1 – May 23" },
@@ -133,7 +133,14 @@ export default function HomePage() {
               {season.map((row) => (
                 <div key={row.event} className="flex items-center justify-between py-3">
                   <dt className="text-sm text-foreground">{row.event}</dt>
-                  <dd className="text-sm tabular-nums text-muted-foreground">{row.window}</dd>
+                  <dd className="text-right text-sm tabular-nums text-muted-foreground">
+                    {row.window}
+                    {row.note && (
+                      <span className="block text-xs font-semibold text-primary">
+                        ({row.note})
+                      </span>
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>
